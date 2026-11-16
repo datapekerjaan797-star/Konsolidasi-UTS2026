@@ -17,21 +17,9 @@ button,select,input{font:inherit}
 
 /* ---------- LOGIN & MODAL ---------- */
 .ov{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;padding:15px}
-#loginModal{background:#18181b;z-index:9999}
-.lcard{background:#fff;border-radius:12px;padding:26px 32px 28px;width:100%;max-width:420px;box-shadow:0 20px 40px #0008;text-align:center;border-top:6px solid #ffc107}
 .logo-slot{width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;border:2px solid #000}
 .logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
 .logo-slot.fb{background:var(--y);color:#111;font-weight:900;font-size:20px}
-.lcard .logo-slot{margin:0 auto 12px;width:64px;height:64px}
-.lcard h2{font-size:24px;font-weight:800;color:#111;letter-spacing:-.5px}.lcard h2 span{color:var(--y)}
-.lcard .sb{font-size:10.5px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:1px;margin:3px 0 22px}
-.lf{text-align:left;margin-bottom:14px}.lf label{display:block;font-size:13px;font-weight:600;color:#444;margin-bottom:5px}
-.lf input{width:100%;padding:11px 13px;font-size:14px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;outline:none}
-.lf input:focus{border-color:#ffc107;background:#fff;box-shadow:0 0 0 3px #ffc10733}
-.lbtn{width:100%;background:#ffc107;color:#111;border:0;padding:12px;font-weight:800;letter-spacing:.5px;border-radius:8px;cursor:pointer;margin-top:6px}
-.lbtn:hover{background:#e0a800}
-.lerr{color:#b91c1c;font-weight:700;font-size:13px;margin-top:10px;min-height:18px}
-.lhint{margin-top:14px;font-size:11px;color:#777;background:#fff7e0;border:1px dashed #e0a200;border-radius:8px;padding:8px}
 #modal{background:#0009;z-index:10000;display:none}
 #modal.open{display:flex}
 .mcard{background:#fff;border:2px solid #000;border-radius:10px;width:min(760px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 14px 44px #0007}
@@ -241,18 +229,7 @@ body{font-family:var(--fb);background:var(--ink);color:var(--ink);font-size:14px
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* login & modal */
-#loginModal{background:radial-gradient(120% 90% at 15% 0,#26303a 0,var(--ink) 60%)}
-.lcard{border-radius:16px;border-top:0;padding:30px 34px 30px;box-shadow:0 24px 60px #0007;text-align:left}
 .logo-slot{border:1px solid var(--line);border-radius:12px}
-.lcard .logo-slot{margin:0 0 14px}
-.lcard h2{font-family:var(--fh);font-size:28px;font-weight:700;letter-spacing:-.2px}
-.lcard .sb{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--mu);margin:2px 0 22px}
-.lf label{font-weight:600;color:var(--ink2)}
-.lf input{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:11px 13px}
-.lf input:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px #f5a80044}
-.lbtn{background:var(--ink);color:#fff;border-radius:8px;letter-spacing:0;font-weight:700;padding:13px}
-.lbtn:hover{background:#000}
-.lhint{border:1px solid #f1d58a;border-style:solid;background:var(--amb-s);border-radius:8px}
 #modal{background:#10151acc;backdrop-filter:blur(2px)}
 .mcard{border:0;border-radius:14px;box-shadow:0 30px 80px #0008;overflow:hidden}
 .mh{background:#fff;border-bottom:1px solid var(--line);border-radius:0;padding:14px 18px}
@@ -482,21 +459,9 @@ body{background:radial-gradient(900px 480px at 0 -10%,#ffe9b0aa,transparent 70%)
 .toast{border-radius:16px}
 
 /* login: panel merek + formulir */
-#loginModal{background:radial-gradient(700px 420px at 12% 8%,#f5a80055,transparent 70%),#0f1317}
-#loginModal .lcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-width:900px;padding:0;border-radius:32px;overflow:hidden;text-align:left;box-shadow:0 40px 100px #000a}
-.lcard::before{content:"Satu layar untuk seluruh Learning Point.\A Capaian, siswa, aset, dan laporan bulanan.";white-space:pre-line;grid-column:1;grid-row:1/9;display:flex;align-items:flex-end;padding:44px 40px;color:#fff;font:700 31px/1.15 var(--fh);letter-spacing:-.6px;background:radial-gradient(circle at 82% 14%,var(--y) 0 64px,transparent 65px),radial-gradient(circle at 62% 30%,#ffffff12 0 120px,transparent 121px),linear-gradient(160deg,#1d252d,#0f1317)}
-.lcard>*{grid-column:2;margin-left:42px;margin-right:42px}
-.lcard>.logo-slot{margin-top:46px}
-.lcard>.lerr{margin-bottom:38px}
-.lcard h2{font-size:34px;letter-spacing:-1px}.lcard h2 span{color:var(--yd)}
-.lf input{border-radius:12px;border:0;box-shadow:0 0 0 1px var(--line);background:#fff}
-.lf input:focus{box-shadow:0 0 0 2px var(--ink)}
-.lbtn{border-radius:999px;background:var(--y);color:var(--ink);box-shadow:none}
-.lbtn:hover{background:var(--yd)}
 
 @media(max-width:900px){.ttl{font-size:28px}}
 @media(max-width:700px){
- .lcard::before{display:none}.lcard>*{grid-column:1;margin-left:26px;margin-right:26px}.lcard>.logo-slot{margin-top:30px}.lcard>.lerr{margin-bottom:26px}
  /* navigasi jadi tab bar bawah */
  body{overflow:hidden}
  .sidebar,.sidebar.collapsed{position:fixed;left:12px;right:12px;bottom:12px;top:auto;margin:0;padding:6px;justify-content:center}
@@ -672,28 +637,256 @@ svg.lc{display:block;overflow:visible}
 .kpi:nth-child(3){box-shadow:inset 0 5px 0 #2f8f5b,var(--sh)}
 .ast-col:nth-child(3n+1){box-shadow:inset 0 5px 0 #f5a800}.ast-col:nth-child(3n+2){box-shadow:inset 0 5px 0 #3f6fb5}.ast-col:nth-child(3n+3){box-shadow:inset 0 5px 0 #2f8f5b}
 .ast-col{padding-top:14px}
+
+/* drawer detail LP */
+.dov{position:fixed;inset:0;background:#15191e80;backdrop-filter:blur(3px);z-index:15000}
+.dwr{position:fixed;right:12px;top:12px;bottom:12px;width:min(700px,calc(100vw - 24px));background:#fff;z-index:15001;overflow:auto;border-radius:20px;box-shadow:-20px 0 60px #15191e55;animation:dsl .25s ease both}
+@keyframes dsl{from{opacity:0;transform:translateX(30px)}}
+.dwh{padding:22px 24px 16px;background:radial-gradient(320px 200px at 100% 0,#f5a80038,transparent 70%),linear-gradient(135deg,#f6f7f9,#fff);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.dwh h2{font-family:var(--fh);font-size:30px;margin:10px 0 2px;letter-spacing:-.3px}.dwh small{color:var(--mu)}
+.dwb{padding:12px 24px 28px;display:flex;flex-direction:column;gap:12px}
+.lmap{height:250px;border-radius:14px;border:1px solid var(--line);isolation:isolate;background:#ececf4;flex:none}
+.mcap{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--mu)}.mcap a{font-weight:700;color:#4f46e5;text-decoration:none}
+.bdg{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft);margin-right:6px}
+.kt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kt>div{background:var(--soft);border-radius:12px;padding:10px 12px}.kt b{display:block;font-size:18px;font-family:var(--fh)}.kt small{font-size:11px;color:var(--mu);font-weight:600}
+@media(max-width:560px){.kt{grid-template-columns:1fr 1fr}.dwr{inset:0;width:auto;border-radius:0}}
+
+/* ================= LOGIN (rapi, dua panel) ================= */
+#loginModal{z-index:9999;background:radial-gradient(900px 500px at 10% 0,#f5a8004d,transparent 65%),#0f1317}
+.lg{width:100%;max-width:880px;min-height:540px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 40px 100px #000a}
+.lg-brand{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:36px 36px 30px;color:#fff;background:radial-gradient(circle at 105% -5%,#f5a800 0 90px,transparent 91px),linear-gradient(160deg,#1d252d,#0f1317)}
+.lg-bhead{display:flex;align-items:center;gap:12px;font:700 19px var(--fh)}
+.lg-logo{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.lg-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.lg-logo.fb{background:var(--y);color:#15191e;font:800 17px var(--fh)}
+.lg-bbody h1{font:700 29px/1.15 var(--fh);letter-spacing:-.6px;margin-bottom:12px}
+.lg-bbody p{color:#aab4be;font-size:14px;line-height:1.55;margin-bottom:18px}
+.lg-bbody ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13px;font-weight:600;color:#dfe5ea}
+.lg-bbody li{display:flex;align-items:center;gap:10px}
+.lg-bbody li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y);flex:none}
+.lg-brand small{color:#7f8b97;font-size:12px}
+.lg-form{position:relative;display:flex;flex-direction:column;justify-content:center;padding:44px 44px 40px}
+.lg-form header{margin-bottom:26px}
+.lg-form h2{font:700 30px/1.1 var(--fh);letter-spacing:-.8px;color:var(--ink)}
+.lg-form header p{margin-top:6px;color:var(--mu);font-size:13px;font-weight:500}
+.lg-f{display:block;margin-bottom:16px}
+.lg-f>span{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.lg-f input{width:100%;padding:12px 14px;font-size:14px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);outline:none;transition:box-shadow .15s}
+.lg-f input:focus{box-shadow:0 0 0 2px var(--ink)}
+.lg-pw{position:relative}
+.lg-pw input{padding-right:104px}
+.lg-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--soft);color:var(--ink2);font-size:12px;font-weight:700;border-radius:8px;padding:6px 10px;cursor:pointer}
+.lg-pw button:hover{background:var(--ink);color:#fff}
+.lg-err{min-height:20px;margin:-4px 0 10px;color:#b91c1c;font-size:13px;font-weight:600}
+.lg-btn{width:100%;border:0;border-radius:999px;padding:14px;background:var(--y);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;transition:background .15s}
+.lg-btn:hover{background:var(--yd)}
+.lg-btn:disabled{opacity:.7;cursor:wait}
+.lg-hint{margin-top:18px;padding:10px 12px;border-radius:12px;background:var(--amb-s);color:#6a5000;font-size:12px;line-height:1.6}
+.lg-load{position:absolute;inset:0;z-index:3;background:#fffffff5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+.lg-load b{font-size:16px}.lg-load small{color:var(--mu);font-size:12.5px;line-height:1.5;max-width:280px;min-height:38px}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid #e4e7eb;border-top-color:var(--y);animation:sp .8s linear infinite!important}
+.spin.sm{width:14px;height:14px;border-width:2px;display:inline-block;vertical-align:-2px;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lbar{width:210px;height:4px;border-radius:9px;background:#e9edf1;overflow:hidden}.lbar i{display:block;height:100%;width:40%;background:var(--y);animation:lb 1.2s ease-in-out infinite!important}
+@keyframes lb{0%{margin-left:-40%}100%{margin-left:100%}}
+@media(max-width:760px){
+ .lg{grid-template-columns:1fr;min-height:0;max-width:440px}
+ .lg-brand{padding:22px 24px;gap:0;background:linear-gradient(160deg,#1d252d,#0f1317)}
+ .lg-bbody,.lg-brand small{display:none}
+ .lg-form{padding:28px 24px 28px}
+}
+
+/* ================= INPUT MANUAL (formulir) ================= */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.how-i{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;border-radius:16px;background:var(--soft)}
+.how-i b{font:700 16px var(--fh)}.how-i span{font-size:12.5px;color:var(--mu);margin-bottom:8px;line-height:1.5}
+.mf{display:flex;flex-direction:column;gap:14px}
+.mf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.mf-f label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:4px}
+.mf-f input,.mf-f select{width:100%;padding:9px 12px;font-size:13px;border:0;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line);outline:none}
+.mf-f input:focus,.mf-f select:focus{box-shadow:0 0 0 2px var(--ink)}
+.mf-sec{display:flex;flex-direction:column;gap:10px}.mf-sec>.bt{align-self:flex-start}
+.mf-list{display:flex;flex-direction:column;gap:8px}
+.mf-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;align-items:end;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.mf-row .x{justify-self:start;height:34px;margin:0}
+.mf-chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer}
+.mf-hint{font-size:12.5px;color:var(--mu);background:var(--soft);border-radius:12px;padding:8px 12px}
+.mf-det{background:var(--soft);border-radius:14px;padding:10px 14px}
+.mf-det summary{cursor:pointer;font-size:13px;font-weight:700}
+.mf-mon{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mf-mi{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:4px 4px 4px 12px;box-shadow:0 0 0 1px var(--line)}
+.mf-mi span{font-size:12px;font-weight:800;color:var(--mu);width:28px;flex:none}
+.mf-mi input{flex:1;min-width:0;border:0;outline:0;padding:7px 8px;font-size:12.5px;background:transparent}
+.mf-mi:focus-within{box-shadow:0 0 0 2px var(--ink)}
+.mf-monf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-weight:700}.mf-monf span{margin-right:auto;color:var(--mu)}
+.mf-foot{position:sticky;bottom:-26px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 0 4px;margin-top:4px;background:linear-gradient(180deg,#fff0,#fff 30%);border-top:1px solid var(--line)}
+.mf-msg{margin-right:auto;font-size:12.5px;font-weight:600;line-height:1.5}.mf-msg.e{color:#b91c1c}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+
+.incc{display:grid;grid-template-columns:minmax(170px,230px) 1fr;gap:20px;align-items:center}
+.sgrid.incT{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+@media(max-width:700px){.incc{grid-template-columns:1fr}}
+
+/* ================= PLAN (kartu per LP) ================= */
+.pl-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.pl-head h2{font:700 28px var(--fh);letter-spacing:-.8px;margin:0}
+.pl-head p{flex-basis:100%;margin:0;color:var(--mu);font-size:13px}
+.pl-act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pl-sum{display:grid;grid-template-columns:minmax(250px,1.4fr) 1.2fr 1fr 1fr;gap:14px;margin-bottom:18px}
+.pl-t{background:var(--soft);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.pl-t small{display:block;font-size:12.5px;font-weight:700;color:var(--mu)}
+.pl-t b{display:block;font:700 28px/1.1 var(--fh);letter-spacing:-.6px;margin-top:4px}
+.pl-t b span{font-size:14px;font-weight:600;color:var(--mu);letter-spacing:0}
+.pl-t.hl{background:var(--y)}.pl-t.hl small{color:#5b4300}
+.pl-t.ring{flex-direction:row;align-items:center;gap:16px}
+.pl-up{margin-bottom:18px;background:var(--soft);border-radius:20px;padding:0 20px}
+.pl-up>summary{cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:16px 0;font-weight:700;list-style:none}
+.pl-up>summary::-webkit-details-marker{display:none}
+.pl-up>summary small{color:var(--mu);font-weight:600}
+.pl-upb{padding:0 0 18px}.pl-uprow{margin:10px 0}
+.pl-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pl-bar .fs{min-width:260px;border:0;border-radius:999px;box-shadow:0 0 0 1px var(--line);padding:9px 14px;font-size:13px}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pc{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pc.empty{background:transparent;box-shadow:none;border:2px dashed var(--line);align-items:flex-start;justify-content:space-between}
+.pc.empty .pc-h{width:100%}
+.pc-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pc-h h4{font:700 17px var(--fh);margin:0;cursor:pointer}.pc-h small{color:var(--mu);font-size:12px;font-weight:600}
+.pc-inc small{display:block;color:var(--mu);font-size:12px;font-weight:700}
+.pc-inc b{font:700 26px/1.15 var(--fh);letter-spacing:-.6px}
+.pc-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pc-st b{display:block;font:700 16px var(--fh)}.pc-st small{font-size:11px;color:var(--mu);font-weight:600}
+.pc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--mu)}
+.pc-a{display:flex;gap:6px}
+.pc-none{color:var(--mu);font-size:13px}
+@media(max-width:900px){.pl-sum{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pl-sum{grid-template-columns:1fr}.pl-bar .fs{min-width:0;width:100%}}
+
+.ast-bar .ast-add{min-width:200px}
+
+/* ================= PENGGUNA (manajemen user) ================= */
+.um-top h2{font:700 28px var(--fh);letter-spacing:-.8px;margin:0 0 14px}
+.um-grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;align-items:start}
+.um-grid.one{grid-template-columns:minmax(300px,480px)}
+.um-card{background:#fff;border-radius:22px;box-shadow:var(--sh);padding:22px 24px;min-width:0}
+.um-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.um-h h3{font:700 19px var(--fh);margin:0}.um-h p{margin:3px 0 0;color:var(--mu);font-size:13px}
+.um-me{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.um-me b{display:block;font-size:14px}.um-me small{color:var(--mu);font-size:12px;font-weight:600}
+.um-av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font:800 17px var(--fh);flex:none}
+.um-av.sm{width:34px;height:34px;font-size:14px}
+.um-form{display:flex;flex-direction:column;gap:14px}
+.um-pw{position:relative}.um-pw input{padding-right:104px}
+.um-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--soft);color:var(--ink2);font-size:12px;font-weight:700;border-radius:8px;padding:5px 10px;cursor:pointer}
+.um-pw button:hover{background:var(--ink);color:#fff}
+.um-form .mf-f input,.um-form .mf-f select{padding:11px 14px;font-size:14px}
+.um-form .mf-f input[readonly]{background:var(--soft);color:var(--mu)}
+.um-hint{display:block;margin-top:4px;color:var(--mu);font-size:12px}
+.um-meter{display:flex;align-items:center;gap:10px;margin-top:-6px}
+.um-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:1}
+.um-bar i{height:5px;border-radius:9px;background:#e4e9ee;transition:background .15s}
+.um-bar[data-s="1"] i:nth-child(-n+1){background:#d64545}
+.um-bar[data-s="2"] i:nth-child(-n+2){background:#e8a317}
+.um-bar[data-s="3"] i:nth-child(-n+3){background:#7bb661}
+.um-bar[data-s="4"] i{background:#2f8f5b}
+.um-meter span{font-size:12px;font-weight:700;color:var(--mu);min-width:44px;text-align:right}
+.um-msg{min-height:20px;font-size:13px;font-weight:600;line-height:1.5}.um-msg.e{color:#b91c1c}.um-msg.ok{color:#1d6b42}
+.um-note{background:var(--soft);border-radius:12px;padding:9px 12px;color:var(--mu);font-size:12.5px;line-height:1.5}
+.um-empty{padding:24px;text-align:center;color:var(--mu);font-size:13px}
+.um-scroll{overflow-x:auto}
+.um-t{width:100%;border-collapse:collapse;font-size:13px}
+.um-t th{text-align:left;font-size:12px;color:var(--mu);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+.um-t td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.um-t tr:last-child td{border-bottom:0}
+.um-u{display:flex;align-items:center;gap:10px}.um-u small{display:block;color:var(--mu);font-size:12px}
+.um-you{font-style:normal;font-size:10.5px;font-weight:800;background:var(--y);color:var(--ink);border-radius:99px;padding:1px 7px;margin-left:4px}
+.um-role{display:inline-block;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700}
+.um-role.a{background:var(--ink);color:var(--y)}.um-role.v{background:var(--soft);color:var(--ink2)}
+.um-dt{color:var(--mu);white-space:nowrap}.um-act{text-align:right;white-space:nowrap}
+@media(max-width:900px){.um-grid,.um-grid.one{grid-template-columns:1fr}}
+
+/* ================= PLAN · palet teal & navy (tata letak tidak berubah) ================= */
+#view-plan,#mcard.mp-theme{--pp-ink:#0c2b3a;--pp-deep:#0b4f6c;--pp-teal:#0f8b8d;--pp-teal-d:#0a6b6d;--pp-mint:#e3f4f2;--pp-sky:#e4edf9;--pp-lilac:#ebe8f8;--pp-coral:#d9573b;--pp-coral-s:#fde9e3;--pp-line:#cfe1e4;--pp-mu:#587482}
+#view-plan .pl-head h2{color:var(--pp-ink)}
+#view-plan .pl-head p{color:var(--pp-mu)}
+#view-plan .pl-head .fs,#view-plan .pl-bar .fs{box-shadow:0 0 0 1px var(--pp-line)}
+#view-plan .pl-bar .fs:focus{box-shadow:0 0 0 2px var(--pp-teal);outline:0}
+#view-plan .pl-t{background:var(--pp-mint);color:var(--pp-ink)}
+#view-plan .pl-t:nth-child(3){background:var(--pp-sky)}
+#view-plan .pl-t:nth-child(4){background:var(--pp-lilac)}
+#view-plan .pl-t small{color:var(--pp-mu)}
+#view-plan .pl-t b span{color:var(--pp-mu)}
+#view-plan .pl-t.hl{background:linear-gradient(135deg,var(--pp-deep),var(--pp-teal));color:#fff;box-shadow:0 16px 32px -16px #0b4f6ccc}
+#view-plan .pl-t.hl small{color:#cdeeed}
+#view-plan .pl-t .rg{background:conic-gradient(var(--c) calc(var(--p)*1%),#bfdcdc 0)}
+#view-plan .pl-up{background:#f1f8f8;box-shadow:0 0 0 1px var(--pp-line)}
+#view-plan .pl-up>summary{color:var(--pp-ink)}#view-plan .pl-up>summary small{color:var(--pp-mu)}
+#view-plan .drop{border-color:#9ec7cb;background:#fff;color:var(--pp-ink)}
+#view-plan .drop.over{border-color:var(--pp-teal);background:var(--pp-mint)}
+#view-plan .seg{box-shadow:0 0 0 1px var(--pp-line)}
+#view-plan .seg button{color:var(--pp-ink)}#view-plan .seg button:hover{background:var(--pp-mint)}
+#view-plan .seg button.on{background:var(--pp-deep);color:#fff}
+#view-plan .pc{border:1px solid var(--pp-line);box-shadow:inset 0 4px 0 var(--pp-teal),0 12px 28px -20px #0c2b3a80}
+#view-plan .pc.empty{border:2px dashed #a9cdd1;box-shadow:none;background:#f3fafa}
+#view-plan .pc-h h4{color:var(--pp-ink)}#view-plan .pc-h h4:hover{color:var(--pp-teal-d)}
+#view-plan .pc-h small,#view-plan .pc-inc small,#view-plan .pc-st small,#view-plan .pc-f,#view-plan .pc-none{color:var(--pp-mu)}
+#view-plan .pc-inc b{color:var(--pp-deep)}
+#view-plan .pc-st{border-color:var(--pp-line)}#view-plan .pc-st b{color:var(--pp-ink)}
+#view-plan .pill.g{background:#d1eeea;color:#0a5c5e}
+#view-plan .pill.r{background:var(--pp-coral-s);color:#b3412a}
+#view-plan .bt,#mcard.mp-theme .bt{background:var(--pp-deep);color:#fff}
+#view-plan .bt:hover,#mcard.mp-theme .bt:hover{background:var(--pp-teal-d)}
+#view-plan .bt:disabled,#mcard.mp-theme .bt:disabled{background:#9db7c2}
+#view-plan .bt.w,#mcard.mp-theme .bt.w{background:#fff;color:var(--pp-deep);box-shadow:0 0 0 1px var(--pp-line)}
+#view-plan .bt.w:hover,#mcard.mp-theme .bt.w:hover{background:#fff;box-shadow:0 0 0 1px var(--pp-teal)}
+#view-plan .btn-s,#mcard.mp-theme .btn-s{border-color:var(--pp-line);color:var(--pp-ink)}
+#view-plan .btn-s:hover,#mcard.mp-theme .btn-s:hover{background:var(--pp-deep);border-color:var(--pp-deep);color:#fff}
+#view-plan .btn-s.d,#mcard.mp-theme .btn-s.d{background:var(--pp-coral-s);border-color:#f1c4b8;color:#b3412a}
+#view-plan .btn-s.d:hover,#mcard.mp-theme .btn-s.d:hover{background:var(--pp-coral);border-color:var(--pp-coral);color:#fff}
+/* formulir & detail Plan (popup) */
+#mcard.mp-theme .sectt{background:linear-gradient(90deg,var(--pp-deep),var(--pp-teal));color:#fff;border:0}
+#mcard.mp-theme .mf-f label{color:var(--pp-mu)}
+#mcard.mp-theme .mf-f input,#mcard.mp-theme .mf-f select,#mcard.mp-theme .mf-mon input{box-shadow:0 0 0 1px var(--pp-line)}
+#mcard.mp-theme .mf-f input:focus,#mcard.mp-theme .mf-f select:focus,#mcard.mp-theme .mf-mon input:focus{box-shadow:0 0 0 2px var(--pp-teal);outline:0}
+#mcard.mp-theme .mf-row{background:var(--pp-mint)}
+#mcard.mp-theme .mf-hint,#mcard.mp-theme .mf-det{background:#eef6f7;color:var(--pp-ink)}
+#mcard.mp-theme .mf-foot{border-top-color:var(--pp-line)}
+#mcard.mp-theme .desc{color:var(--pp-mu)}
+#mcard.mp-theme input[type=month]{font-size:12px;padding:9px 6px 9px 10px}
+#mcard.mp-theme .mf-row[data-k="bat"]{grid-template-columns:1.1fr 1.35fr 1.35fr repeat(4,.8fr) auto}
+@media(max-width:760px){#mcard.mp-theme .mf-row[data-k="bat"]{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="loginModal" class="ov">
- <div class="lcard">
-  <!-- PLACEHOLDER LOGO: file "logo ut school.png" di repo GitHub (folder yang sama dengan index.html) -->
-  <div class="logo-slot"><img class="logo-img" alt="UT School"></div>
-  <h2>UT <span>School</span></h2>
-  <div class="sb">Consolidation Reporting System · 2026</div>
-  <form onsubmit="doLogin(event)">
-   <div class="lf"><label>Username</label><input id="lu" autocomplete="username" placeholder="admin atau viewer" required></div>
-   <div class="lf"><label>Password</label><input id="lp" type="password" autocomplete="current-password" placeholder="••••••••" required>
-    <label style="font-weight:500;font-size:12px;margin:6px 0 0;cursor:pointer"><input type="checkbox" style="width:auto;margin-right:6px" onchange="$('lp').type=this.checked?'text':'password'">Tampilkan password</label></div>
-   <button class="lbtn" id="lbtn" type="submit">MASUK KE SISTEM →</button>
-  </form>
-  <div class="lerr" id="lerr"></div>
-  <div class="lhint hide" id="lhint"><b>Mode demo</b> (belum terhubung ke spreadsheet)<br>Admin (HO): <code>admin</code> / <code>admin123</code> · Viewer: <code>viewer</code> / <code>viewer123</code></div>
- </div>
+ <main class="lg">
+  <aside class="lg-brand">
+   <div class="lg-bhead"><div class="lg-logo"><img class="logo-img" alt="UT School"></div><span>UT School</span></div>
+   <div class="lg-bbody">
+    <h1>Satu layar untuk seluruh Learning Point.</h1>
+    <p>Pantau capaian income, siswa, aset, dan laporan bulanan dari semua learning point.</p>
+    <ul><li>Plan vs Actual otomatis</li><li>Laporan lewat template atau input langsung</li><li>Peta sebaran &amp; peringkat LP</li></ul>
+   </div>
+   <small>Yayasan Karya Bakti United Tractors</small>
+  </aside>
+  <section class="lg-form">
+   <header><h2>Masuk</h2><p>Consolidation Reporting System · 2026</p></header>
+   <form onsubmit="doLogin(event)" novalidate>
+    <label class="lg-f" for="lu"><span>Username</span><input id="lu" autocomplete="username" placeholder="admin atau viewer" required></label>
+    <label class="lg-f" for="lp"><span>Password</span>
+     <div class="lg-pw"><input id="lp" type="password" autocomplete="current-password" placeholder="Masukkan password" required><button type="button" id="lpt" onclick="const i=$('lp'),s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'Sembunyikan':'Tampilkan'">Tampilkan</button></div></label>
+    <div class="lg-err" id="lerr" role="alert"></div>
+    <button class="lg-btn" id="lbtn" type="submit">Masuk ke sistem →</button>
+   </form>
+   <div class="lg-hint hide" id="lhint"><b>Mode demo</b> · belum terhubung ke spreadsheet<br>Admin (HO): <code>admin</code> / <code>admin123</code><br>Viewer: <code>viewer</code> / <code>viewer123</code></div>
+   <div class="lg-load hide" id="lload" role="status" aria-live="polite"><div class="spin"></div><b id="lt"></b><small id="ls"></small><div class="lbar"><i></i></div></div>
+  </section>
+ </main>
 </div>
 
+<div id="lpDrawer"></div>
 <!-- GENERIC MODAL -->
 <div id="modal" class="ov" onclick="if(event.target===this)closeModal()">
  <div class="mcard" id="mcard">
@@ -725,6 +918,7 @@ svg.lc{display:block;overflow:visible}
    </div>
   </div>
   <div class="demo hide" id="batchNote" style="background:#e8f0fe;border-color:#3f6fb5;color:#1a3c7a"></div>
+  <div class="demo hide" id="planNote"></div>
   <div class="demo hide" id="demoBar"><b>Data demo.</b> Angka dibuat otomatis untuk uji tampilan. Setelah Apps Script &amp; Spreadsheet siap, isi <code>CONFIG.API_URL</code> agar dashboard menampilkan laporan asli.</div>
 
   <!-- DASHBOARD -->
@@ -735,9 +929,7 @@ svg.lc{display:block;overflow:visible}
     <div class="card c1"><div class="hd">Perlu Perhatian</div>
      <div class="tog"><button id="tgLow" class="on" onclick="setAttn('low')">Capaian rendah</button><button id="tgAsset" onclick="setAttn('asset')">Aset rusak</button></div>
      <div id="attn"></div></div>
-    <div class="card click" onclick="showInfo('tot')"><div class="hd">Income Total (YTD)<span class="i">ⓘ</span></div><div id="g1"></div></div>
-    <div class="card click" onclick="showInfo('mand')"><div class="hd">Mandiri<span class="i">ⓘ</span></div><div id="g2"></div></div>
-    <div class="card click" onclick="showInfo('mandt')"><div class="hd">Mandatory<span class="i">ⓘ</span></div><div id="g3"></div></div>
+    <div class="card c3 click" onclick="showInfo('tot')"><div class="hd">Income (YTD)<span class="i">ⓘ</span></div><div class="incc"><div id="g1"></div><div class="sgrid incT" id="incTiles"></div></div></div>
     <div class="card rank"><div class="hd"><span id="rankTitle">Capaian Income per LP</span><select id="rankSel" onchange="S.rank=this.value;renderRank()"><option value="achv_asc">Urut: Terendah</option><option value="achv_desc">Urut: Tertinggi</option><option value="plan">Urut: Plan terbesar</option><option value="name">Urut: Nama A–Z</option></select></div>
      <div class="leg" id="rankLeg"></div>
      <div class="rs" id="rankList"></div></div>
@@ -753,18 +945,20 @@ svg.lc{display:block;overflow:visible}
    </div>
   </div>
 
+  <div id="view-plan" class="view"></div>
   <div id="view-summary" class="view"></div>
   <div id="view-asset" class="view"></div>
   <div id="view-input" class="view"></div>
+  <div id="view-users" class="view"></div>
  </div>
 </div>
 
 <script>
 /* ============ CONFIG ============ */
 const CONFIG={
-  API_URL:"https://script.google.com/macros/s/AKfycbyhewT1OuskIIVwF_RpPLFD5wZYAtSOP_J0S2sJPY_XHO8GNkBODRuEyjUPGuYM1i_S_g/exec",                       // Tempel URL Apps Script (/exec) di sini. Kosong = mode demo.
+  API_URL:"https://script.google.com/macros/s/AKfycbyrRRtYfMGuHPEPL1oO_cYhigqZ0_KhsswQ-5uec5DeB0-cP-OkYw5fTjEZNq56Znm0/exec",                       // Tempel URL Apps Script (/exec) di sini. Kosong = mode demo.
   LOGO:"logo ut school.png",        // nama file logo di GitHub
-  TEMPLATE_URL:"Template_Laporan_LP.xlsx",   // template Excel untuk LP (taruh di folder yang sama)
+  // Template Excel LP kini tertanam di dalam file ini (lihat TEMPLATE_B64 di bagian bawah)
   LAST_DUE_MONTH:10,                // di mode server nilai ini diambil dari sheet Config
   YEAR:2026                         // di mode server nilai ini diambil dari sheet Config
 };
@@ -794,7 +988,7 @@ let LPS=LP_MASTER.map((x,i)=>({id:"LP"+String(i+1).padStart(2,"0"),name:x[0],reg
   assets:[{name,cond}]}                                                                                   */
 let REP={},DEMO=true,SESSION=null,lokMap=null,lokLayer=null,lastAttn=[],lastGroups=[];
 let BM=[],BR=[],BX={by:{},spans:{}},AE=null,BMF={key:"",start:"",end:""};   // BM/BR = periode & catatan batch semua tahun dari server
-let YR={},YEARS=[];   // YR[tahun] = laporan tahun itu (cache); REP selalu menunjuk ke laporan tahun yang dipilih (S.year)
+let YR={},YEARS=[],PL={},PU={files:[],busy:false,msg:""};   // YR[tahun] = laporan tahun itu (cache); REP selalu menunjuk ke laporan tahun yang dipilih (S.year)
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function genDemo(year){year=year||CONFIG.YEAR;if(year>CONFIG.YEAR)return {};const D=year<CONFIG.YEAR?12:CONFIG.LAST_DUE_MONTH;
  const R=rng(year),out={},cust=["PT Pamapersada Nusantara","PT Kideco Jaya Agung","PT Berau Coal","PT Adaro Indonesia","PT Bukit Asam","PT Freeport Indonesia","PT Vale Indonesia","PT Kaltim Prima Coal","PT Bumi Resources","PT Antam"];
@@ -817,7 +1011,7 @@ function genDemo(year){year=year||CONFIG.YEAR;if(year>CONFIG.YEAR)return {};cons
    out[lp.id+"|"+m]={lp:lp.id,year,month:m,status:st,pic:"PIC "+lp.name,
     kesiswaan:{batches:[{name:"Batch "+(39-off),seleksi,psikotes:ps,interview:iv,mcu:mc}],bintalsik:hasBin?{seleksi:Math.round(seleksi*.6),psikotes:Math.round(ps*.6),interview:Math.round(iv*.6),mcu:Math.round(mc*.6),lokasi:sites[Math.floor(R()*4)]}:null},
     akademik:{batches:bat,csr},
-    kipl:{mandiri:{plan:annM*m/12,actual:aM},mandatory:{plan:annD*m/12,actual:aD},customers:cs,fasusPlan:fPlan,fasusUsed:Math.round(fPlan*fRate*Math.min(1,m/8))},
+    kipl:{mandiri:{plan:0,actual:0},mandatory:{plan:(annM+annD)*m/12,actual:aM+aD},customers:cs,fasusPlan:fPlan,fasusUsed:Math.round(fPlan*fRate*Math.min(1,m/8))},
     assets};
   }
  });
@@ -835,6 +1029,22 @@ function dueFor(y){
  return Math.max(base,mx);
 }
 const dueNow=()=>dueFor(S.year);
+/* ---- PLAN (benchmark tahunan, diunggah HO) ----
+   plan={lp,year,pic,mandiri,mandatory,m_mandiri[12]|null,m_mandatory[12]|null,cust,fasus,batches:[{name,start:"yyyy-mm",end,kelas,siswa,seleksi,mcu}]}
+   Actual = laporan bulanan. Bila LP belum punya plan tahun itu, dashboard memakai angka plan dari laporan lama (kompatibilitas). */
+const planOf=id=>(PL[S.year]||{})[id];
+/* Mandiri sudah dihapus: sisa data lama (Mandiri) dilipat ke Income (jalur "mandatory") saat dimuat, total tidak berubah. */
+function foldIncome(reps,plans){
+ Object.values(reps||{}).forEach(r=>{const k=r.kipl;if(k&&k.mandiri&&(k.mandiri.plan||k.mandiri.actual)){k.mandatory.plan=(k.mandatory.plan||0)+(k.mandiri.plan||0);k.mandatory.actual=(k.mandatory.actual||0)+(k.mandiri.actual||0);k.mandiri={plan:0,actual:0}}});
+ const eff=(a,ann)=>a&&a.some(v=>v>0)?a.map(v=>v||0):Array(12).fill((ann||0)/12);
+ Object.values(plans||{}).forEach(p=>{
+  if(p.m_mandiri&&p.m_mandiri.some(v=>v>0)){const a=eff(p.m_mandatory,p.mandatory),b=eff(p.m_mandiri,p.mandiri);p.m_mandatory=a.map((v,i)=>v+b[i])}
+  p.m_mandiri=null;if(p.mandiri){p.mandatory=(p.mandatory||0)+p.mandiri}p.mandiri=0;
+ });
+}
+function planYTD(p,kind,m){const a=p["m_"+kind];if(a&&a.some(v=>v>0))return a.slice(0,m).reduce((t,v)=>t+(v||0),0);return(p[kind]||0)*m/12}
+function bPlan(id,b){const pl=planOf(id);if(!pl)return b.siswaPlan||0;const k=batchKey(b.name),m=pl.batches.find(x=>batchKey(x.name)===k);return m?m.siswa:0}
+function pInc(id,x){const pl=planOf(id);return pl?planYTD(pl,"mandiri",x.month)+planYTD(pl,"mandatory",x.month):x.kipl.mandiri.plan+x.kipl.mandatory.plan}
 function yearList(){
  const ys=[CONFIG.YEAR,new Date().getFullYear(),S.year,...YEARS,...Object.keys(YR).map(Number)].filter(y=>y>=2000&&y<=2100);
  const lo=Math.max(2000,Math.min(...ys)-1),hi=Math.min(2100,Math.max(...ys)+1),out=[];
@@ -888,7 +1098,7 @@ function histRows(k,lpId){
  out.sort((x,y)=>x.r.v-y.r.v||x.id.localeCompare(y.id));
  return out.map(({id,r})=>{const lp=LPS.find(l=>l.id===id);if(!lp)return"";
   const rk=(r.rek||[]).filter(b=>batchKey(b.name)===k),rg=(r.reg||[]).filter(b=>batchKey(b.name)===k),f=(a,g)=>a.length?sum(a,g):"—",A=showA();
-  return`<tr class="cl" onclick="openLP('${id}')"><td><b>${esc(lp.name)}</b></td><td>${ymStr(r.v)}</td>${A?`<td>${f(rk,b=>b.seleksi)}</td><td>${f(rk,b=>b.psikotes)}</td><td>${f(rk,b=>b.interview)}</td><td>${f(rk,b=>b.mcu)}</td><td>${f(rg,b=>b.siswa)}</td>`:""}${showP()?`<td>${f(rg,b=>b.siswaPlan)}</td>`:""}${A?`<td>${f(rg,b=>b.ojt)}</td>`:""}</tr>`});
+  return`<tr class="cl" onclick="openLP('${id}')"><td><b>${esc(lp.name)}</b></td><td>${ymStr(r.v)}</td>${A?`<td>${f(rk,b=>b.seleksi)}</td><td>${f(rk,b=>b.psikotes)}</td><td>${f(rk,b=>b.interview)}</td><td>${f(rk,b=>b.mcu)}</td><td>${f(rg,b=>b.siswa)}</td>`:""}${showP()?`<td>${f(rg,b=>bPlan(id,b))}</td>`:""}${A?`<td>${f(rg,b=>b.ojt)}</td>`:""}</tr>`});
 }
 function showBatchHistory(){
  const k=S.batch;if(k==="all")return;
@@ -922,35 +1132,45 @@ const stPill=s=>`<span class="pill ${stLabel[s][1]}">${stLabel[s][0]}</span>`;
 function lpList(){return LPS.filter(l=>(S.region==="all"||l.region===S.region)&&(S.coord==="all"||(S.coord==="direct"?!l.coord:l.coord===S.coord)))}
 const curStatus=(id,m)=>(REP[id+"|"+m]||{status:"missing"}).status;
 function latest(id,m){for(let k=m;k>=1;k--){const r=REP[id+"|"+k];if(r&&r.status==="submitted")return r}return null}
+/* Aset diambil dari laporan terakhir (s.d. periode) yang final atau sudah memuat aset (termasuk draft hasil input aset manual). */
+function latestAssetRep(id,m){for(let k=m;k>=1;k--){const r=REP[id+"|"+k];if(r&&(r.status==="submitted"||(r.assets&&r.assets.length)))return r}return null}
+/* Laporan "virtual" untuk LP yang baru punya Plan (belum ada laporan bulanan); hanya dipakai di mode Plan saja, tidak pernah disimpan. */
+function planOnlyRep(pl,m){return{virtual:true,month:m,pic:pl.pic||"",kesiswaan:{batches:[],bintalsik:null},akademik:{batches:(pl.batches||[]).map(b=>({name:b.name,kelas:b.kelas,siswaPlan:b.siswa,siswa:0,ojt:0})),csr:{program:0,sekolah:0,peserta:0}},kipl:{mandiri:{plan:0,actual:0},mandatory:{plan:0,actual:0},customers:[],fasusPlan:pl.fasus,fasusUsed:0},assets:[]}}
 function metrics(lp,m=S.month){
- let r=latest(lp.id,m),nb=0,bm=null;const stale=!!(r&&r.month<m);
+ let r=latest(lp.id,m),nb=0,bm=null;
+ if(!r&&S.pa==="plan"){const p0=planOf(lp.id);if(p0)r=planOnlyRep(p0,m)}   // mode "Plan saja": LP yang baru punya plan (belum ada laporan) tetap tampil
+ const stale=!!(r&&r.month<m);
  if(S.batch!=="all"){
   const rb=latestBatch(lp.id,m,S.batch),f=b=>batchKey(b.name)===S.batch;   // rb boleh berasal dari tahun sebelumnya
   if(rb){nb=1;bm=rb.month}
   if(r||rb){const base=r||{month:rb.month,pic:"",kesiswaan:{batches:[],bintalsik:null},akademik:{batches:[],csr:{program:0,sekolah:0,peserta:0}},kipl:{mandiri:{plan:0,actual:0},mandatory:{plan:0,actual:0},customers:[],fasusPlan:0,fasusUsed:0},assets:[]};
    r={...base,kesiswaan:{...base.kesiswaan,batches:rb?(rb.rek||[]).filter(f):[]},akademik:{...base.akademik,batches:rb?(rb.reg||[]).filter(f):[]}}}   // salinan; data asli tidak diubah
  }
- const o={lp,status:curStatus(lp.id,m),rep:r,stale,nb,batchMonth:bm};
+ const ar=latestAssetRep(lp.id,m),ast=ar?ar.assets:[];
+ const o={lp,status:curStatus(lp.id,m),rep:r,stale,nb,batchMonth:bm,ast,astMonth:ar?ar.month:null,assetN:ast.length,bad:ast.filter(a=>a.cond==="Rusak").length};
  if(!r)return{...o,plan:0,actual:0,achv:null,mand:{plan:0,actual:0},mandt:{plan:0,actual:0}};
  const k=r.kipl,kb=r.kesiswaan.batches;
- o.mand=k.mandiri;o.mandt=k.mandatory;o.plan=k.mandiri.plan+k.mandatory.plan;o.actual=k.mandiri.actual+k.mandatory.actual;o.achv=pc(o.actual,o.plan);
+ const pl=planOf(lp.id);o.hasPlan=!!pl;
+ if(pl){o.mand={plan:planYTD(pl,"mandiri",r.month),actual:k.mandiri.actual};o.mandt={plan:planYTD(pl,"mandatory",r.month),actual:k.mandatory.actual}}else{o.mand=k.mandiri;o.mandt=k.mandatory}
+ o.plan=o.mand.plan+o.mandt.plan;o.actual=o.mand.actual+o.mandt.actual;o.achv=pc(o.actual,o.plan);
  o.sel=sum(kb,b=>b.seleksi);o.psi=sum(kb,b=>b.psikotes);o.itv=sum(kb,b=>b.interview);o.mcu=sum(kb,b=>b.mcu);
- o.sPlan=sum(r.akademik.batches,b=>b.siswaPlan);o.siswa=sum(r.akademik.batches,b=>b.siswa);o.ojt=sum(r.akademik.batches,b=>b.ojt);
- o.cust=k.customers.length;o.fU=k.fasusUsed;o.fP=k.fasusPlan;o.bad=r.assets.filter(a=>a.cond==="Rusak").length;
+ o.sPlan=pl?sum(pl.batches.filter(b=>S.batch==="all"||batchKey(b.name)===S.batch),b=>b.siswa):sum(r.akademik.batches,b=>b.siswaPlan);o.siswa=sum(r.akademik.batches,b=>b.siswa);o.ojt=sum(r.akademik.batches,b=>b.ojt);
+ o.cust=k.customers.length;o.fU=k.fasusUsed;o.fP=pl?pl.fasus:k.fasusPlan;o.cP=pl?pl.cust:0
  return o;
 }
 function agg(ms){
  const a=ms.filter(x=>x.rep),T={n:ms.length,sub:ms.filter(x=>x.status==="submitted").length,draft:ms.filter(x=>x.status==="draft").length,rep:a.length};
- ["plan","actual","sel","psi","itv","mcu","sPlan","siswa","ojt","cust","fU","fP","bad"].forEach(k=>T[k]=sum(a,x=>x[k]));
+ ["plan","actual","sel","psi","itv","mcu","sPlan","siswa","ojt","cust","cP","fU","fP"].forEach(k=>T[k]=sum(a,x=>x[k]));
+ T.bad=sum(ms,x=>x.bad||0);
  T.mPlan=sum(a,x=>x.mand.plan);T.mAct=sum(a,x=>x.mand.actual);T.dPlan=sum(a,x=>x.mandt.plan);T.dAct=sum(a,x=>x.mandt.actual);
  T.achv=pc(T.actual,T.plan);
  T.csrP=sum(a,x=>x.rep.akademik.csr.program);T.csrS=sum(a,x=>x.rep.akademik.csr.sekolah);T.csrQ=sum(a,x=>x.rep.akademik.csr.peserta);
  const bs=a.map(x=>x.rep.kesiswaan.bintalsik).filter(Boolean);
  T.binN=bs.length;T.binSel=sum(bs,b=>b.seleksi);T.binPsi=sum(bs,b=>b.psikotes);T.binItv=sum(bs,b=>b.interview);T.binMcu=sum(bs,b=>b.mcu);T.binLok=[...new Set(bs.map(b=>b.lokasi))].length;
- T.assets=sum(a,x=>x.rep.assets.length);
+ T.assets=sum(ms,x=>x.assetN||0);
  return T;
 }
-function batchAgg(ms){const o={};ms.filter(x=>x.rep).forEach(x=>x.rep.akademik.batches.forEach(b=>{const g=o[b.name]||(o[b.name]={kelas:0,plan:0,siswa:0,ojt:0,lp:0});g.kelas+=b.kelas||0;g.plan+=b.siswaPlan||0;g.siswa+=b.siswa||0;g.ojt+=b.ojt||0;g.lp++}));return o}
+function batchAgg(ms){const o={};ms.filter(x=>x.rep).forEach(x=>x.rep.akademik.batches.forEach(b=>{const g=o[b.name]||(o[b.name]={kelas:0,plan:0,siswa:0,ojt:0,lp:0});g.kelas+=b.kelas||0;g.plan+=bPlan(x.lp.id,b);g.siswa+=b.siswa||0;g.ojt+=b.ojt||0;g.lp++}));return o}
 
 /* ============ KOMPONEN GRAFIK (SVG, tanpa library) ============ */
 function gauge(parts,big,sub){
@@ -989,21 +1209,21 @@ function lineChart(labels,series){
 }
 
 /* ============ MODAL ============ */
-function openModal(title,html,wide){$("mTitle").textContent=title;$("mBody").innerHTML=html;$("mcard").classList.toggle("wide",!!wide);$("modal").classList.add("open")}
+function openModal(title,html,wide){$("mcard").classList.remove("mp-theme");$("mTitle").textContent=title;$("mBody").innerHTML=html;$("mcard").classList.toggle("wide",!!wide);$("modal").classList.add("open")}
 function closeModal(){$("modal").classList.remove("open")}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeLP()}});
 const chip=(v,l,c)=>`<span class="ch" style="--c:${c}"><b>${v}</b>${l}</span>`;
 const tbl=(heads,rows,emptyMsg)=>`<div class="tw"><table class="t"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")||`<tr><td colspan="${heads.length}" class="empty">${emptyMsg||"Tidak ada data."}</td></tr>`}</tbody></table></div>`;
 function incHeads(){return["Learning Point",...(showP()?["Plan YTD"]:[]),...(showA()?["Actual YTD"]:[]),...(cmp()?["Capaian"]:[])]}
 function incRows(ms,kind){
- return ms.filter(x=>x.rep).map(x=>{const o=kind==="mand"?x.mand:kind==="mandt"?x.mandt:{plan:x.plan,actual:x.actual},p=pc(o.actual,o.plan);return{x,o,p}})
+ return ms.filter(x=>x.rep).map(x=>{const o={plan:x.plan,actual:x.actual},p=pc(o.actual,o.plan);return{x,o,p}})
  .sort((a,b)=>cmp()?(a.p??999)-(b.p??999):S.pa==="plan"?b.o.plan-a.o.plan:b.o.actual-a.o.actual)
  .map(({x,o,p})=>`<tr class="cl" onclick="openLP('${x.lp.id}')"><td><b>${esc(x.lp.name)}</b></td>${showP()?`<td>${rp(o.plan)}</td>`:""}${showA()?`<td>${rp(o.actual)}</td>`:""}${cmp()?`<td style="background:${heatBg(p)}"><b>${fp(p)}</b></td>`:""}</tr>`);
 }
 function showInfo(key){
  const ms=lpList().map(l=>metrics(l)),T=agg(ms),per=MONTHS[S.month-1]+" "+S.year,md=PA_LABEL[S.pa];
- if(key==="tot"||key==="mand"||key==="mandt"){
-  const t=key==="tot"?[T.plan,T.actual]:key==="mand"?[T.mPlan,T.mAct]:[T.dPlan,T.dAct],nm=key==="tot"?"Income Total":key==="mand"?"Income Mandiri":"Income Mandatory";
+ if(key==="tot"){
+  const t=[T.plan,T.actual],nm="Income";
   openModal(nm+" · "+md+" · s.d. "+per,`<div class="desc">Income kumulatif tahun berjalan (YTD), dari laporan terakhir tiap LP. ${cmp()?"Diurutkan dari capaian terendah.":"Hanya menampilkan data "+md+"; diurutkan dari nilai terbesar."}</div><div class="chips">${showP()?chip(rp(t[0]),"Plan","#3f6fb5"):""}${showA()?chip(rp(t[1]),"Actual","#2f8f5b"):""}${cmp()?chip(fp(pc(t[1],t[0])),"Capaian","#f5a800")+chip(rp(t[0]-t[1]),"Gap","#d64545"):""}</div>`+tbl(incHeads(),incRows(ms,key)),true);
  }else if(key==="sis"){
   const rows=ms.filter(x=>x.rep).sort((a,b)=>cmp()?pc(a.siswa,a.sPlan)-pc(b.siswa,b.sPlan):S.pa==="plan"?b.sPlan-a.sPlan:b.siswa-a.siswa).map(x=>{const p=pc(x.siswa,x.sPlan);return`<tr class="cl" onclick="openLP('${x.lp.id}')"><td><b>${esc(x.lp.name)}</b></td>${showA()?`<td>${x.siswa}</td>`:""}${showP()?`<td>${x.sPlan}</td>`:""}${cmp()?`<td style="background:${heatBg(p)}"><b>${fp(p)}</b></td>`:""}${showA()?`<td>${x.ojt}</td>`:""}</tr>`});
@@ -1018,28 +1238,46 @@ function showInfo(key){
 // MODE DEMO saja. Setelah Apps Script siap (langkah berikutnya), login diverifikasi server dan password tidak ada di file ini.
 const DEMO_USERS={admin:{pw:"admin123",role:"admin",name:"HO · Admin"},viewer:{pw:"viewer123",role:"viewer",name:"Viewer"}};
 const isAdmin=()=>SESSION&&SESSION.role==="admin";
-async function api(action,payload={}){
- const res=await fetch(CONFIG.API_URL,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,token:SESSION&&SESSION.token,...payload})});
+async function api(action,payload={},ms=60000){
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);let res;
+ try{res=await fetch(CONFIG.API_URL,{method:"POST",redirect:"follow",signal:ac.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,token:SESSION&&SESSION.token,...payload})})}
+ catch(e){throw new Error(e.name==="AbortError"?"Server tidak merespons dalam "+Math.round(ms/1000)+" detik. Periksa koneksi internet lalu coba lagi.":"Tidak dapat terhubung ke server. Periksa koneksi internet atau URL deployment.")}
+ finally{clearTimeout(tm)}
  let j;try{j=JSON.parse(await res.text())}catch(e){throw new Error("Apps Script tidak merespons JSON. Periksa deployment (Who has access: Anyone).")}
  if(j&&j.ok===false&&j.code==="AUTH"){try{sessionStorage.removeItem("utschool_session")}catch(e){}alert(j.message||"Sesi berakhir.");location.reload();throw new Error(j.message)}
  return j;
 }
 function toast(msg,kind){const t=document.createElement("div");t.className="toast "+(kind||"");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),4200)}
 function saveSession(){try{sessionStorage.setItem("utschool_session",JSON.stringify(SESSION))}catch(e){}}
+let LT=[];
+const stopLoginTimers=()=>{LT.forEach(clearTimeout);LT=[]};
+function loginBusy(on,title,sub){
+ $("lload").classList.toggle("hide",!on);$("lbtn").disabled=on;$("lbtn").innerHTML=on?'<span class="spin sm"></span>Memproses…':"Masuk ke sistem →";
+ ["lu","lp"].forEach(i=>$(i).disabled=on);if(on&&title){$("lt").textContent=title;$("ls").textContent=sub||""}
+}
+function loginTimers(){
+ stopLoginTimers();const set=(ms,t,x)=>LT.push(setTimeout(()=>{$("lt").textContent=t;$("ls").textContent=x},ms));
+ set(3000,"Menghubungi server…","Mohon tunggu, jangan menutup atau memuat ulang halaman.");
+ set(8000,"Server sedang bersiap…","Setelah lama tidak dipakai, server Google Apps Script butuh sekitar 5–20 detik untuk aktif. Ini normal, bukan error.");
+ set(25000,"Masih menunggu respons…","Koneksi atau server sedang lambat. Login dibatalkan otomatis bila tidak ada respons.");
+}
 async function doLogin(e){
- e.preventDefault();const u=$("lu").value.trim().toLowerCase(),p=$("lp").value,btn=$("lbtn");$("lerr").textContent="";btn.disabled=true;
+ e.preventDefault();const u=$("lu").value.trim().toLowerCase(),p=$("lp").value;$("lerr").textContent="";
+ loginBusy(true,"Memeriksa akun…","Memverifikasi username dan password.");loginTimers();let ok=false;
  try{
-  if(CONFIG.API_URL){const r=await api("login",{username:u,password:p});if(!r.ok)throw new Error(r.message||"Login gagal.");SESSION={role:r.role,name:r.name,token:r.token}}
-  else{const d=DEMO_USERS[u];if(!d||d.pw!==p)throw new Error("Username atau password salah.");SESSION={role:d.role,name:d.name,token:"demo"}}
-  saveSession();enterApp();
- }catch(err){$("lerr").textContent=err.message}finally{btn.disabled=false}
+  if(CONFIG.API_URL){const r=await api("login",{username:u,password:p},45000);if(!r.ok)throw new Error(r.message||"Login gagal.");SESSION={role:r.role,name:r.name,username:r.username||u,token:r.token}}
+  else{const d=DEMO_USERS[u];if(!d||d.pw!==p)throw new Error("Username atau password salah.");SESSION={role:d.role,name:d.name,username:u,token:"demo"}}
+  stopLoginTimers();ok=true;$("lt").textContent="Login berhasil";$("ls").textContent="Memuat data dashboard…";saveSession();await enterApp();
+ }catch(err){stopLoginTimers();if(!ok)SESSION=null;$("lerr").textContent=err.message}
+ finally{loginBusy(false)}
 }
 function logout(){if(confirm("Keluar dari sistem?")){try{sessionStorage.removeItem("utschool_session")}catch(e){}location.reload()}}
 async function enterApp(){
- $("loginModal").classList.add("hide");$("app").classList.remove("hide");
- $("who").textContent=SESSION.name;$("who").className="who "+SESSION.role;
+ $("app").classList.remove("hide");$("who").textContent=SESSION.name;$("who").className="who "+SESSION.role;
  if(window.innerWidth<=700)$("sidebar").classList.add("collapsed");
- renderNav();await loadData(false);
+ renderNav();
+ if(CONFIG.API_URL&&!SESSION.username)api("me").then(r=>{if(r&&r.ok&&r.username){SESSION.username=r.username;saveSession()}}).catch(()=>{});   // sesi lama belum menyimpan username
+ try{await loadData(false)}finally{$("loginModal").classList.add("hide")}   // overlay login tetap tampil (dengan loading) sampai data siap
 }
 
 /* ============ DATA ============ */
@@ -1049,7 +1287,7 @@ async function loadData(manual){
  try{
   if(CONFIG.API_URL){
    const y=S.year,firstLoad=!YEARS.length&&!Object.keys(YR).length,r=await api("reports",{year:y});if(!r.ok)throw new Error(r.message||"Gagal mengambil data.");
-   YR[y]=r.reports||{};DEMO=false;BM=r.batchMaster||[];BR=r.batchRecords||[];if(Array.isArray(r.years))YEARS=r.years.map(Number).filter(Boolean);
+   YR[y]=r.reports||{};PL[y]=r.plans||{};foldIncome(YR[y],PL[y]);DEMO=false;BM=r.batchMaster||[];BR=r.batchRecords||[];if(Array.isArray(r.years))YEARS=r.years.map(Number).filter(Boolean);
    if(y!==S.year)return;   // pengguna sudah pindah tahun; data tahun ini tetap tersimpan di cache
    if(r.config){const dy=r.config.defaultYear!=null?r.config.defaultYear:(firstLoad?r.config.year:null);if(dy!=null){CONFIG.YEAR=dy;CONFIG.LAST_DUE_MONTH=r.config.lastDueMonth;if(!S.yearTouched&&S.year!==dy){S.year=dy;return await loadData(false)}}}
    if(Array.isArray(r.lps)&&r.lps.length)LPS=r.lps.map(l=>({id:l.id,name:l.name,region:l.region,coord:l.coord||"",ll:[l.lat,l.lng]}));
@@ -1065,13 +1303,15 @@ async function loadData(manual){
 
 /* ============ NAVIGASI ============ */
 const ICON={dashboard:'<path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/>',status:'<path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>',summary:'<path d="M4 4h16v4H4zm0 6h10v10H4zm12 0h4v10h-4z"/>',input:'<path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/>',asset:'<path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9z"/>',out:'<path d="M10 17l1.4-1.4L8.8 13H20v-2H8.8l2.6-2.6L10 7l-5 5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z"/>'};
-const VIEWS={dashboard:"Dashboard Overview",summary:"Ringkasan Konsolidasi",asset:"Daftar Aset per LP",input:"Input Data"};
+ICON.plan='<path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/>';
+ICON.users='<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/>';
+const VIEWS={dashboard:"Dashboard Overview",plan:"Plan (Benchmark)",summary:"Ringkasan Konsolidasi",asset:"Daftar Aset per LP",input:"Input Data",users:"Pengguna"};
 function renderNav(){
- const items=Object.entries(VIEWS).filter(([k])=>k!=="input"||isAdmin()).map(([k,v])=>`<div class="nl ${S.view===k?"on":""}" onclick="switchView('${k}')"><svg viewBox="0 0 24 24">${ICON[k]}</svg><span class="nt">${v}</span>${k==="input"?'<span class="nt soon">ADMIN</span>':""}</div>`).join("");
+ const items=Object.entries(VIEWS).filter(([k])=>k!=="input"||isAdmin()).map(([k,v])=>`<div class="nl ${S.view===k?"on":""}" onclick="switchView('${k}')"><svg viewBox="0 0 24 24">${ICON[k]}</svg><span class="nt">${k==="users"&&!isAdmin()?"Akun Saya":v}</span>${k==="input"?'<span class="nt soon">ADMIN</span>':""}</div>`).join("");
  $("nav").innerHTML=items+`<div style="margin-top:auto;margin-bottom:12px"><div class="nl" style="color:#ef4444" onclick="logout()"><svg viewBox="0 0 24 24">${ICON.out}</svg><span class="nt">Keluar</span></div></div>`;
 }
 function toggleSidebar(){$("sidebar").classList.toggle("collapsed");setTimeout(()=>lokMap&&lokMap.invalidateSize(),300)}
-function switchView(v){S.view=v;document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");renderNav();renderAll();if(v==="dashboard")setTimeout(()=>lokMap&&lokMap.invalidateSize(),100)}
+function switchView(v){S.view=v;if(v==="users")$("view-users").innerHTML="";document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");renderNav();renderAll();if(v==="users")loadUsers();if(v==="dashboard")setTimeout(()=>lokMap&&lokMap.invalidateSize(),100)}
 function toggleFullScreen(){const el=document.documentElement;if(!document.fullscreenElement&&!document.webkitFullscreenElement)(el.requestFullscreen||el.webkitRequestFullscreen).call(el);else(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
 ["fullscreenchange","webkitfullscreenchange"].forEach(e=>document.addEventListener(e,()=>setTimeout(()=>lokMap&&lokMap.invalidateSize(),250)));
 
@@ -1083,9 +1323,12 @@ function renderFilters(){
  <label>Koordinator:</label><select class="fs" style="min-width:110px" onchange="S.coord=this.value;renderAll()"><option value="all">Semua</option>${["Medan","Surabaya","Makassar"].map(c=>`<option value="${c}" ${S.coord===c?"selected":""}>${c}</option>`).join("")}<option value="direct" ${S.coord==="direct"?"selected":""}>Langsung HO</option></select>
  <label>Batch:</label><select class="fs" style="min-width:110px" onchange="S.batch=this.value;renderAll()"><option value="all">Semua Batch</option>${batchList().map(b=>`<option value="${esc(b)}" ${S.batch===b?"selected":""}>${esc(b)}</option>`).join("")}</select>
  <label>Data:</label><select class="fs" style="min-width:130px" onchange="S.pa=this.value;renderAll()"><option value="both" ${S.pa==="both"?"selected":""}>Plan vs Actual</option><option value="plan" ${S.pa==="plan"?"selected":""}>Plan saja</option><option value="actual" ${S.pa==="actual"?"selected":""}>Actual saja</option></select>`;
- const bn=$("batchNote");bn.classList.toggle("hide",S.batch==="all"||S.view==="input");
+ const bn=$("batchNote");bn.classList.toggle("hide",S.batch==="all"||S.view==="input"||S.view==="plan"||S.view==="users");
  bn.innerHTML=`<b>Filter batch: ${esc(S.batch)}</b> · periode ${spanText(S.batch)}. Rekrutmen/MCU dan Siswa/OJT menampilkan batch ini secara utuh, termasuk laporan dari tahun kalender lain selama batch berlangsung. Income, customer, Fasus, CSR, Bintalsik, dan aset dilaporkan per LP (bukan per batch) sehingga tidak ikut disaring.`+(S.view==="asset"?" Daftar aset tidak dipengaruhi batch.":"")+` <button class="btn-s" onclick="showBatchHistory()">Riwayat batch</button>`;
- $("fbar").classList.toggle("hide",S.view==="input");
+ $("fbar").classList.toggle("hide",S.view==="input"||S.view==="plan"||S.view==="users");
+ const pn=$("planNote"),miss=LPS.filter(l=>!planOf(l.id)).length,waiting=S.pa==="both"?LPS.filter(l=>planOf(l.id)&&!latest(l.id,S.month)).length:0;   // sudah punya Plan, belum ada laporan Actual final
+ pn.classList.toggle("hide",DEMO||(!miss&&!waiting)||S.view==="input"||S.view==="plan"||S.view==="users");
+ pn.innerHTML=(miss?`<b>${miss} dari ${LPS.length} LP belum memiliki Plan ${S.year}.</b> Capaian LP tersebut memakai angka plan dari laporan lama (jika ada) atau belum bisa dihitung. <button class="btn-s" onclick="switchView('plan')">Buka menu Plan</button>`:"")+(waiting?`${miss?"<br>":""}<b>${waiting} LP sudah punya Plan ${S.year} tetapi belum ada laporan Actual final.</b> Capaian baru dihitung setelah laporan bulanannya masuk. <button class="btn-s" onclick="S.pa='plan';renderAll()">Lihat Plan saja</button>`:"");
 }
 function renderAll(){
  if(!SESSION)return;rebuildBX();renderFilters();
@@ -1093,18 +1336,20 @@ function renderAll(){
  else if(S.view==="summary")$("view-summary").innerHTML=viewSummary();
  else if(S.view==="asset"){$("view-asset").innerHTML=viewAsset();renderAssetBody()}
  else if(S.view==="input")$("view-input").innerHTML=viewInput();
+ else if(S.view==="users"){if(!$("umRoot"))$("view-users").innerHTML=viewUsers()}
+ else if(S.view==="plan"){$("view-plan").innerHTML=viewPlan();renderPlanGrid()}
 }
 function renderDashboard(){
  const lps=lpList(),ms=lps.map(l=>metrics(l)),T=agg(ms),per=MONTHS[S.month-1],P=S.pa;
  const kInc=cmp()?`<div class="kpi" onclick="showInfo('tot')"><span>Capaian income (YTD) <i class="i">ⓘ</i></span><b>${fp(T.achv)}</b>${vbar(T.achv)}<em>${rp(T.actual)} dari plan ${rp(T.plan)}</em></div>`
-  :`<div class="kpi" onclick="showInfo('tot')"><span>Income ${P==="plan"?"Plan":"Actual"} (YTD) <i class="i">ⓘ</i></span><b>${rp(P==="plan"?T.plan:T.actual)}</b><em>Mandiri ${rp(P==="plan"?T.mPlan:T.mAct)} · Mandatory ${rp(P==="plan"?T.dPlan:T.dAct)}</em></div>`;
+  :`<div class="kpi" onclick="showInfo('tot')"><span>Income ${P==="plan"?"Plan":"Actual"} (YTD) <i class="i">ⓘ</i></span><b>${rp(P==="plan"?T.plan:T.actual)}</b><em>Kumulatif s.d. ${per} ${S.year}</em></div>`;
  const kSis=cmp()?`<div class="kpi" onclick="showInfo('sis')"><span>Siswa reguler <i class="i">ⓘ</i></span><b>${nf(T.siswa)}<small> / ${nf(T.sPlan)}</small></b>${vbar(pc(T.siswa,T.sPlan),"#3f6fb5")}<em>${fp(pc(T.siswa,T.sPlan))} dari plan · ${T.ojt} lokasi OJT</em></div>`
   :`<div class="kpi" onclick="showInfo('sis')"><span>Siswa reguler ${P==="plan"?"(Plan)":"(Actual)"} <i class="i">ⓘ</i></span><b>${nf(P==="plan"?T.sPlan:T.siswa)}</b><em>${P==="plan"?"Plan siswa seluruh batch reguler":T.ojt+" lokasi OJT"}</em></div>`;
- const kCus=cmp()?`<div class="kpi" onclick="showInfo('cust')"><span>New customer / project <i class="i">ⓘ</i></span><b>${T.cust}</b>${vbar(pc(T.fU,T.fP),"#7b61c9")}<em>Fasus NT UTS terpakai ${T.fU} / ${T.fP} (${fp(pc(T.fU,T.fP))})</em></div>`
+ const kCus=cmp()?`<div class="kpi" onclick="showInfo('cust')"><span>New customer / project <i class="i">ⓘ</i></span><b>${T.cust}</b>${vbar(pc(T.fU,T.fP),"#7b61c9")}<em>${T.cP?"Target customer "+T.cP+" · ":""}Fasus NT UTS terpakai ${T.fU} / ${T.fP} (${fp(pc(T.fU,T.fP))})</em></div>`
   :P==="plan"?`<div class="kpi" onclick="showInfo('cust')"><span>Fasus NT UTS (Plan) <i class="i">ⓘ</i></span><b>${T.fP}</b><em>Fasus direncanakan</em></div>`
   :`<div class="kpi" onclick="showInfo('cust')"><span>New customer / project <i class="i">ⓘ</i></span><b>${T.cust}</b><em>Fasus NT UTS terpakai ${T.fU}</em></div>`;
  $("kpis").innerHTML=kInc+kSis+kCus;
- $("g1").innerHTML=incGauge(T.plan,T.actual);$("g2").innerHTML=incGauge(T.mPlan,T.mAct);$("g3").innerHTML=incGauge(T.dPlan,T.dAct);
+ $("g1").innerHTML=incGauge(T.plan,T.actual);renderIncTiles(T);
  renderMap(ms);renderAttn(ms);renderRank(ms);renderTrend(lps);renderPillars(ms,T);renderHeat();renderLPTable();
 }
 var lokLg=null;
@@ -1112,6 +1357,10 @@ function mapLegend(){
  if(cmp())return'<i style="background:#2f8f5b"></i>Capaian ≥ 85%<br><i style="background:#e8a317"></i>70–84%<br><i style="background:#d64545"></i>&lt; 70%<br><i style="background:#cbd0d6"></i>Belum ada laporan<br><span style="font-weight:600;color:#555">Ukuran = actual income</span>';
  const n=S.pa==="plan"?"Plan":"Actual";
  return`<i style="background:${pkCol(null)}"></i>${n} income (YTD)<br><i style="background:#cbd0d6"></i>Belum ada laporan<br><span style="font-weight:600;color:#555">Ukuran = ${n.toLowerCase()} income</span>`;
+}
+function renderIncTiles(T){
+ const tl=(v,l,c)=>`<div class="st" style="--c:${c}"><b>${v}</b><span>${l}</span></div>`;
+ $("incTiles").innerHTML=(showP()?tl(rp(T.plan),"Plan YTD","#3f6fb5"):"")+(showA()?tl(rp(T.actual),"Actual YTD","#2f8f5b"):"")+(cmp()?tl(fp(T.achv),"Capaian","#f5a800")+tl(rp(T.plan-T.actual),"Gap","#d64545"):"");
 }
 function renderMap(ms){
  const box=$("lokMap");
@@ -1160,10 +1409,10 @@ function renderRank(ms){
 }
 function renderTrend(lps){
  const labels=[],plan=[],act=[];
- const lastM=Math.max(0,...lps.map(l=>(latest(l.id,12)||{}).month||0));
+ const lastM=S.pa==="plan"?S.month:Math.max(0,...lps.map(l=>(latest(l.id,12)||{}).month||0));
  for(let m=1;m<=S.month;m++){labels.push(MON[m-1]);if(m>lastM){plan.push(0);act.push(0);continue}const ms=lps.map(l=>metrics(l,m)).filter(x=>x.rep);plan.push(sum(ms,x=>x.plan));act.push(sum(ms,x=>x.actual))}
  const series=[];if(showP())series.push({name:"Plan (YTD)",color:"#9aa1a9",vals:plan,dash:1,w:2.5});if(showA())series.push({name:"Actual (YTD)",color:"#111",vals:act});
- $("trendNote").textContent=(cmp()?"Plan vs actual":PA_LABEL[S.pa])+" · Mandiri + Mandatory";
+ $("trendNote").textContent=(cmp()?"Plan vs actual":PA_LABEL[S.pa])+" · Income";
  $("trend").innerHTML=lineChart(labels,series);
 }
 function pillarsHTML(ms,T){
@@ -1177,12 +1426,11 @@ function pillarsHTML(ms,T){
  const csr=P==="plan"?onlyA:`<div class="sgrid s3">${tl(T.csrP,"Program","#2f8f5b")}${tl(T.csrS,"Sekolah / PT","#3f6fb5")}${tl(nf(T.csrQ),"Peserta","#f5a800")}</div>`;
  const rgw=(p,l,pl,ac)=>`<div class="rgw"><div class="rg" style="--p:${cl(p)};--c:${band(p)}"><b>${fp(p)}</b></div><strong>${l}</strong><span>Plan ${rp(pl)}<br>Actual ${rp(ac)}</span></div>`;
  const kv=(l,v)=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`;
- const inc=cmp()?`<div class="rgs">${rgw(pc(T.mAct,T.mPlan),"Mandiri",T.mPlan,T.mAct)}${rgw(pc(T.dAct,T.dPlan),"Mandatory",T.dPlan,T.dAct)}</div>`:kv("Mandiri",rp(P==="plan"?T.mPlan:T.mAct))+kv("Mandatory",rp(P==="plan"?T.dPlan:T.dAct));
  const kHead=cmp()?"Achievement":P==="plan"?"Plan":"Actual",bigv=cmp()?`${rp(T.actual)} <small>(${fp(T.achv)})</small>`:rp(P==="plan"?T.plan:T.actual);
  const fo=pc(T.fU,T.fP),fasus=cmp()?`${vbar(fo,"#f5a800")}<div class="sgrid s3" style="margin-top:10px">${tl(T.fU,"Terpakai","#2f8f5b")}${tl(T.fP,"Direncanakan","#3f6fb5")}${tl(fp(fo),"Optimalisasi","#f5a800")}</div>`:`<div class="sgrid s3">${P==="plan"?tl(T.fP,"Direncanakan","#3f6fb5"):tl(T.fU,"Terpakai","#2f8f5b")}</div>`;
  return`<div class="card"><div class="ph">KESISWAAN</div>${kes}</div>
  <div class="card"><div class="ph">AKADEMIK</div>${aka}<div class="sh">Program CSR</div>${csr}</div>
- <div class="card"><div class="ph">KIPL</div><div class="sh" style="margin-top:6px">${kHead} as of ${MONTHS[S.month-1]}</div><div class="bigv">${bigv}</div>${inc}
+ <div class="card"><div class="ph">KIPL</div><div class="sh" style="margin-top:6px">${kHead} as of ${MONTHS[S.month-1]}</div><div class="bigv">${bigv}</div>
   ${showA()?`<div class="sh">New Project / New Customer</div><div class="sgrid s3">${tl(T.cust,"Total (Big 5)","#2f8f5b")}</div>`:""}
   <div class="sh">Optimalisasi Fasus NT UTS</div>${fasus}</div>`;
 }
@@ -1226,9 +1474,12 @@ function viewInput(){
  const okN=UP.files.filter(f=>f.report&&!f.dup).length,errN=UP.files.filter(f=>!f.report).length,m=UP.month||dueNow();
  const pill=f=>!f.report?'<span class="pill r">Ditolak</span>':f.dup?'<span class="pill n">Diganti file lain</span>':f.warnings.length?'<span class="pill a">Siap · '+f.warnings.length+' peringatan</span>':'<span class="pill g">Siap</span>';
  const notes=f=>(f.errors.length?`<ul class="msgs e">${f.errors.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(f.warnings.length?`<ul class="msgs w">${f.warnings.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(f.dup?'<ul class="msgs w"><li>LP + bulan yang sama muncul di file yang lebih baru; file ini dilewati.</li></ul>':"")+(f.overwrite&&f.report&&!f.dup?'<ul class="msgs w"><li>Akan menimpa laporan yang sudah ada untuk LP + bulan ini.</li></ul>':"");
- const saved=LPS.map(l=>{const r=REP[l.id+"|"+m];return`<tr><td><b>${esc(l.name)}</b></td><td>${r?stPill(r.status):'<span class="pill r">Belum ada</span>'}</td><td>${r?esc(r.pic||"—"):"—"}</td><td class="tcell">${r?esc((r.updatedAt||"").slice(0,16).replace("T"," ")||"—"):"—"}</td><td>${r?`<button class="btn-s" onclick="setSaved('${l.id}',${m},'${r.status==="draft"?"submitted":"draft"}')">Jadikan ${r.status==="draft"?"Final":"Draft"}</button><button class="btn-s d" onclick="deleteSaved('${l.id}',${m})">Hapus</button>`:"—"}</td></tr>`}).join("");
- return`<div class="steps">
-  <div class="card"><div class="hd">Langkah 1 · Template untuk LP</div><div class="desc" style="margin-bottom:10px">Bagikan template ini ke setiap LP. LP mengisi kolom kuning, lalu mengirim file ke HO. Satu file = satu LP untuk satu bulan.</div><a class="bt" href="${esc(CONFIG.TEMPLATE_URL)}" download>⬇ Unduh Template_Laporan_LP.xlsx</a></div>
+ const saved=LPS.map(l=>{const r=REP[l.id+"|"+m];return`<tr><td><b>${esc(l.name)}</b></td><td>${r?stPill(r.status):'<span class="pill r">Belum ada</span>'}</td><td>${r?esc(r.pic||"—"):"—"}</td><td class="tcell">${r?esc((r.updatedAt||"").slice(0,16).replace("T"," ")||"—"):"—"}</td><td><button class="btn-s" onclick="openManualReport('${l.id}',${m})">${r?"Edit":"Isi"}</button>${r?`<button class="btn-s" onclick="setSaved('${l.id}',${m},'${r.status==="draft"?"submitted":"draft"}')">Jadikan ${r.status==="draft"?"Final":"Draft"}</button><button class="btn-s d" onclick="deleteSaved('${l.id}',${m})">Hapus</button>`:"—"}</td></tr>`}).join("");
+ return`<div class="card" style="margin-bottom:10px"><div class="hd">Cara input laporan Actual<small>pilih salah satu</small></div><div class="how">
+  <div class="how-i"><b>✎ Tulis langsung di aplikasi</b><span>Isi formulir untuk satu LP dan satu bulan, tanpa Excel. Bisa juga mengedit laporan yang sudah tersimpan.</span><button class="bt" type="button" onclick="openManualReport()">Buka formulir</button></div>
+  <div class="how-i"><b>⬇ Pakai template Excel</b><span>Unduh template, LP mengisinya, lalu unggah di Langkah 3 di bawah. Cocok untuk banyak LP sekaligus.</span><button class="bt w" type="button" onclick="downloadTemplate('laporan')">Unduh template</button></div></div></div>
+ <div class="steps">
+  <div class="card"><div class="hd">Langkah 1 · Template untuk LP</div><div class="desc" style="margin-bottom:10px">Bagikan template ini ke setiap LP. LP mengisi kolom kuning (angka ACTUAL), lalu mengirim file ke HO. Plan tidak diisi di sini; HO mengaturnya di menu Plan. Satu file = satu LP untuk satu bulan.</div><button class="bt" type="button" onclick="downloadTemplate('laporan')">⬇ Unduh Template_Laporan_LP.xlsx</button></div>
   <div class="card"><div class="hd">Langkah 2 · Pilih status hasil impor</div><div class="desc" style="margin-bottom:10px"><b>Final</b> langsung masuk hitungan dashboard. <b>Draft</b> tersimpan tetapi tidak dihitung sampai dijadikan Final.</div>
    <select class="fs" onchange="UP.status=this.value"><option value="submitted" ${UP.status==="submitted"?"selected":""}>Final (masuk dashboard)</option><option value="draft" ${UP.status==="draft"?"selected":""}>Draft (belum dihitung)</option></select></div></div>
  <div class="card" style="margin-bottom:10px"><div class="hd">Langkah 3 · Unggah laporan LP (.xlsx, boleh banyak file sekaligus)<small>${DEMO?"MODE DEMO: data tidak disimpan ke spreadsheet":"data disimpan ke Google Spreadsheet"}</small></div>
@@ -1241,9 +1492,7 @@ function viewInput(){
  <div class="card" style="margin-bottom:10px"><div class="hd">Laporan tersimpan<span class="fl"><select class="fs" style="min-width:90px" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select><select class="fs" style="min-width:150px" onchange="UP.month=+this.value;renderAll()">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${m===i+1?"selected":""}>${MONTHS[i]} ${S.year}</option>`).join("")}</select></span></div>
   ${tbl(["Learning Point","Status","PIC","Terakhir diubah","Aksi (khusus HO)"],[saved])}</div>
  ${batchMasterCard()}
- <div class="card"><div class="hd">Ganti password akun</div>
-  <div class="fl"><select class="fs" id="pwUser" style="min-width:120px"><option value="admin">admin (HO)</option><option value="viewer">viewer</option></select><input class="fs" id="pwNew" type="password" placeholder="Password baru (min. 8 karakter)" style="min-width:260px"><button class="bt" onclick="changePw()">Simpan password</button></div>
-  ${DEMO?'<div class="desc" style="margin-top:8px">Tersedia setelah terhubung ke Apps Script.</div>':""}</div>`;
+ <div class="card"><div class="hd">Akun &amp; password</div><div class="fl"><span class="desc" style="margin:0">Ganti password dan kelola user kini ada di menu <b>Pengguna</b>.</span><button class="bt" type="button" onclick="switchView('users')">Buka menu Pengguna</button></div></div>`;
 }
 let UP={files:[],status:"submitted",month:null,busy:false,msg:""};
 
@@ -1269,6 +1518,7 @@ function parseTemplateRows(rows,fileName){
  const N=(k,label)=>{const n=parseNum(V[k]);if(n!==null&&(isNaN(n)||n<0)){R.errors.push(label+': harus angka ≥ 0 (terisi "'+T(k)+'")');return 0}return n??0};
  const any=(p,fs)=>fs.some(f=>has(p+"."+f));
  const funnel=(label,a)=>{const names=["seleksi","psikotes","interview","MCU"];for(let i=1;i<4;i++)if(a[i]>a[i-1])R.warnings.push(label+": "+names[i]+" ("+a[i]+") lebih besar dari "+names[i-1]+" ("+a[i-1]+")")};
+ if(String(V["info.jenis"]||"").toLowerCase()==="plan"){R.errors.push("Ini Template Plan. Unggah lewat menu Plan, bukan Input Data.");return R}
  // Informasi
  const lpName=T("info.lp"),lp=LPS.find(l=>l.name.toLowerCase()===lpName.toLowerCase());
  if(!lpName)R.errors.push("Learning Point belum dipilih.");else if(!lp)R.errors.push('Learning Point "'+lpName+'" tidak dikenal.');
@@ -1291,18 +1541,19 @@ function parseTemplateRows(rows,fileName){
  for(let n=1;n<=3;n++){if(!any("reg"+n,["batch","kelas","plan","siswa","ojt"]))continue;
   const nm=T("reg"+n+".batch");if(!nm)R.errors.push("Reguler "+n+": nama batch kosong.");
   const b={name:nm||"Batch",kelas:N("reg"+n+".kelas","Reguler "+n+" kelas"),siswaPlan:N("reg"+n+".plan","Reguler "+n+" plan siswa"),siswa:N("reg"+n+".siswa","Reguler "+n+" siswa"),ojt:N("reg"+n+".ojt","Reguler "+n+" OJT")};
-  if(b.siswa>b.siswaPlan)R.warnings.push("Reguler "+n+" ("+b.name+"): siswa ("+b.siswa+") melebihi plan ("+b.siswaPlan+")");reg.push(b)}
+  if(b.siswaPlan>0&&b.siswa>b.siswaPlan)R.warnings.push("Reguler "+n+" ("+b.name+"): siswa ("+b.siswa+") melebihi plan ("+b.siswaPlan+")");reg.push(b)}
  if(!reg.length&&!rek.length)R.warnings.push("Tidak ada data batch (rekrutmen maupun reguler).");
  const csr={program:N("csr.program","CSR program"),sekolah:N("csr.sekolah","CSR sekolah/PT"),peserta:N("csr.peserta","CSR peserta")};
  // KIPL
  const inc={};
- for(const k of ["mandiri.plan","mandiri.actual","mandatory.plan","mandatory.actual"]){if(!has(k)){R.errors.push(k.replace("."," ")+" wajib diisi (isi 0 jika tidak ada).");inc[k]=0}else inc[k]=N(k,k.replace("."," "))}
+ const sumKeys=(ks,l)=>{let t=0,any=false;ks.forEach(k=>{if(has(k)){any=true;t+=N(k,l)}});return{t,any}};   // template lama masih memuat Mandiri: dilipat ke Income
+ const ip=sumKeys(["mandiri.plan","mandatory.plan"],"Income plan"),ia=sumKeys(["mandiri.actual","mandatory.actual"],"Income actual");if(!ia.any)R.errors.push("Income actual wajib diisi (isi 0 jika tidak ada).");inc.plan=ip.t;inc.actual=ia.t;
  const customers=[];
  for(let n=1;n<=5;n++){if(!has("cust"+n+".nama"))continue;const t=T("cust"+n+".tipe").toLowerCase();
   if(t&&t!=="new customer"&&t!=="new project")R.warnings.push("Customer "+n+": jenis \""+T("cust"+n+".tipe")+"\" tidak dikenal, dianggap New Customer.");
   customers.push({name:T("cust"+n+".nama"),type:t==="new project"?"New Project":"New Customer"})}
  const fasusPlan=N("fasus.plan","Fasus plan"),fasusUsed=N("fasus.used","Fasus terpakai");
- if(fasusUsed>fasusPlan)R.warnings.push("Fasus terpakai ("+fasusUsed+") melebihi yang direncanakan ("+fasusPlan+").");
+ if(fasusPlan>0&&fasusUsed>fasusPlan)R.warnings.push("Fasus terpakai ("+fasusUsed+") melebihi yang direncanakan ("+fasusPlan+").");
  // Aset
  const assets=[];
  for(let n=1;n<=8;n++){if(!has("aset"+n+".nama"))continue;const c=T("aset"+n+".kondisi").toLowerCase();
@@ -1311,7 +1562,7 @@ function parseTemplateRows(rows,fileName){
  if(!R.errors.length){
   R.report={lp:lp.id,year,month,status:"submitted",pic:T("info.pic"),
    kesiswaan:{batches:rek,bintalsik:bin},akademik:{batches:reg,csr},
-   kipl:{mandiri:{plan:inc["mandiri.plan"],actual:inc["mandiri.actual"]},mandatory:{plan:inc["mandatory.plan"],actual:inc["mandatory.actual"]},customers,fasusPlan,fasusUsed},assets};
+   kipl:{mandiri:{plan:0,actual:0},mandatory:{plan:inc.plan||0,actual:inc.actual||0},customers,fasusPlan,fasusUsed},assets};
   R.overwrite=!!(YR[year]&&YR[year][lp.id+"|"+month]);
  }
  return R;
@@ -1333,7 +1584,7 @@ async function importUploads(){
  const use=UP.files.filter(f=>f.report&&!f.dup);
  if(!use.length){toast("Tidak ada laporan valid untuk diimpor.","err");return}
  if(!confirm("Impor "+use.length+" laporan sebagai "+(UP.status==="draft"?"DRAFT":"FINAL")+"?"+(use.some(f=>f.overwrite)?"\nSebagian akan menimpa laporan yang sudah ada.":"")))return;
- const reports=use.map(f=>({...f.report,status:UP.status}));
+ const reports=use.map(f=>{const r={...f.report,status:UP.status};if(!(r.assets&&r.assets.length)){const o=(YR[r.year]||{})[r.lp+"|"+r.month];if(o&&o.assets&&o.assets.length)r.assets=o.assets.map(a=>({...a}))}return r});
  UP.busy=true;renderAll();
  try{
   if(CONFIG.API_URL){
@@ -1357,25 +1608,19 @@ async function setSaved(id,month,status){
  try{if(CONFIG.API_URL){const r=await api("setStatus",{lp:id,year:S.year,month,status});if(!r.ok)throw new Error(r.message);await loadData(false)}else REP[id+"|"+month].status=status;toast("Status diubah menjadi "+stLabel[status][0]+".","ok")}catch(e){toast(e.message,"err")}
  renderAll();
 }
-async function changePw(){
- if(!CONFIG.API_URL){toast("Tersedia setelah terhubung ke Apps Script.","err");return}
- const u=$("pwUser").value,p=$("pwNew").value;if(p.length<8){toast("Password minimal 8 karakter.","err");return}
- try{const r=await api("changePassword",{username:u,newPassword:p});if(!r.ok)throw new Error(r.message);$("pwNew").value="";toast("Password "+u+" diperbarui.","ok")}catch(e){toast(e.message,"err")}
-}
-
 /* ============ DETAIL LP (popup bentuk slide) ============ */
-function openLP(id){
+function lpBody(id){
  const lp=LPS.find(l=>l.id===id),m=metrics(lp),r=m.rep,P=S.pa;let body;
  if(!r)body='<div class="empty">Belum ada laporan yang masuk untuk learning point ini.</div>';
  else{
   const k=r.kipl,kb=r.kesiswaan,bs=kb.bintalsik,ser=[];
-  const lm=(latest(id,12)||{}).month||0,vals=f=>Array.from({length:S.month},(_,i)=>{const x=latest(id,i+1);return x&&i+1<=lm?f(x):0});
-  if(showP())ser.push({name:"Plan (YTD)",color:"#9aa1a9",dash:1,w:2.5,vals:vals(x=>x.kipl.mandiri.plan+x.kipl.mandatory.plan)});
+  const lm=r.virtual?S.month:(latest(id,12)||{}).month||0,vals=f=>Array.from({length:S.month},(_,i)=>{const x=latest(id,i+1)||(r.virtual?{...r,month:i+1}:null);return x&&i+1<=lm?f(x):0});
+  if(showP())ser.push({name:"Plan (YTD)",color:"#9aa1a9",dash:1,w:2.5,vals:vals(x=>pInc(id,x))});
   if(showA())ser.push({name:"Actual (YTD)",color:"#111",vals:vals(x=>x.kipl.mandiri.actual+x.kipl.mandatory.actual)});
   const tr=lineChart(MON.slice(0,S.month),ser);
   const inc=(t,o)=>`<div class="sbox"><h4>${t}</h4>${showP()?`<div class="row" style="grid-template-columns:50px 1fr"><span>Plan</span><b style="text-align:left">${rp(o.plan)}</b></div>`:""}${showA()?`<div class="row" style="grid-template-columns:50px 1fr"><span>Actual</span><b style="text-align:left">${rp(o.actual)}</b></div>`:""}${cmp()?`${vbar(pc(o.actual,o.plan))}<div class="tcell" style="margin-top:4px">Achv <b>${fp(pc(o.actual,o.plan))}</b></div>`:""}</div>`;
   const incHead=cmp()?`Achievement as of ${MONTHS[r.month-1]} · ${rp(m.actual)} (${fp(m.achv)})`:`${PA_LABEL[P]} as of ${MONTHS[r.month-1]} · ${rp(pv(m))}`;
-  const sisChip=b=>cmp()?chip(b.siswa+" dari "+b.siswaPlan+" ("+fp(pc(b.siswa,b.siswaPlan))+")","Siswa",band(pc(b.siswa,b.siswaPlan))):P==="plan"?chip(b.siswaPlan,"Plan siswa","#3f6fb5"):chip(b.siswa,"Siswa","#2f8f5b");
+  const sisChip=b=>cmp()?chip(b.siswa+" dari "+bPlan(id,b)+" ("+fp(pc(b.siswa,bPlan(id,b)))+")","Siswa",band(pc(b.siswa,bPlan(id,b)))):P==="plan"?chip(bPlan(id,b),"Plan siswa","#3f6fb5"):chip(b.siswa,"Siswa","#2f8f5b");
   const fas=cmp()?`${vbar(pc(k.fasusUsed,k.fasusPlan),"#2f8f5b")}<div class="tcell" style="margin-top:4px">${k.fasusUsed} fasus terpakai dari ${k.fasusPlan} direncanakan (${fp(pc(k.fasusUsed,k.fasusPlan))})</div>`:P==="plan"?`<div class="tcell">${k.fasusPlan} fasus direncanakan</div>`:`<div class="tcell">${k.fasusUsed} fasus terpakai</div>`;
   body=`<div class="chips">${chip(PA_LABEL[P],"mode data","#f5a800")}${chip(r.pic,"PIC","#999")}${chip(MONTHS[r.month-1],"laporan terakhir","#3f6fb5")}</div>
   ${S.batch!=="all"&&!m.nb?`<div class="sbox"><div class="empty">${esc(S.batch)} tidak ditemukan pada laporan LP ini (s.d. ${MONTHS[S.month-1]}).</div></div>`:""}
@@ -1387,13 +1632,153 @@ function openLP(id){
   ${r.akademik.batches.map(b=>`<div class="sbox"><h4>${esc(b.name)}</h4><div class="mini">${showA()?chip(b.kelas,"Kelas","#f5a800"):""}${sisChip(b)}${showA()?chip(b.ojt,"Lokasi OJT","#7b61c9"):""}</div></div>`).join("")}
   <div class="sbox"><h4>Program CSR</h4>${P==="plan"?onlyA:`<div class="mini">${chip(r.akademik.csr.program,"Program","#2f8f5b")}${chip(r.akademik.csr.sekolah,"Sekolah / PT","#3f6fb5")}${chip(r.akademik.csr.peserta,"Peserta","#f5a800")}</div>`}</div>
   <div class="sectt">KIPL</div>
-  <div class="sbox"><h4>${incHead}</h4><div class="split">${inc("Mandiri",k.mandiri)}${inc("Mandatory",k.mandatory)}</div><div style="margin-top:10px">${tr}</div></div>
+  <div class="sbox"><h4>${incHead}</h4>${inc("Income",m.mandt)}<div style="margin-top:10px">${tr}</div></div>
   ${showA()?`<div class="sbox"><h4>New Project / New Customer (Big 5)</h4>${k.customers.length?`<table class="t"><tbody>${k.customers.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td><span class="pill ${c.type==="New Customer"?"g":"a"}">${c.type}</span></td></tr>`).join("")}</tbody></table>`:'<div class="empty">Belum ada.</div>'}</div>`:""}
   <div class="sbox"><h4>Optimalisasi Fasus NT UTS</h4>${fas}</div>
   <div class="sectt">DAFTAR LAPORAN ASET</div>
-  <div class="sbox">${P==="plan"?onlyA:`<table class="t"><tbody>${r.assets.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.name)}</td><td><span class="pill ${a.cond==="Baik"?"g":"r"}">${a.cond}</span></td></tr>`).join("")}</tbody></table>`}</div>`;
+  <div class="sbox">${P==="plan"?onlyA:`<table class="t"><tbody>${m.ast.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.name)}</td><td><span class="pill ${a.cond==="Baik"?"g":"r"}">${a.cond}</span></td></tr>`).join("")}</tbody></table>`}</div>`;
  }
- openModal(lp.name+" · "+lp.region+" · "+(lp.coord?"Koordinator "+lp.coord:"Langsung ke HO"),body,true);
+ return{lp,m,r,body};
+}
+
+/* ============ PLAN (menu khusus: template → PIC → unggah → Plan vs Actual) ============ */
+const ymS=v=>{const m=String(v||"").match(/(\d{4})-(\d{1,2})/);return m?MON[+m[2]-1]+" "+m[1]:"?"};
+const planPeriod=b=>b.start?ymS(b.start)+" – "+(b.end?ymS(b.end):"berjalan"):"—";
+let PQ={q:"",f:"all"};
+function planCard(l,p,adm){
+ if(!p)return`<article class="pc empty"><div class="pc-h"><div><h4>${esc(l.name)}</h4><small>${esc(l.region)}</small></div><span class="pill r">Belum ada</span></div><div class="pc-none">Plan ${S.year} belum disusun.</div>${adm?`<button class="bt" type="button" onclick="openManualPlan('${l.id}')">+ Isi plan</button>`:""}</article>`;
+ const siswa=sum(p.batches,b=>b.siswa),inc=(p.mandatory||0)+(p.mandiri||0),dt=String(p.updatedAt||"").slice(0,10);
+ return`<article class="pc"><div class="pc-h"><div><h4 onclick="openPlan('${l.id}')">${esc(l.name)}</h4><small>${esc(l.region)}</small></div><span class="pill g">Ada</span></div>
+  <div class="pc-inc"><small>Target income / tahun</small><b>${rp(inc)}</b></div>
+  <div class="pc-st"><div><b>${nf(siswa)}</b><small>Plan siswa</small></div><div><b>${p.batches.length}</b><small>Batch</small></div><div><b>${nf(p.fasus)}</b><small>Fasus</small></div><div><b>${nf(p.cust)}</b><small>Customer</small></div></div>
+  <div class="pc-f"><span>${esc(p.pic||"—")}${dt?" · "+esc(dt):""}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openPlan('${l.id}')">Detail</button>${adm?`<button class="btn-s" type="button" onclick="openManualPlan('${l.id}')">Edit</button><button class="btn-s d" type="button" onclick="deletePlan('${l.id}')">Hapus</button>`:""}</span></div></article>`;
+}
+function renderPlanGrid(){
+ const el=$("planGrid");if(!el)return;
+ const adm=isAdmin(),P=PL[S.year]||{},q=PQ.q.trim().toLowerCase();
+ document.querySelectorAll("#plSeg button").forEach(x=>x.classList.toggle("on",x.dataset.v===PQ.f));
+ const rows=LPS.filter(l=>(!q||(l.name+" "+l.region).toLowerCase().includes(q))&&(PQ.f==="all"||(PQ.f==="ada"?!!P[l.id]:!P[l.id])));
+ el.innerHTML=rows.length?rows.map(l=>planCard(l,P[l.id],adm)).join(""):`<div class="ast-empty"><b>Tidak ada LP yang cocok</b>Ubah kata kunci atau filter.</div>`;
+}
+function viewPlan(){
+ const adm=isAdmin(),P=PL[S.year]||{},list=LPS.map(l=>P[l.id]).filter(Boolean),okN=PU.files.filter(f=>f.plan&&!f.dup).length,errN=PU.files.filter(f=>!f.plan).length;
+ const pill=f=>!f.plan?'<span class="pill r">Ditolak</span>':f.dup?'<span class="pill n">Diganti file lain</span>':f.warnings.length?'<span class="pill a">Siap · '+f.warnings.length+' peringatan</span>':'<span class="pill g">Siap</span>';
+ const notes=f=>(f.errors.length?`<ul class="msgs e">${f.errors.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(f.warnings.length?`<ul class="msgs w">${f.warnings.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(f.dup?'<ul class="msgs w"><li>LP + tahun yang sama muncul di file yang lebih baru; file ini dilewati.</li></ul>':"")+(f.overwrite&&f.plan&&!f.dup?'<ul class="msgs w"><li>Akan menimpa plan yang sudah ada untuk LP + tahun ini.</li></ul>':"");
+ const pct=LPS.length?list.length/LPS.length*100:0,inc=sum(list,p=>(p.mandatory||0)+(p.mandiri||0));
+ const up=adm?`<details class="pl-up" ${PU.files.length||PU.msg?"open":""}><summary><span>⬆ Unggah banyak Plan dari Excel</span><small>untuk mengisi banyak LP sekaligus</small></summary>
+  <div class="pl-upb"><div class="desc">Satu file = satu LP untuk satu tahun. Unduh template, isi target income, batch, customer dan Fasus, lalu unggah. File dicek dulu sebelum disimpan.</div>
+  <div class="pl-uprow"><button class="bt w" type="button" onclick="downloadTemplate('plan')">⬇ Unduh Template_Plan_LP.xlsx</button></div>
+  <div class="drop" onclick="$('plFile').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');handlePlanFiles(event.dataTransfer.files)">Klik atau seret file Plan (.xlsx, boleh banyak)<small>Dicek dulu sebelum disimpan</small></div>
+  <input type="file" id="plFile" class="hide" multiple accept=".xlsx,.xls" onchange="handlePlanFiles(this.files);this.value=''">${PU.msg?`<div class="desc" style="margin-top:8px;font-weight:700">${esc(PU.msg)}</div>`:""}
+  ${PU.files.length?`<div style="margin-top:12px"><div class="chips" style="margin-bottom:8px">${chip(okN,"siap disimpan","#2f8f5b")}${chip(errN,"ditolak","#d64545")}${chip(PU.files.length,"file dibaca","#3f6fb5")}</div>
+  ${tbl(["File","Plan","Hasil","Catatan"],PU.files.map((f,i)=>`<tr><td>${esc(f.fileName)}</td><td><b>${esc(f.label)}</b></td><td>${pill(f)}</td><td>${notes(f)||"—"}<button class="btn-s" style="margin-top:4px" onclick="removePlanUpload(${i})">Buang</button></td></tr>`))}
+  <div style="margin-top:10px;display:flex;gap:8px"><button class="bt" ${PU.busy||!okN?"disabled":""} onclick="importPlans()">${PU.busy?"Menyimpan…":"✔ Simpan "+okN+" plan"}</button><button class="bt w" onclick="PU.files=[];PU.msg='';renderAll()">Kosongkan daftar</button></div></div>`:""}</div></details>`:"";
+ return`<div class="pl-head"><h2>Plan ${S.year}</h2>
+   <select class="fs" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select>
+   ${adm?`<div class="pl-act"><button class="bt" type="button" onclick="openManualPlan()">+ Isi / ubah plan</button></div>`:""}
+   <p>Plan adalah target tahunan (benchmark) per Learning Point. Dashboard membandingkannya dengan laporan bulanan tiap LP (Actual).</p></div>
+ <div class="pl-sum">
+  <div class="pl-t ring"><div class="rg" style="--p:${pct};--c:${pct>=100?"#0b6b4f":"#0f8b8d"}"><b>${Math.round(pct)}%</b></div><div><small>LP sudah punya plan</small><b>${list.length} <span>dari ${LPS.length}</span></b></div></div>
+  <div class="pl-t hl"><small>Total target income / tahun</small><b>${rp(inc)}</b></div>
+  <div class="pl-t"><small>Total plan siswa</small><b>${nf(sum(list,p=>sum(p.batches,b=>b.siswa)))}</b></div>
+  <div class="pl-t"><small>Fasus · Customer baru</small><b>${nf(sum(list,p=>p.fasus))} <span>·</span> ${nf(sum(list,p=>p.cust))}</b></div></div>
+ ${up}
+ <div class="pl-bar"><input class="fs" placeholder="Cari Learning Point atau wilayah…" value="${esc(PQ.q)}" oninput="PQ.q=this.value;renderPlanGrid()">
+  <div class="seg" id="plSeg">${[["all","Semua"],["ada","Sudah ada plan"],["belum","Belum ada plan"]].map(([v,l])=>`<button data-v="${v}" onclick="PQ.f='${v}';renderPlanGrid()">${l}</button>`).join("")}</div></div>
+ <div id="planGrid" class="pl-grid"></div>`;
+}
+function parsePlanRows(rows,fileName){
+ const R={fileName,errors:[],warnings:[],plan:null,label:fileName},norm=c=>String(c??"").trim().toLowerCase();
+ const hi=rows.findIndex(r=>r.some(c=>norm(c)==="kunci")&&r.some(c=>norm(c)==="nilai"));
+ if(hi<0){R.errors.push('Format tidak dikenali. Gunakan Template_Plan_LP.xlsx resmi (sheet "Plan").');return R}
+ const h=rows[hi].map(norm),ki=h.indexOf("kunci"),vi=h.indexOf("nilai"),V={};
+ rows.slice(hi+1).forEach(r=>{const k=String(r[ki]??"").trim();if(k){const v=r[vi];V[k]=(typeof v==="string"?v.trim():v)??""}});
+ const T=k=>String(V[k]??"").trim(),has=k=>T(k)!=="";
+ const N=(k,l)=>{const n=parseNum(V[k]);if(n!==null&&(isNaN(n)||n<0)){R.errors.push(l+': harus angka ≥ 0 (terisi "'+T(k)+'")');return 0}return n??0};
+ if(String(V["info.jenis"]||"").toLowerCase()!=="plan"){R.errors.push("Ini bukan Template Plan. Laporan bulanan diunggah lewat menu Input Data.");return R}
+ const lpName=T("info.lp"),lp=LPS.find(l=>l.name.toLowerCase()===lpName.toLowerCase());
+ if(!lpName)R.errors.push("Learning Point belum dipilih.");else if(!lp)R.errors.push('Learning Point "'+lpName+'" tidak dikenal.');
+ const yr=parseNum(V["info.tahun"]);let year=null;
+ if(yr===null||isNaN(yr)||yr<2000||yr>2100||Math.floor(yr)!==yr)R.errors.push("Tahun plan tidak valid.");else year=yr;
+ if(lp&&year)R.label=lp.name+" · Plan "+year;
+ const mo=(b,t)=>{if(!has(b)&&!has(t))return null;const bv=V[b],mn=typeof bv==="number"?bv:(MONTH_IDX[T(b).toLowerCase()]||parseNum(bv)),yv=parseNum(V[t]);if(!mn||isNaN(mn)||mn<1||mn>12||yv==null||isNaN(yv)||yv<2000)return"bad";return yv+"-"+String(mn).padStart(2,"0")};
+ const batches=[];
+ for(let n=1;n<=4;n++){const p="bat"+n+".";if(!["nama","kelas","siswa","seleksi","mcu","mulai_bln","mulai_thn","selesai_bln","selesai_thn"].some(f=>has(p+f)))continue;
+  const nm=T(p+"nama");if(!nm)R.errors.push("Batch "+n+": nama batch kosong.");
+  const st=mo(p+"mulai_bln",p+"mulai_thn"),en=mo(p+"selesai_bln",p+"selesai_thn");
+  if(st==="bad"||en==="bad")R.errors.push("Batch "+n+": bulan/tahun periode tidak valid (isi bulan dan tahun).");
+  else{if(!st)R.warnings.push("Batch "+n+" ("+nm+"): periode mulai kosong.");if(st&&en&&en<st)R.errors.push("Batch "+n+" ("+nm+"): periode selesai sebelum periode mulai.");
+   if(year&&st&&(st>year+"-12"||(en&&en<year+"-01")))R.warnings.push("Batch "+n+" ("+nm+"): periode tidak beririsan dengan tahun plan "+year+".")}
+  batches.push({name:nm||"Batch",start:st&&st!=="bad"?st:"",end:en&&en!=="bad"?en:"",kelas:N(p+"kelas","Batch "+n+" kelas"),siswa:N(p+"siswa","Batch "+n+" plan siswa"),seleksi:N(p+"seleksi","Batch "+n+" plan seleksi"),mcu:N(p+"mcu","Batch "+n+" plan MCU")})}
+ let incAny=false,incTot=0;for(const k of["mandiri","mandatory"])if(has("inc."+k)){incAny=true;incTot+=N("inc."+k,"Plan tahunan income")}if(!incAny)R.errors.push("Plan tahunan income wajib diisi (isi 0 jika tidak ada).");
+ const mon=k=>{const ks=Array.from({length:12},(_,i)=>k+".m"+String(i+1).padStart(2,"0"));if(!ks.some(has))return null;return ks.map(x=>N(x,"Target bulanan "+x))};
+  /* peringatan selisih bulanan vs tahunan dihitung di bawah */
+ const mA=mon("mandiri"),mB=mon("mandatory"),mT=(mA||mB)?Array.from({length:12},(_,i)=>(mA?mA[i]:0)+(mB?mB[i]:0)):null,cust=N("cust.target","Target customer"),fasus=N("fasus.plan","Plan Fasus");if(mT){const t=mT.reduce((p,c)=>p+c,0);if(incTot>0&&Math.abs(t-incTot)>incTot*.01)R.warnings.push("Target bulanan berjumlah "+rp(t)+", berbeda dengan target tahunan "+rp(incTot)+". Dashboard memakai target bulanan.")}
+ if(!batches.length)R.warnings.push("Tidak ada batch pada plan ini.");
+ if(!R.errors.length){R.plan={lp:lp.id,year,pic:T("info.pic"),mandiri:0,mandatory:incTot,m_mandiri:null,m_mandatory:mT,cust,fasus,batches};R.overwrite=!!(PL[year]&&PL[year][lp.id])}
+ return R;
+}
+async function handlePlanFiles(list){
+ if(typeof XLSX==="undefined"){toast("Library Excel (SheetJS) tidak dapat dimuat. Periksa koneksi internet.","err");return}
+ PU.msg="";
+ for(const f of Array.from(list)){
+  try{const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),nm=wb.SheetNames.includes("Plan")?"Plan":wb.SheetNames.find(n=>n!=="Petunjuk"&&n!=="Daftar");
+   PU.files.push(parsePlanRows(XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,defval:"",raw:true}),f.name))}
+  catch(e){PU.files.push({fileName:f.name,errors:["File tidak dapat dibaca: "+e.message],warnings:[],plan:null,label:f.name})}
+ }
+ flagPlanDup();renderAll();
+}
+function flagPlanDup(){const last={};PU.files.forEach((f,i)=>{f.dup=false;if(f.plan)last[f.plan.lp+"|"+f.plan.year]=i});PU.files.forEach((f,i)=>{if(f.plan&&last[f.plan.lp+"|"+f.plan.year]!==i)f.dup=true})}
+function removePlanUpload(i){PU.files.splice(i,1);flagPlanDup();renderAll()}
+async function importPlans(){
+ const use=PU.files.filter(f=>f.plan&&!f.dup);if(!use.length){toast("Tidak ada plan valid untuk disimpan.","err");return}
+ if(!confirm("Simpan "+use.length+" plan?"+(use.some(f=>f.overwrite)?"\nSebagian akan menimpa plan yang sudah ada.":"")))return;
+ const plans=use.map(f=>f.plan);PU.busy=true;renderAll();
+ try{
+  if(CONFIG.API_URL){const r=await api("savePlans",{plans});if(!r.ok)throw new Error(r.message||"Gagal menyimpan plan.");
+   PU.msg="✓ "+r.saved+" plan tersimpan ke spreadsheet."+(r.failed&&r.failed.length?" "+r.failed.length+" ditolak server: "+r.failed.map(x=>x.error).join("; "):"");PU.files=[];await loadData(false)}
+  else{plans.forEach(p=>{(PL[p.year]=PL[p.year]||{})[p.lp]={...p,updatedAt:new Date().toISOString()}});PU.msg="✓ "+plans.length+" plan dimuat. MODE DEMO: tidak disimpan ke spreadsheet dan hilang saat halaman dimuat ulang.";PU.files=[]}
+  toast(PU.msg,"ok");
+ }catch(e){PU.msg="✗ "+e.message;toast(e.message,"err")}
+ PU.busy=false;renderAll();
+}
+async function deletePlan(id){
+ const lp=LPS.find(l=>l.id===id);if(!confirm("Hapus Plan "+S.year+" "+lp.name+"? Tindakan ini tidak bisa dibatalkan."))return;
+ try{if(CONFIG.API_URL){const r=await api("deletePlan",{lp:id,year:S.year});if(!r.ok)throw new Error(r.message);await loadData(false)}else delete (PL[S.year]||{})[id];toast("Plan dihapus.","ok")}catch(e){toast(e.message,"err")}
+ renderAll();
+}
+function openPlan(id){
+ const lp=LPS.find(l=>l.id===id),p=planOf(id);if(!p)return;
+ const lm=(latest(id,12)||{}).month||0,custom=p.m_mandatory&&p.m_mandatory.some(v=>v>0);
+ const mrows=Array.from({length:12},(_,i)=>{const m=i+1,pt=planYTD(p,"mandiri",m)+planYTD(p,"mandatory",m),r=m<=lm?latest(id,m):null,ac=r?r.kipl.mandiri.actual+r.kipl.mandatory.actual:null,pp=ac==null?null:pc(ac,pt);
+  return`<tr><td>${MONTHS[i]}</td><td>${rp(pt)}</td><td>${ac==null?"—":rp(ac)}</td><td style="background:${heatBg(pp)}"><b>${ac==null?"—":fp(pp)}</b></td></tr>`});
+ openModal("Plan "+S.year+" · "+lp.name,`<div class="chips">${chip(p.pic||"—","Disusun oleh","#587482")}${chip(rp(p.mandatory),"Income / tahun","#0b4f6c")}${chip(p.fasus,"Fasus","#0f8b8d")}${chip(p.cust,"Target customer","#d9573b")}</div>
+ <div class="sectt">BATCH & PERIODE PELATIHAN</div>${tbl(["Batch","Periode","Kelas","Plan siswa","Plan seleksi","Plan lolos MCU"],p.batches.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${planPeriod(b)}</td><td>${b.kelas}</td><td>${b.siswa}</td><td>${b.seleksi}</td><td>${b.mcu}</td></tr>`),"Belum ada batch pada plan ini.")}
+ <div class="sectt">TARGET INCOME KUMULATIF (YTD) VS ACTUAL</div><div class="desc">${custom?"Memakai target bulanan dari template.":"Target tahunan dibagi rata 12 bulan."} Actual diambil dari laporan final terakhir tiap bulan.</div>${tbl(["Bulan","Plan YTD","Actual YTD","Capaian"],mrows)}`,true);$("mcard").classList.add("mp-theme");
+}
+
+/* ============ DETAIL LP (drawer + peta) ============ */
+let lpMapI=null;
+function closeLP(){if(lpMapI){try{lpMapI.remove()}catch(e){}lpMapI=null}const d=$("lpDrawer");if(d)d.innerHTML=""}
+function planBox(id){
+ const pl=planOf(id);
+ if(!pl)return`<div class="sbox"><h4>Plan ${S.year}</h4><div class="empty">Belum ada Plan ${S.year} untuk LP ini. HO dapat mengunggahnya di menu Plan.</div></div>`;
+ return`<div class="sbox"><h4>Plan ${S.year} (benchmark)</h4><div class="chips" style="margin-bottom:8px">${chip(rp(pl.mandatory),"Income / tahun","#3f6fb5")}${chip(nf(sum(pl.batches,b=>b.siswa)),"Plan siswa","#2f8f5b")}${chip(pl.fasus,"Fasus","#7b61c9")}${chip(pl.cust,"Target customer","#f5a800")}</div>${pl.batches.length?tbl(["Batch","Periode","Kelas","Plan siswa"],pl.batches.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${planPeriod(b)}</td><td>${b.kelas}</td><td>${b.siswa}</td></tr>`)):""}</div>`;
+}
+function openLP(id){
+ closeModal();closeLP();
+ const{lp,m,r,body}=lpBody(id),col=REG_COL[lp.region]||"#64748b",ll=lp.ll,bc=m.achv==null?"#64748b":band(m.achv);
+ const tiles=r?`<div class="kt"><div><b>${cmp()?fp(m.achv):rs(pv(m))}</b><small>${cmp()?"Capaian income":PA_LABEL[S.pa]+" income"}</small></div><div><b>${rp(showA()?m.actual:m.plan)}</b><small>Income ${showA()?"actual":"plan"} (YTD)</small></div><div><b>${cmp()?m.siswa+" / "+m.sPlan:S.pa==="plan"?m.sPlan:m.siswa}</b><small>Siswa reguler</small></div><div><b>${m.cust}</b><small>Customer / project baru</small></div></div>`:"";
+ $("lpDrawer").innerHTML=`<div class="dov" onclick="closeLP()"></div><aside class="dwr" role="dialog" aria-label="Detail ${esc(lp.name)}"><div class="dwh"><div style="display:flex;justify-content:space-between;gap:10px"><div><span class="bdg" style="background:${col}22;color:${col}">${esc(lp.region)}</span><span class="bdg">${lp.coord?"Koordinator "+esc(lp.coord):"Langsung ke HO"}</span>${stPill(m.status)}<h2>${esc(lp.name)}</h2><small>${lp.id} · ${r&&!r.virtual?"data laporan "+MONTHS[r.month-1]+" "+S.year+(r.pic?" · PIC "+esc(r.pic):""):"belum ada laporan "+S.year}</small></div><button class="xbtn" style="align-self:flex-start" onclick="closeLP()">Tutup ✕</button></div></div>
+ <div class="dwb"><div class="mcap"><span>📍 Lokasi perkiraan (pusat kota)</span><a href="https://www.google.com/maps/search/?api=1&amp;query=${ll[0]},${ll[1]}" target="_blank" rel="noopener">Buka di Google Maps ↗</a></div><div id="lpMap" class="lmap"></div>${tiles}${planBox(id)}${body}</div></aside>`;
+ if(typeof L!=="undefined"){
+  const mp=lpMapI=L.map("lpMap",{scrollWheelZoom:false}).setView(ll,9);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(mp);
+  LPS.forEach(o=>{if(o.id!==id)L.circleMarker(o.ll,{radius:5,color:"#fff",weight:1.5,fillColor:"#6b7a89",fillOpacity:.7}).addTo(mp).bindTooltip(esc(o.name))});
+  L.circle(ll,{radius:7000,color:bc,weight:1,fillColor:bc,fillOpacity:.15}).addTo(mp);
+  L.circleMarker(ll,{radius:11,color:"#fff",weight:3,fillColor:bc,fillOpacity:1}).addTo(mp).bindTooltip("<b>"+esc(lp.name)+"</b>",{permanent:true,direction:"top",offset:[0,-10]}).openTooltip();
+  setTimeout(()=>mp.invalidateSize(),320);
+ }else $("lpMap").innerHTML='<div class="empty" style="padding:20px">Peta tidak dapat dimuat (Leaflet / koneksi internet).</div>';
 }
 
 /* ============ PERIODE BATCH (admin) ============ */
@@ -1427,13 +1812,14 @@ function viewAsset(){
  return`<div class="card"><div class="hd">Daftar Aset per Learning Point<small id="astNote"></small></div>
   <div class="ast-bar"><input class="fs" placeholder="Cari LP atau nama aset…" value="${esc(S.aq)}" oninput="S.aq=this.value;renderAssetBody()">
    <div class="seg" id="astSeg">${[["all","Semua"],["Rusak","Rusak"],["Baik","Baik"]].map(([v,l])=>`<button data-v="${v}" onclick="S.ac='${v}';renderAssetBody()">${l}</button>`).join("")}</div>
+   ${isAdmin()?`<select class="fs ast-add" onchange="if(this.value){openAssetEditor(this.value);this.value=''}"><option value="">＋ Isi / kelola aset LP…</option>${LPS.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join("")}</select>`:""}
    <button class="bt w" style="margin-left:auto" onclick="exportAssetCSV()">⬇ CSV Aset</button></div>
   <div id="assetBody"></div></div>`;
 }
 function assetGroups(){
  const q=S.aq.trim().toLowerCase(),filtered=!!q||S.ac!=="all";
  return lpList().map(l=>{
-  const r=latest(l.id,S.month),all=r?r.assets:[],lpHit=!q||(l.name+" "+l.region).toLowerCase().includes(q);
+  const r=latestAssetRep(l.id,S.month),all=r?r.assets:[],lpHit=!q||(l.name+" "+l.region).toLowerCase().includes(q);
   const as=all.filter(a=>(S.ac==="all"||a.cond===S.ac)&&(lpHit||a.name.toLowerCase().includes(q)));
   return{lp:l,r,all,as};
  }).filter(g=>!filtered||g.as.length);
@@ -1441,10 +1827,10 @@ function assetGroups(){
 function renderAssetBody(){
  const el=$("assetBody");if(!el)return;
  document.querySelectorAll("#astSeg button").forEach(x=>x.classList.toggle("on",x.dataset.v===S.ac));
- const lr=lpList().map(l=>latest(l.id,S.month)),have=lr.filter(Boolean),tot=sum(have,r=>r.assets.length),bad=sum(have,r=>r.assets.filter(a=>a.cond==="Rusak").length);
- $("astNote").textContent="laporan final terakhir tiap LP s.d. "+MONTHS[S.month-1]+" "+S.year;
+ const lr=lpList().map(l=>latestAssetRep(l.id,S.month)),have=lr.filter(Boolean),tot=sum(have,r=>r.assets.length),bad=sum(have,r=>r.assets.filter(a=>a.cond==="Rusak").length);
+ $("astNote").textContent="data aset terakhir tiap LP s.d. "+MONTHS[S.month-1]+" "+S.year;
  const all=assetGroups(),shown=all.filter(g=>g.r),missing=all.filter(g=>!g.r);
- const lpBad=lpList().filter(l=>{const r=latest(l.id,S.month);return r&&r.assets.some(a=>a.cond==="Rusak")}).length;
+ const lpBad=lpList().filter(l=>{const r=latestAssetRep(l.id,S.month);return r&&r.assets.some(a=>a.cond==="Rusak")}).length;
  const pR=tot?bad/tot*100:0,open=!!S.aq.trim()||S.ac==="Baik";
  const okP=tot?100-pR:0,rc=!tot?"#9aa4ae":okP>=90?"#2f8f5b":okP>=75?"#e8a317":"#d64545";
  const sumHtml=`<div class="ast-sum">
@@ -1468,32 +1854,47 @@ function renderAssetBody(){
  const regHtml=Object.keys(byReg).map(rg=>{
   const gs=byReg[rg].slice().sort((x,y)=>y.all.filter(a=>a.cond==="Rusak").length-x.all.filter(a=>a.cond==="Rusak").length),nb=sum(gs,g=>g.all.filter(a=>a.cond==="Rusak").length);
   return`<section class="ast-col"><div class="ast-reg"><h3>${esc(rg)}</h3><span>${gs.length} LP</span>${nb?`<span class="warn">${nb} aset rusak</span>`:""}</div><div class="ast-grid">${gs.map(card).join("")}</div></section>`}).join("");
- const missHtml=missing.length?`<div class="ast-miss"><b>${missing.length} LP belum ada laporan final</b><p>Aset mereka akan muncul di sini setelah laporan dikirim.</p><div class="tags">${missing.map(g=>`<button onclick="openLP('${g.lp.id}')">${esc(g.lp.name)}</button>`).join("")}</div></div>`:"";
+ const missHtml=missing.length?`<div class="ast-miss"><b>${missing.length} LP belum punya data aset</b><p>${isAdmin()?"Klik nama LP untuk mengisi aset langsung di aplikasi, atau unggah laporan LP.":"Aset akan muncul setelah laporan LP dikirim atau diisi HO."}</p><div class="tags">${missing.map(g=>`<button onclick="${isAdmin()?"openAssetEditor":"openLP"}('${g.lp.id}')">${isAdmin()?"＋ ":""}${esc(g.lp.name)}</button>`).join("")}</div></div>`:"";
  const empty=!shown.length&&!missing.length?`<div class="ast-empty"><b>Tidak ada aset yang cocok</b>Ubah kata kunci atau filter kondisi.</div>`:"";
  el.innerHTML=sumHtml+(regHtml?`<div class="ast-regs">${regHtml}</div>`:"")+missHtml+empty;
 }
 function openAssetEditor(id){
- if(!isAdmin())return;
- const r=latest(id,S.month);
- if(!r){toast("Belum ada laporan final untuk LP ini s.d. periode terpilih. Impor laporan dulu.","err");return}
- AE={lp:id,month:r.month,list:r.assets.map(a=>({...a}))};renderAE();
+ if(!isAdmin()||!id)return;
+ const r=latestAssetRep(id,S.month);
+ AE={lp:id,month:r?r.month:S.month,list:r?r.assets.map(a=>({...a})):[],isNew:!r};renderAE();
 }
 function syncAE(){AE.list.forEach((a,i)=>{const n=$("aeN"+i),c=$("aeC"+i);if(n)a.name=n.value;if(c)a.cond=c.value})}
 function renderAE(){
- const lp=LPS.find(l=>l.id===AE.lp);
- openModal("Kelola aset · "+lp.name,`<div class="desc">Aset di bawah ini milik <b>${esc(lp.name)}</b> dan disimpan pada laporan ${MONTHS[AE.month-1]} ${S.year} LP tersebut. Status laporan tidak berubah.</div>
-  ${AE.list.map((a,i)=>`<div class="fl"><input class="fs" id="aeN${i}" value="${esc(a.name)}" placeholder="Nama aset" style="flex:1;min-width:240px"><select class="fs" id="aeC${i}" style="min-width:90px"><option ${a.cond==="Baik"?"selected":""}>Baik</option><option ${a.cond==="Rusak"?"selected":""}>Rusak</option></select><button class="btn-s d" onclick="aeDel(${i})">Hapus</button></div>`).join("")||'<div class="empty">Belum ada aset.</div>'}
-  <div class="fl"><button class="bt w" onclick="aeAdd()">+ Tambah aset</button><button class="bt" onclick="aeSave()">✔ Simpan</button></div>`);
+ const lp=LPS.find(l=>l.id===AE.lp),mn=MONTHS[AE.month-1]+" "+S.year,ex=(REP[AE.lp+"|"+AE.month]||{}).status;
+ const note=AE.isNew?`Belum ada laporan untuk <b>${esc(lp.name)}</b>. Saat disimpan, aset dicatat pada laporan <b>Draft ${mn}</b> yang hanya berisi aset. Draft tidak masuk hitungan dashboard dan bisa dilengkapi atau diganti saat laporan resmi diunggah.`:`Aset di bawah ini milik <b>${esc(lp.name)}</b> dan disimpan pada laporan ${mn}${ex?" ("+(stLabel[ex]||[ex])[0]+")":""}. Status laporan tidak berubah.`;
+ openModal("Kelola aset · "+lp.name,`<div class="mf"><div class="desc">${note}</div>
+  <div class="mf-list">${AE.list.map((a,i)=>`<div class="mf-row"><div class="mf-f" style="grid-column:span 2"><label>Nama aset</label><input id="aeN${i}" value="${esc(a.name)}" placeholder="mis. Battery Hidrometer (LVA)"></div><div class="mf-f"><label>Kondisi</label><select id="aeC${i}"><option ${a.cond==="Baik"?"selected":""}>Baik</option><option ${a.cond==="Rusak"?"selected":""}>Rusak</option></select></div><button type="button" class="btn-s d x" onclick="aeDel(${i})" title="Hapus baris">✕</button></div>`).join("")||'<div class="mf-hint">Belum ada aset. Tambahkan baris atau tempel daftar di bawah.</div>'}</div>
+  <div class="fl"><button class="bt w" type="button" onclick="aeAdd()">+ Tambah baris</button><span class="mf-msg" style="margin:0;color:var(--mu)">${AE.list.length} / 30 aset</span></div>
+  <details class="mf-det"><summary>Tempel banyak aset sekaligus</summary><div class="desc" style="margin:8px 0">Satu aset per baris. Tulis <b>| Rusak</b> di akhir baris untuk aset rusak, contoh: <code>Battery Hidrometer (LVA) | Rusak</code>. Tanpa keterangan dianggap Baik.</div><textarea id="aeBulk" rows="5" style="width:100%;padding:10px 12px;border:0;border-radius:10px;box-shadow:0 0 0 1px var(--line);font:inherit;font-size:13px" placeholder="Laptop Instruktur 1&#10;Proyektor Kelas A | Rusak"></textarea><div style="margin-top:8px"><button class="bt w" type="button" onclick="aeBulk()">Tambahkan ke daftar</button></div></details>
+  <div class="mf-foot"><span id="aeMsg" class="mf-msg"></span><button class="bt w" type="button" onclick="closeModal()">Batal</button><button class="bt" type="button" id="aeSaveBtn" onclick="aeSave()">✔ Simpan aset</button></div></div>`,true);
 }
-function aeAdd(){syncAE();AE.list.push({name:"",cond:"Baik"});renderAE()}
+function aeAdd(){syncAE();if(AE.list.length>=30){toast("Maksimal 30 aset per LP.","err");return}AE.list.push({name:"",cond:"Baik"});renderAE();const i=AE.list.length-1,e=$("aeN"+i);if(e)e.focus()}
 function aeDel(i){syncAE();AE.list.splice(i,1);renderAE()}
+function aeBulk(){
+ syncAE();const t=($("aeBulk")||{}).value||"",add=[];
+ t.split(/\r?\n/).forEach(line=>{const s=line.trim();if(!s)return;const m=s.match(/^(.*?)\s*[|;]\s*(rusak|baik)\s*$/i),name=(m?m[1]:s).trim();if(name)add.push({name,cond:m&&m[2].toLowerCase()==="rusak"?"Rusak":"Baik"})});
+ if(!add.length){toast("Tidak ada baris untuk ditambahkan.","err");return}
+ const room=30-AE.list.length;if(add.length>room)toast("Hanya "+Math.max(0,room)+" baris pertama yang ditambahkan (maksimal 30 aset).","err");
+ AE.list=AE.list.concat(add.slice(0,Math.max(0,room)));renderAE();
+}
 async function aeSave(){
- syncAE();const list=AE.list.map(a=>({name:a.name.trim(),cond:a.cond})).filter(a=>a.name);
+ syncAE();const list=AE.list.map(a=>({name:a.name.trim(),cond:a.cond==="Rusak"?"Rusak":"Baik"})).filter(a=>a.name),key=AE.lp+"|"+AE.month,b=$("aeSaveBtn");
+ if(!list.length&&AE.isNew){const m=$("aeMsg");if(m)m.textContent="Tambahkan minimal satu aset.";return}
+ if(b){b.disabled=true;b.textContent="Menyimpan…"}
  try{
   if(CONFIG.API_URL){const r=await api("saveAssets",{lp:AE.lp,year:S.year,month:AE.month,assets:list});if(!r.ok)throw new Error(r.message||"Gagal menyimpan.");await loadData(false)}
-  else{const rp=REP[AE.lp+"|"+AE.month];if(rp)rp.assets=list}
-  closeModal();toast("Aset "+LPS.find(l=>l.id===AE.lp).name+" disimpan.","ok");
- }catch(e){toast(e.message,"err")}
+  else{
+   const rp0=REP[key];
+   if(rp0)rp0.assets=list;
+   else REP[key]={lp:AE.lp,year:S.year,month:AE.month,status:"draft",pic:"",kesiswaan:{batches:[],bintalsik:null},akademik:{batches:[],csr:{program:0,sekolah:0,peserta:0}},kipl:{mandiri:{plan:0,actual:0},mandatory:{plan:0,actual:0},customers:[],fasusPlan:0,fasusUsed:0},assets:list,updatedAt:new Date().toISOString()};
+  }
+  closeModal();toast("Aset "+LPS.find(l=>l.id===AE.lp).name+" disimpan"+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok");
+ }catch(e){toast(e.message,"err");if(b){b.disabled=false;b.textContent="✔ Simpan aset"}return}
  renderAll();
 }
 function exportAssetCSV(){
@@ -1514,15 +1915,549 @@ function exportCSV(){
  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=`UTSchool_Konsolidasi_${S.year}_${S.pa}_${S.batch==="all"?"":S.batch.replace(/\W+/g,"")+"_"}${MON[S.month-1]}.csv`;a.click();
 }
 
+/* ============ INPUT MANUAL (tulis langsung di aplikasi): Actual & Plan ============
+   Menghasilkan objek yang sama persis dengan hasil baca template Excel (parseTemplateRows / parsePlanRows),
+   lalu disimpan lewat jalur yang sama (importReports / savePlans). Template tetap bisa dipakai berdampingan. */
+const nv=v=>v?String(v):"";
+const mfTxt=(l,c,v,ph,ex)=>`<div class="mf-f"><label>${l}</label><input class="${c}" value="${esc(v??"")}" placeholder="${esc(ph||"")}" ${ex||""}></div>`;
+const mfNum=(l,c,v,ph)=>`<div class="mf-f"><label>${l}</label><input class="${c}" inputmode="decimal" value="${esc(nv(v))}" placeholder="${esc(ph||"0")}"></div>`;
+const mfSel=(l,c,o,v,ex)=>`<div class="mf-f"><label>${l}</label><select class="${c}" ${ex||""}>${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v)?"selected":""}>${esc(b)}</option>`).join("")}</select></div>`;
+const mfX='<button type="button" class="btn-s d x" onclick="this.closest(\'.mf-row\').remove()" title="Hapus baris">✕</button>';
+const MFMAX={rek:4,reg:4,cust:10,aset:30,bat:4};
+const mfRek=(b={})=>`<div class="mf-row" data-k="rek">${mfTxt("Batch","c-name",b.name,"Batch 39")}${mfNum("Seleksi","c-sel",b.seleksi)}${mfNum("Psikotes","c-psi",b.psikotes)}${mfNum("Interview","c-itv",b.interview)}${mfNum("MCU","c-mcu",b.mcu)}${mfX}</div>`;
+const mfReg=(b={})=>`<div class="mf-row" data-k="reg">${mfTxt("Batch","c-name",b.name,"Reguler Batch 39")}${mfNum("Kelas","c-kelas",b.kelas)}${mfNum("Plan siswa (opsional)","c-plan",b.siswaPlan)}${mfNum("Siswa","c-siswa",b.siswa)}${mfNum("Lokasi OJT","c-ojt",b.ojt)}${mfX}</div>`;
+const mfCust=(c={})=>`<div class="mf-row" data-k="cust">${mfTxt("Nama customer / project","c-name",c.name,"PT …")}${mfSel("Jenis","c-type",[["New Customer","New Customer"],["New Project","New Project"]],c.type)}${mfX}</div>`;
+const mfAset=(a={})=>`<div class="mf-row" data-k="aset">${mfTxt("Nama aset","c-name",a.name,"mis. Battery Hidrometer (LVA)")}${mfSel("Kondisi","c-cond",[["Baik","Baik"],["Rusak","Rusak"]],a.cond)}${mfX}</div>`;
+const mpBat=(b={})=>`<div class="mf-row" data-k="bat">${mfTxt("Batch","c-name",b.name,"Batch 40")}${mfTxt("Mulai","c-start",b.start,"","type=\"month\"")}${mfTxt("Selesai (kosong = berjalan)","c-end",b.end,"","type=\"month\"")}${mfNum("Kelas","c-kelas",b.kelas)}${mfNum("Plan siswa","c-siswa",b.siswa)}${mfNum("Plan seleksi","c-sel",b.seleksi)}${mfNum("Plan lolos MCU","c-mcu",b.mcu)}${mfX}</div>`;
+function mfAdd(k){
+ const M={rek:["mfRek",mfRek],reg:["mfReg",mfReg],cust:["mfCust",mfCust],aset:["mfAset",mfAset],bat:["mpBat",mpBat]},c=$(M[k][0]);
+ if(c.children.length>=MFMAX[k]){toast("Maksimal "+MFMAX[k]+" baris.","err");return}
+ c.insertAdjacentHTML("beforeend",M[k][1]({}));
+}
+const mfSec=(t,hint,body)=>`<div class="mf-sec"><div class="sectt">${t}</div>${hint?`<div class="desc">${hint}</div>`:""}${body}</div>`;
+const mfFoot=(label)=>`<div class="mf-foot"><span id="mfMsg" class="mf-msg"></span><button class="bt w" type="button" onclick="closeModal()">Batal</button><button class="bt" type="submit" id="mfBtn">✔ ${label}</button></div>`;
+const mfQ=(s,r)=>(r||document.getElementById("mfForm")).querySelector(s);
+const mfRaw=el=>el?String(el.value||"").trim():"";
+function mfMsg(list,kind){const m=$("mfMsg");if(!m)return;m.className="mf-msg "+(kind||"e");m.innerHTML=list.map(esc).join("<br>")}
+
+/* ---------- ACTUAL ---------- */
+function mfHtml(d){
+ const k=d.kesiswaan||{},a=d.akademik||{},p=d.kipl||{},bin=k.bintalsik,csr=a.csr||{},mi=p.mandiri||{},md=p.mandatory||{};
+ const rek=k.batches&&k.batches.length?k.batches:[{}],reg=a.batches&&a.batches.length?a.batches:[{}];
+ return`<form id="mfForm" class="mf" onsubmit="event.preventDefault();mfSave()" novalidate>
+  <div class="mf-g">${mfSel("Learning Point","mf-lp",LPS.map(l=>[l.id,l.name+" · "+l.region]),d.lp,'onchange="mfCheck()"')}${mfTxt("Tahun","mf-year",d.year||S.year,"",'type="number" min="2000" max="2100" onchange="mfCheck()"')}${mfSel("Bulan laporan","mf-month",MONTHS.map((m,i)=>[i+1,m]),d.month,'onchange="mfCheck()"')}${mfTxt("PIC","mf-pic",d.pic,"Nama PIC LP")}${mfSel("Status (Final = dihitung dashboard)","mf-status",[["submitted","Final"],["draft","Draft"]],d.status||"submitted")}</div>
+  <div id="mfHint" class="mf-hint"></div>
+  ${mfSec("KESISWAAN","Rekrutmen &amp; MCU per batch (jumlah orang).",`<div id="mfRek" class="mf-list">${rek.map(mfRek).join("")}</div><button type="button" class="bt w" onclick="mfAdd('rek')">+ Tambah batch rekrutmen</button>
+   <label class="mf-chk"><input type="checkbox" class="b-on" ${bin?"checked":""} onchange="$('mfBin').classList.toggle('hide',!this.checked)"> Ada pelaksanaan Bintalsik bulan ini</label>
+   <div id="mfBin" class="mf-g ${bin?"":"hide"}">${mfNum("Seleksi","b-sel",bin&&bin.seleksi)}${mfNum("Psikotes","b-psi",bin&&bin.psikotes)}${mfNum("Interview","b-itv",bin&&bin.interview)}${mfNum("MCU","b-mcu",bin&&bin.mcu)}${mfTxt("Lokasi","b-lok",bin&&bin.lokasi,"mis. Site A")}</div>`)}
+  ${mfSec("AKADEMIK","Siswa reguler per batch dan program CSR.",`<div id="mfReg" class="mf-list">${reg.map(mfReg).join("")}</div><button type="button" class="bt w" onclick="mfAdd('reg')">+ Tambah batch reguler</button>
+   <div class="mf-g" style="margin-top:6px">${mfNum("CSR · Program","csr-p",csr.program)}${mfNum("CSR · Sekolah / PT","csr-s",csr.sekolah)}${mfNum("CSR · Peserta","csr-q",csr.peserta)}</div>`)}
+  ${mfSec("KIPL","Income adalah angka <b>kumulatif tahun berjalan (YTD)</b> sampai bulan laporan, dalam Rupiah (boleh ditulis 1.500.000.000). Isi 0 bila tidak ada.",`<div class="mf-g">${mfNum("Income · Actual YTD (Rp)","inc-d",(mi.actual||0)+(md.actual||0),"wajib")}${mfNum("Fasus NT UTS · Direncanakan","fs-plan",p.fasusPlan)}${mfNum("Fasus NT UTS · Terpakai","fs-used",p.fasusUsed)}</div>
+   <div class="sh">New Customer / New Project (Big 5)</div><div id="mfCust" class="mf-list">${(p.customers||[]).map(mfCust).join("")}</div><button type="button" class="bt w" onclick="mfAdd('cust')">+ Tambah customer / project</button>`)}
+  ${mfSec("DAFTAR ASET","Aset milik LP ini beserta kondisinya.",`<div id="mfAset" class="mf-list">${(d.assets||[]).map(mfAset).join("")}</div><button type="button" class="bt w" onclick="mfAdd('aset')">+ Tambah aset</button>`)}
+  ${mfFoot("Simpan laporan")}</form>`;
+}
+function openManualReport(lp,month){
+ if(!isAdmin())return;
+ const id=lp||(LPS[0]||{}).id,m=month||UP.month||dueNow(),ex=(YR[S.year]||{})[id+"|"+m];
+ const d=ex?JSON.parse(JSON.stringify(ex)):{status:UP.status};
+ d.lp=id;d.year=S.year;d.month=m;
+ openModal("Input laporan Actual · tulis langsung",mfHtml(d),true);mfCheck();
+}
+function mfKey(){return{lp:mfRaw(mfQ(".mf-lp")),year:+mfRaw(mfQ(".mf-year")),month:+mfRaw(mfQ(".mf-month"))}}
+function mfCheck(){
+ const k=mfKey(),ex=(YR[k.year]||{})[k.lp+"|"+k.month],h=$("mfHint");if(!h)return;
+ h.innerHTML=ex?`Laporan untuk LP, tahun, dan bulan ini <b>sudah ada</b> (${(stLabel[ex.status]||["?"])[0]}). Menyimpan akan menimpanya. <button type="button" class="btn-s" onclick="mfLoad()">Muat data tersimpan ke formulir</button>`:"Belum ada laporan tersimpan untuk kombinasi ini (atau tahun tersebut belum dimuat).";
+}
+function mfLoad(){
+ const k=mfKey(),ex=(YR[k.year]||{})[k.lp+"|"+k.month];if(!ex)return;
+ const d=JSON.parse(JSON.stringify(ex));d.year=k.year;d.month=k.month;$("mBody").innerHTML=mfHtml(d);mfCheck();
+}
+function mfCollect(){
+ const R={errors:[],warnings:[],report:null},F=$("mfForm"),qa=s=>[...F.querySelectorAll(s)],q=mfQ,raw=mfRaw;
+ const N=(el,l)=>{const s=raw(el),n=parseNum(s);if(n!==null&&(isNaN(n)||n<0)){R.errors.push(l+': harus angka ≥ 0 (terisi "'+s+'")');return 0}return n??0};
+ const filled=(r,cs)=>cs.some(c=>raw(q("."+c,r))!=="");
+ const lp=raw(q(".mf-lp")),year=parseNum(raw(q(".mf-year"))),month=+raw(q(".mf-month"));
+ if(!LPS.some(l=>l.id===lp))R.errors.push("Pilih Learning Point.");
+ if(year==null||isNaN(year)||year<2000||year>2100||Math.floor(year)!==year)R.errors.push("Tahun tidak valid.");
+ if(!(month>=1&&month<=12))R.errors.push("Bulan tidak valid.");
+ const funnel=(label,a)=>{const n=["seleksi","psikotes","interview","MCU"];for(let i=1;i<4;i++)if(a[i]>a[i-1])R.warnings.push(label+": "+n[i]+" ("+a[i]+") lebih besar dari "+n[i-1]+" ("+a[i-1]+")")};
+ const rek=[];qa('[data-k="rek"]').forEach((r,i)=>{if(!filled(r,["c-name","c-sel","c-psi","c-itv","c-mcu"]))return;const nm=raw(q(".c-name",r)),L="Rekrutmen "+(i+1);if(!nm)R.errors.push(L+": nama batch kosong.");
+  const b={name:nm||"Batch",seleksi:N(q(".c-sel",r),L+" seleksi"),psikotes:N(q(".c-psi",r),L+" psikotes"),interview:N(q(".c-itv",r),L+" interview"),mcu:N(q(".c-mcu",r),L+" MCU")};funnel(L+" ("+b.name+")",[b.seleksi,b.psikotes,b.interview,b.mcu]);rek.push(b)});
+ let bin=null;if(q(".b-on").checked){bin={seleksi:N(q(".b-sel"),"Bintalsik seleksi"),psikotes:N(q(".b-psi"),"Bintalsik psikotes"),interview:N(q(".b-itv"),"Bintalsik interview"),mcu:N(q(".b-mcu"),"Bintalsik MCU"),lokasi:raw(q(".b-lok"))};funnel("Bintalsik",[bin.seleksi,bin.psikotes,bin.interview,bin.mcu])}
+ const reg=[];qa('[data-k="reg"]').forEach((r,i)=>{if(!filled(r,["c-name","c-kelas","c-plan","c-siswa","c-ojt"]))return;const nm=raw(q(".c-name",r)),L="Reguler "+(i+1);if(!nm)R.errors.push(L+": nama batch kosong.");
+  const b={name:nm||"Batch",kelas:N(q(".c-kelas",r),L+" kelas"),siswaPlan:N(q(".c-plan",r),L+" plan siswa"),siswa:N(q(".c-siswa",r),L+" siswa"),ojt:N(q(".c-ojt",r),L+" OJT")};
+  if(b.siswaPlan>0&&b.siswa>b.siswaPlan)R.warnings.push(L+" ("+b.name+"): siswa ("+b.siswa+") melebihi plan ("+b.siswaPlan+")");reg.push(b)});
+ if(!reg.length&&!rek.length)R.warnings.push("Tidak ada data batch (rekrutmen maupun reguler).");
+ const csr={program:N(q(".csr-p"),"CSR program"),sekolah:N(q(".csr-s"),"CSR sekolah/PT"),peserta:N(q(".csr-q"),"CSR peserta")};
+ const inc={};[["d","Income actual"]].forEach(([k,l])=>{const el=q(".inc-"+k);if(raw(el)===""){R.errors.push(l+" wajib diisi (isi 0 jika tidak ada).");inc[k]=0}else inc[k]=N(el,l)});
+ const customers=qa('[data-k="cust"]').filter(r=>raw(q(".c-name",r))).map(r=>({name:raw(q(".c-name",r)),type:q(".c-type",r).value==="New Project"?"New Project":"New Customer"}));
+ const fasusPlan=N(q(".fs-plan"),"Fasus plan"),fasusUsed=N(q(".fs-used"),"Fasus terpakai");
+ if(fasusPlan>0&&fasusUsed>fasusPlan)R.warnings.push("Fasus terpakai ("+fasusUsed+") melebihi yang direncanakan ("+fasusPlan+").");
+ const assets=qa('[data-k="aset"]').filter(r=>raw(q(".c-name",r))).map(r=>({name:raw(q(".c-name",r)),cond:q(".c-cond",r).value==="Rusak"?"Rusak":"Baik"}));
+ if(!R.errors.length){
+  const old=(YR[year]||{})[lp+"|"+month],op=old&&old.kipl?old.kipl:{mandiri:{plan:0},mandatory:{plan:0}};   // plan lama di laporan (kompatibilitas) tidak hilang saat diedit
+  R.report={lp,year,month,status:q(".mf-status").value==="draft"?"draft":"submitted",pic:raw(q(".mf-pic")),
+   kesiswaan:{batches:rek,bintalsik:bin},akademik:{batches:reg,csr},
+   kipl:{mandiri:{plan:0,actual:0},mandatory:{plan:(op.mandiri.plan||0)+(op.mandatory.plan||0),actual:inc.d},customers,fasusPlan,fasusUsed},assets};
+ }
+ return R;
+}
+async function persistReports(reports){
+ if(CONFIG.API_URL){
+  const r=await api("importReports",{reports});if(!r.ok)throw new Error(r.message||"Simpan gagal.");
+  if(r.failed&&r.failed.length)throw new Error(r.failed.map(x=>x.error).join("; "));
+  reports.forEach(x=>{if(x.year!==S.year)delete YR[x.year]});await loadData(false);
+ }else{
+  reports.forEach(r=>{(YR[r.year]=YR[r.year]||{})[r.lp+"|"+r.month]={...r,updatedAt:new Date().toISOString()}});
+  REP=YR[S.year]||(YR[S.year]={});syncMonth();renderAll();
+ }
+}
+async function mfSave(){
+ const R=mfCollect();if(R.errors.length){mfMsg(R.errors);return}
+ const rep=R.report,lp=LPS.find(l=>l.id===rep.lp),ex=(YR[rep.year]||{})[rep.lp+"|"+rep.month];
+ if(!confirm("Simpan laporan "+lp.name+" · "+MONTHS[rep.month-1]+" "+rep.year+" sebagai "+(rep.status==="draft"?"DRAFT":"FINAL")+"?"+(ex?"\nLaporan yang sudah ada akan ditimpa.":"")+(R.warnings.length?"\n\nPeringatan:\n- "+R.warnings.join("\n- "):"")))return;
+ const b=$("mfBtn");b.disabled=true;b.textContent="Menyimpan…";
+ try{await persistReports([rep]);closeModal();if(rep.year===S.year)UP.month=rep.month;renderAll();toast("Laporan "+lp.name+" · "+MONTHS[rep.month-1]+" "+rep.year+" tersimpan"+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok")}
+ catch(e){mfMsg([e.message]);b.disabled=false;b.textContent="✔ Simpan laporan"}
+}
+
+/* ---------- PLAN ---------- */
+function mpHtml(d){
+ const mm=d.m_mandatory||[],hasM=mm.some&&mm.some(v=>v>0),bats=d.batches&&d.batches.length?d.batches:[{}];
+ return`<form id="mfForm" class="mf" onsubmit="event.preventDefault();mpSave()" novalidate>
+  <div class="mf-g">${mfSel("Learning Point","mp-lp",LPS.map(l=>[l.id,l.name+" · "+l.region]),d.lp,'onchange="mpCheck()"')}${mfTxt("Tahun plan","mp-year",d.year||S.year,"",'type="number" min="2000" max="2100" onchange="mpCheck()"')}${mfTxt("Disusun oleh","mp-pic",d.pic,"Nama penyusun (HO)")}</div>
+  <div id="mfHint" class="mf-hint"></div>
+  ${mfSec("TARGET","Rupiah penuh; boleh ditulis 1.500.000.000.",`<div class="mf-g">${mfNum("Target income / tahun (Rp)","inc-d",d.mandatory,"wajib")}${mfNum("Target customer / project baru","cust-t",d.cust)}${mfNum("Plan Fasus NT UTS","fasus-t",d.fasus)}</div>
+   <details class="mf-det" ${hasM?"open":""}><summary>Target per bulan (opsional)</summary>
+    <div class="desc" style="margin:8px 0">Kosongkan semua = target tahunan dibagi rata 12 bulan. Isi per bulan bila target tidak merata. Angka di sini adalah target <b>bulan itu saja</b>, bukan kumulatif.</div>
+    <div class="mf-mon" oninput="mpSum()">${MON.map((m,i)=>`<label class="mf-mi"><span>${m}</span><input class="mm-d" inputmode="decimal" value="${esc(nv(mm[i]))}" placeholder="0"></label>`).join("")}</div>
+    <div class="mf-monf"><span id="mmSum"></span><button type="button" class="btn-s" onclick="mpSplit()">Isi rata dari target tahunan</button><button type="button" class="btn-s" onclick="mpClearMon()">Kosongkan</button></div></details>`)}
+  ${mfSec("BATCH &amp; PERIODE PELATIHAN","Periode batch boleh melewati pergantian tahun. Kosongkan &quot;Selesai&quot; bila batch masih berjalan.",`<div id="mpBat" class="mf-list">${bats.map(mpBat).join("")}</div><button type="button" class="bt w" onclick="mfAdd('bat')">+ Tambah batch</button>`)}
+  ${mfFoot("Simpan plan")}</form>`;
+}
+function mpSum(){
+ const el=$("mmSum");if(!el)return;const vals=[...document.querySelectorAll("#mfForm .mm-d")].map(e=>parseNum(mfRaw(e))).map(v=>v==null||isNaN(v)?0:v),t=vals.reduce((a,b)=>a+b,0),ann=parseNum(mfRaw(mfQ(".inc-d")))||0;
+ el.textContent=t?"Jumlah bulanan: "+rp(t)+(ann?" · target tahunan: "+rp(ann)+(Math.abs(t-ann)>ann*.01?" (berbeda)":" (sama)"):""):"";
+}
+function mpSplit(){const ann=parseNum(mfRaw(mfQ(".inc-d")));if(ann==null||isNaN(ann)||ann<=0){toast("Isi target income / tahun dulu.","err");return}const v=Math.round(ann/12);document.querySelectorAll("#mfForm .mm-d").forEach(e=>e.value=v);mpSum()}
+function mpClearMon(){document.querySelectorAll("#mfForm .mm-d").forEach(e=>e.value="");mpSum()}
+function openManualPlan(lp){
+ if(!isAdmin())return;
+ const id=lp||(LPS[0]||{}).id,ex=planOf(id),d=ex?JSON.parse(JSON.stringify(ex)):{};d.lp=id;d.year=S.year;
+ openModal("Plan "+S.year+" · tulis langsung",mpHtml(d),true);$("mcard").classList.add("mp-theme");mpCheck();
+}
+function mpKey(){return{lp:mfRaw(mfQ(".mp-lp")),year:+mfRaw(mfQ(".mp-year"))}}
+function mpCheck(){
+ const k=mpKey(),ex=(PL[k.year]||{})[k.lp],h=$("mfHint");if(!h)return;
+ h.innerHTML=ex?`Plan untuk LP dan tahun ini <b>sudah ada</b>. Menyimpan akan menimpanya. <button type="button" class="btn-s" onclick="mpLoad()">Muat plan tersimpan ke formulir</button>`:"Belum ada plan tersimpan untuk kombinasi ini (atau tahun tersebut belum dimuat).";
+}
+function mpLoad(){const k=mpKey(),ex=(PL[k.year]||{})[k.lp];if(!ex)return;const d=JSON.parse(JSON.stringify(ex));d.lp=k.lp;d.year=k.year;$("mBody").innerHTML=mpHtml(d);mpCheck()}
+function mpCollect(){
+ const R={errors:[],warnings:[],plan:null},F=$("mfForm"),qa=s=>[...F.querySelectorAll(s)],q=mfQ,raw=mfRaw;
+ const N=(el,l)=>{const s=raw(el),n=parseNum(s);if(n!==null&&(isNaN(n)||n<0)){R.errors.push(l+': harus angka ≥ 0 (terisi "'+s+'")');return 0}return n??0};
+ const lp=raw(q(".mp-lp")),year=parseNum(raw(q(".mp-year")));
+ if(!LPS.some(l=>l.id===lp))R.errors.push("Pilih Learning Point.");
+ if(year==null||isNaN(year)||year<2000||year>2100||Math.floor(year)!==year)R.errors.push("Tahun plan tidak valid.");
+ const incEl=q(".inc-d");let incTot=0;if(raw(incEl)===""){R.errors.push("Target income tahunan wajib diisi (isi 0 jika tidak ada).")}else incTot=N(incEl,"Target income tahunan");
+ const mon=cls=>{const els=qa("."+cls);if(!els.some(e=>raw(e)!==""))return null;const a=els.map((e,i)=>N(e,"Target bulanan "+MON[i])),t=a.reduce((p,c)=>p+c,0);if(incTot>0&&Math.abs(t-incTot)>incTot*.01)R.warnings.push("Target bulanan berjumlah "+rp(t)+", berbeda dengan target tahunan "+rp(incTot)+". Dashboard memakai target bulanan.");return a};
+ const mT=mon("mm-d");
+ const batches=[];qa('[data-k="bat"]').forEach((r,i)=>{if(!["c-name","c-start","c-end","c-kelas","c-siswa","c-sel","c-mcu"].some(c=>raw(q("."+c,r))!==""))return;
+  const L="Batch "+(i+1),nm=raw(q(".c-name",r)),st=raw(q(".c-start",r)),en=raw(q(".c-end",r));if(!nm)R.errors.push(L+": nama batch kosong.");
+  if(!st)R.warnings.push(L+" ("+nm+"): periode mulai kosong.");
+  if(st&&en&&en<st)R.errors.push(L+" ("+nm+"): periode selesai sebelum periode mulai.");
+  if(year&&st&&(st>year+"-12"||(en&&en<year+"-01")))R.warnings.push(L+" ("+nm+"): periode tidak beririsan dengan tahun plan "+year+".");
+  batches.push({name:nm||"Batch",start:st,end:en,kelas:N(q(".c-kelas",r),L+" kelas"),siswa:N(q(".c-siswa",r),L+" plan siswa"),seleksi:N(q(".c-sel",r),L+" plan seleksi"),mcu:N(q(".c-mcu",r),L+" plan MCU")})});
+ if(!batches.length)R.warnings.push("Tidak ada batch pada plan ini.");
+ const cust=N(q(".cust-t"),"Target customer"),fasus=N(q(".fasus-t"),"Plan Fasus");
+ if(!R.errors.length)R.plan={lp,year,pic:raw(q(".mp-pic")),mandiri:0,mandatory:incTot,m_mandiri:null,m_mandatory:mT,cust,fasus,batches};
+ return R;
+}
+async function persistPlans(plans){
+ if(CONFIG.API_URL){
+  const r=await api("savePlans",{plans});if(!r.ok)throw new Error(r.message||"Gagal menyimpan plan.");
+  if(r.failed&&r.failed.length)throw new Error(r.failed.map(x=>x.error).join("; "));
+  plans.forEach(p=>{if(p.year!==S.year)delete PL[p.year]});await loadData(false);
+ }else{plans.forEach(p=>{(PL[p.year]=PL[p.year]||{})[p.lp]={...p,updatedAt:new Date().toISOString()}});renderAll()}
+}
+async function mpSave(){
+ const R=mpCollect();if(R.errors.length){mfMsg(R.errors);return}
+ const p=R.plan,lp=LPS.find(l=>l.id===p.lp),ex=(PL[p.year]||{})[p.lp];
+ if(!confirm("Simpan Plan "+p.year+" "+lp.name+"?"+(ex?"\nPlan yang sudah ada akan ditimpa.":"")+(R.warnings.length?"\n\nPeringatan:\n- "+R.warnings.join("\n- "):"")))return;
+ const b=$("mfBtn");b.disabled=true;b.textContent="Menyimpan…";
+ try{await persistPlans([p]);closeModal();renderAll();toast("Plan "+p.year+" "+lp.name+" tersimpan"+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok")}
+ catch(e){mfMsg([e.message]);b.disabled=false;b.textContent="✔ Simpan plan"}
+}
+
+/* ============ PENGGUNA (manajemen user) ============
+   Semua orang: ganti password sendiri (wajib password lama). Admin: lihat, tambah, ubah, reset password, hapus user.
+   Memakai aksi backend: changeOwnPassword, listUsers, saveUser, deleteUser. */
+let USERS=null,USERS_ERR="";
+const ROLE_LBL={admin:"Admin (HO)",viewer:"Viewer"};
+const meName=()=>String((SESSION&&SESSION.username)||"").toLowerCase();
+function pwScore(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p)&&/[^\d]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return Math.min(4,s)}
+function opMeter(){const p=$("opNew").value.trim(),s=p?Math.max(1,pwScore(p)):0;$("opBar").dataset.s=s;$("opLbl").textContent=["","Lemah","Cukup","Baik","Kuat"][s]}
+function togglePw(b){const i=b.parentElement.querySelector("input"),s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"Sembunyikan":"Tampilkan"}
+const pwField=(id,label,ph,ac,extra)=>`<div class="mf-f"><label for="${id}">${label}</label><div class="um-pw"><input id="${id}" type="password" autocomplete="${ac}" placeholder="${ph}" ${extra||""}><button type="button" onclick="togglePw(this)">Tampilkan</button></div></div>`;
+function viewUsers(){
+ const me=SESSION||{},adm=isAdmin(),ini=s=>esc(String(s||"?").trim().charAt(0).toUpperCase()||"?");
+ const own=`<section class="um-card"><div class="um-h"><div><h3>Akun saya</h3><p>Ganti password akun yang sedang dipakai.</p></div></div>
+  <div class="um-me"><div class="um-av">${ini(me.name)}</div><div><b>${esc(me.name||"")}</b><small>${me.username?"@"+esc(me.username)+" · ":""}${esc(ROLE_LBL[me.role]||me.role||"")}</small></div></div>
+  <form class="um-form" onsubmit="submitOwnPw(event)" novalidate autocomplete="off">
+   ${pwField("opCur","Password saat ini","Password yang dipakai sekarang","current-password")}
+   ${pwField("opNew","Password baru","Minimal 8 karakter","new-password",'oninput="opMeter()"')}
+   <div class="um-meter"><div class="um-bar" id="opBar" data-s="0"><i></i><i></i><i></i><i></i></div><span id="opLbl"></span></div>
+   ${pwField("opNew2","Ulangi password baru","Ketik ulang password baru","new-password")}
+   <div id="opMsg" class="um-msg" role="status"></div>
+   <button class="bt" id="opBtn" type="submit">Simpan password baru</button>
+  </form>
+  ${CONFIG.API_URL?"":'<div class="um-note">Mode demo: ganti password tersedia setelah aplikasi terhubung ke Apps Script.</div>'}</section>`;
+ const mng=adm?`<section class="um-card um-wide"><div class="um-h"><div><h3>Daftar pengguna</h3><p>Admin dapat menambah akun, mengubah role, mereset password, dan menghapus akun.</p></div>${CONFIG.API_URL?`<button class="bt" type="button" onclick="openUserForm()">+ Tambah user</button>`:""}</div><div id="umList">${userList()}</div></section>`:"";
+ return`<div id="umRoot" class="um"><div class="um-top"><h2>${adm?"Manajemen User":"Akun Saya"}</h2></div><div class="um-grid ${adm?"":"one"}">${own}${mng}</div></div>`;
+}
+function userList(){
+ if(USERS_ERR)return`<div class="um-msg e">${esc(USERS_ERR)} <button class="btn-s" onclick="loadUsers()">Coba lagi</button></div>`;
+ if(!USERS)return`<div class="um-empty">Memuat daftar pengguna…</div>`;
+ const real=!!CONFIG.API_URL;
+ return`<div class="um-scroll"><table class="um-t"><thead><tr><th>Pengguna</th><th>Role</th><th>Terakhir diubah</th><th></th></tr></thead><tbody>${USERS.map(u=>{const self=u.username.toLowerCase()===meName();
+  return`<tr><td><div class="um-u"><span class="um-av sm">${esc(String(u.name||u.username).trim().charAt(0).toUpperCase())}</span><div><b>${esc(u.name)}</b>${self?' <em class="um-you">Anda</em>':""}<small>@${esc(u.username)}</small></div></div></td>
+  <td><span class="um-role ${u.role==="admin"?"a":"v"}">${esc(ROLE_LBL[u.role]||u.role)}</span></td><td class="um-dt">${esc(String(u.updatedAt||"—").slice(0,16))}</td>
+  <td class="um-act">${real?`<button class="btn-s" onclick="openUserForm('${esc(u.username)}')">Ubah</button>${self?"":`<button class="btn-s d" onclick="delUser('${esc(u.username)}')">Hapus</button>`}`:""}</td></tr>`}).join("")}</tbody></table></div>
+  ${real?"":'<div class="um-note">Mode demo: daftar ini hanya contoh dan tidak dapat diubah.</div>'}`;
+}
+function refreshUserList(){const el=$("umList");if(el)el.innerHTML=userList()}
+async function loadUsers(){
+ if(!isAdmin())return;USERS_ERR="";
+ if(!CONFIG.API_URL){USERS=Object.entries(DEMO_USERS).map(([u,d])=>({username:u,role:d.role,name:d.name,updatedAt:""}));refreshUserList();return}
+ try{const r=await api("listUsers");if(!r.ok)throw new Error(r.message||"Gagal memuat daftar pengguna.");USERS=r.users||[]}catch(e){USERS_ERR=e.message}
+ refreshUserList();
+}
+async function submitOwnPw(e){
+ e.preventDefault();const cur=$("opCur").value.trim(),n1=$("opNew").value.trim(),n2=$("opNew2").value.trim(),m=$("opMsg"),b=$("opBtn");
+ const err=x=>{m.className="um-msg e";m.textContent=x};
+ if(!CONFIG.API_URL)return err("Mode demo: ganti password tersedia setelah terhubung ke Apps Script.");
+ if(!cur)return err("Isi password saat ini.");
+ if(n1.length<8)return err("Password baru minimal 8 karakter.");
+ if(n1!==n2)return err("Ulangi password baru tidak sama dengan password baru.");
+ if(n1===cur)return err("Password baru harus berbeda dari password saat ini.");
+ b.disabled=true;b.textContent="Menyimpan…";m.className="um-msg";m.textContent="";
+ try{
+  const r=await api("changeOwnPassword",{currentPassword:cur,newPassword:n1});if(!r.ok)throw new Error(r.message||"Gagal mengganti password.");
+  if(r.token){SESSION.token=r.token;saveSession()}   // sesi lama dicabut server; pakai token baru agar tidak keluar sendiri
+  ["opCur","opNew","opNew2"].forEach(i=>{$(i).value="";$(i).type="password"});document.querySelectorAll(".um-pw button").forEach(x=>x.textContent="Tampilkan");opMeter();
+  m.className="um-msg ok";m.textContent="Password berhasil diganti. Pakai password baru saat login berikutnya.";toast("Password diperbarui.","ok");
+ }catch(x){err(x.message)}
+ finally{b.disabled=false;b.textContent="Simpan password baru"}
+}
+function openUserForm(u){
+ if(!isAdmin()||!CONFIG.API_URL)return;
+ const ex=u?(USERS||[]).find(x=>x.username===u):null,self=!!ex&&ex.username.toLowerCase()===meName();
+ openModal(ex?"Ubah user · "+ex.username:"Tambah user",`<form id="ufForm" class="um-form" onsubmit="saveUserForm(event)" novalidate autocomplete="off">
+  <div class="mf-f"><label for="ufUser">Username</label><input id="ufUser" value="${esc(ex?ex.username:"")}" ${ex?"readonly":""} placeholder="huruf kecil, angka, titik, strip (3–30 karakter)" autocomplete="off"></div>
+  <div class="mf-f"><label for="ufName">Nama tampilan</label><input id="ufName" value="${esc(ex?ex.name:"")}" placeholder="mis. Budi · Kepala Sekolah"></div>
+  <div class="mf-f"><label for="ufRole">Role</label><select id="ufRole" ${self?"disabled":""}><option value="viewer" ${ex&&ex.role==="viewer"?"selected":""}>Viewer · hanya membaca</option><option value="admin" ${ex&&ex.role==="admin"?"selected":""}>Admin (HO) · boleh mengubah data</option></select>${self?'<small class="um-hint">Role akun Anda sendiri tidak bisa diubah.</small>':""}</div>
+  ${self?'<div class="um-note">Untuk mengganti password akun Anda sendiri, pakai bagian <b>Akun saya</b>.</div>':pwField("ufPw",ex?"Reset password (kosongkan bila tidak diubah)":"Password awal","Minimal 8 karakter","new-password")}
+  ${ex&&!self?'<div class="um-note">Mengubah password atau role akan mengeluarkan akun ini dari sesi yang sedang aktif.</div>':""}
+  <div id="ufMsg" class="um-msg" role="alert"></div>
+  <div class="mf-foot"><button class="bt w" type="button" onclick="closeModal()">Batal</button><button class="bt" id="ufBtn" type="submit">✔ Simpan</button></div></form>`);
+ setTimeout(()=>{const f=$(ex?"ufName":"ufUser");if(f)f.focus()},50);
+}
+async function saveUserForm(e){
+ e.preventDefault();const ex=(USERS||[]).find(x=>x.username.toLowerCase()===$("ufUser").value.trim().toLowerCase()),pwEl=$("ufPw"),m=$("ufMsg"),b=$("ufBtn");
+ const username=$("ufUser").value.trim().toLowerCase(),name=$("ufName").value.trim(),role=$("ufRole").disabled?(ex?ex.role:"viewer"):$("ufRole").value,password=pwEl?pwEl.value.trim():"";
+ const err=x=>{m.className="um-msg e";m.textContent=x};
+ if(!/^[a-z0-9._-]{3,30}$/.test(username))return err("Username 3–30 karakter: huruf kecil, angka, titik, strip, atau garis bawah.");
+ if(!ex&&password.length<8)return err("Password awal minimal 8 karakter.");
+ if(password&&password.length<8)return err("Password minimal 8 karakter.");
+ b.disabled=true;b.textContent="Menyimpan…";
+ try{
+  const r=await api("saveUser",{username,name,role,password});if(!r.ok)throw new Error(r.message||"Gagal menyimpan.");
+  if(username===meName()&&name){SESSION.name=name;saveSession();$("who").textContent=name}
+  closeModal();toast(r.created?"User "+username+" ditambahkan.":"User "+username+" diperbarui.","ok");await loadUsers();
+ }catch(x){err(x.message);b.disabled=false;b.textContent="✔ Simpan"}
+}
+async function delUser(u){
+ if(!confirm("Hapus user @"+u+"? Akun ini tidak bisa login lagi. Tindakan ini tidak bisa dibatalkan."))return;
+ try{const r=await api("deleteUser",{username:u});if(!r.ok)throw new Error(r.message||"Gagal menghapus.");toast("User "+u+" dihapus.","ok");await loadUsers()}
+ catch(e){toast(e.message,"err")}
+}
+
 /* ============ BOOT ============ */
 function initLogo(){document.querySelectorAll(".logo-img").forEach(img=>{img.onerror=()=>{const slot=img.parentElement;slot.classList.add("fb");slot.textContent="UT"};img.src=encodeURI(CONFIG.LOGO)})}
 function boot(){
  initLogo();
  if(!CONFIG.API_URL)$("lhint").classList.remove("hide");
  let saved=null;try{saved=JSON.parse(sessionStorage.getItem("utschool_session")||"null")}catch(e){}
- if(saved&&saved.role){SESSION=saved;enterApp()}
+ if(saved&&saved.role){SESSION=saved;loginBusy(true,"Memulihkan sesi…","Memuat data dashboard…");enterApp().finally(()=>loginBusy(false))}
 }
 boot();
+</script>
+<script>
+/* ============ TEMPLATE EXCEL TERTANAM (Template_Laporan_LP.xlsx, base64) ============
+   Template disimpan di dalam index.html ini, jadi repo GitHub cukup 1 file.
+   Untuk mengganti template: ubah file .xlsx -> base64 -> tempel di TEMPLATE_B64 di bawah. */
+const TEMPLATE_NAME="Template_Laporan_LP.xlsx",PLAN_TEMPLATE_NAME="Template_Plan_LP.xlsx";
+const TEMPLATE_B64=
+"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"+
+"AAsACwDKAgAAxygAAAAA";
+const PLAN_TEMPLATE_B64=
+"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";
+function downloadTemplate(kind){
+ const pl=kind==="plan",name=pl?PLAN_TEMPLATE_NAME:TEMPLATE_NAME;
+ try{
+  const bin=atob((pl?PLAN_TEMPLATE_B64:TEMPLATE_B64).replace(/\s/g,"")),u8=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const blob=new Blob([u8],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  if(window.navigator.msSaveOrOpenBlob){window.navigator.msSaveOrOpenBlob(blob,name);return}
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+ }catch(e){toast("Template gagal dibuat: "+e.message,"err")}
+}
 </script>
 </body>
 </html>
