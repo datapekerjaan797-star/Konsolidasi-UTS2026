@@ -14,6 +14,8 @@
 body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#1e1e1e;color:#222;overflow:hidden;font-size:14px}
 button,select,input{font:inherit}
 .hide{display:none!important}
+.bt.dng{background:#fdecec;color:#a12a2a;box-shadow:none}.bt.dng:hover{background:#a12a2a;color:#fff}
+
 
 /* ---------- LOGIN & MODAL ---------- */
 .ov{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;padding:15px}
@@ -843,6 +845,94 @@ svg.lc{display:block;overflow:visible}
 #view-plan .btn-s:hover,#mcard.mp-theme .btn-s:hover{background:var(--pp-deep);border-color:var(--pp-deep);color:#fff}
 #view-plan .btn-s.d,#mcard.mp-theme .btn-s.d{background:var(--pp-coral-s);border-color:#f1c4b8;color:#b3412a}
 #view-plan .btn-s.d:hover,#mcard.mp-theme .btn-s.d:hover{background:var(--pp-coral);border-color:var(--pp-coral);color:#fff}
+/* Actual memakai tema yang sama dengan Plan */
+#view-input{--pp-ink:#0c2b3a;--pp-deep:#0b4f6c;--pp-teal:#0f8b8d;--pp-teal-d:#0a6b6d;--pp-mint:#e3f4f2;--pp-sky:#e4edf9;--pp-lilac:#ebe8f8;--pp-coral:#d9573b;--pp-coral-s:#fde9e3;--pp-line:#cfe1e4;--pp-mu:#587482}
+#view-input .pl-head h2{color:var(--pp-ink)}
+#view-input .pl-head p{color:var(--pp-mu)}
+#view-input .pl-head .fs,#view-input .pl-bar .fs{box-shadow:0 0 0 1px var(--pp-line)}
+#view-input .pl-bar .fs:focus{box-shadow:0 0 0 2px var(--pp-teal);outline:0}
+#view-input .pl-t{background:var(--pp-mint);color:var(--pp-ink)}
+#view-input .pl-t:nth-child(3){background:var(--pp-sky)}
+#view-input .pl-t:nth-child(4){background:var(--pp-lilac)}
+#view-input .pl-t small{color:var(--pp-mu)}
+#view-input .pl-t b span{color:var(--pp-mu)}
+#view-input .pl-t.hl{background:linear-gradient(135deg,var(--pp-deep),var(--pp-teal));color:#fff;box-shadow:0 16px 32px -16px #0b4f6ccc}
+#view-input .pl-t.hl small{color:#cdeeed}
+#view-input .pl-t .rg{background:conic-gradient(var(--c) calc(var(--p)*1%),#bfdcdc 0)}
+#view-input .pl-up{background:#f1f8f8;box-shadow:0 0 0 1px var(--pp-line)}
+#view-input .pl-up>summary{color:var(--pp-ink)}#view-plan .pl-up>summary small{color:var(--pp-mu)}
+#view-input .drop{border-color:#9ec7cb;background:#fff;color:var(--pp-ink)}
+#view-input .drop.over{border-color:var(--pp-teal);background:var(--pp-mint)}
+#view-input .seg{box-shadow:0 0 0 1px var(--pp-line)}
+#view-input .seg button{color:var(--pp-ink)}#view-plan .seg button:hover{background:var(--pp-mint)}
+#view-input .seg button.on{background:var(--pp-deep);color:#fff}
+#view-input .pc{border:1px solid var(--pp-line);box-shadow:inset 0 4px 0 var(--pp-teal),0 12px 28px -20px #0c2b3a80}
+#view-input .pc.empty{border:2px dashed #a9cdd1;box-shadow:none;background:#f3fafa}
+#view-input .pc-h h4{color:var(--pp-ink)}#view-plan .pc-h h4:hover{color:var(--pp-teal-d)}
+#view-input .pc-h small,#view-input .pc-inc small,#view-input .pc-st small,#view-input .pc-f,#view-input .pc-none{color:var(--pp-mu)}
+#view-input .pc-inc b{color:var(--pp-deep)}
+#view-input .pc-st{border-color:var(--pp-line)}#view-plan .pc-st b{color:var(--pp-ink)}
+#view-input .pill.g{background:#d1eeea;color:#0a5c5e}
+#view-input .pill.r{background:var(--pp-coral-s);color:#b3412a}
+#view-input .bt{background:var(--pp-deep);color:#fff}
+#view-input .bt:hover{background:var(--pp-teal-d)}
+#view-input .bt:disabled{background:#9db7c2}
+#view-input .bt.w{background:#fff;color:var(--pp-deep);box-shadow:0 0 0 1px var(--pp-line)}
+#view-input .bt.w:hover{background:#fff;box-shadow:0 0 0 1px var(--pp-teal)}
+#view-input .btn-s{border-color:var(--pp-line);color:var(--pp-ink)}
+#view-input .btn-s:hover{background:var(--pp-deep);border-color:var(--pp-deep);color:#fff}
+#view-input .btn-s.d{background:var(--pp-coral-s);border-color:#f1c4b8;color:#b3412a}
+#view-input .btn-s.d:hover{background:var(--pp-coral);border-color:var(--pp-coral);color:#fff}
+.pl-bar select.fs{min-width:150px;padding-right:30px}
+#view-input .pill.a{background:#fbebc0;color:#80570a}
+#view-input .um-card,#view-input .card{box-shadow:0 0 0 1px var(--pp-line)}
+.pl-sec{margin:26px 0 12px;font:700 18px var(--fh);color:var(--pp-ink,#0c2b3a)}
+/* Achievement memakai tema Plan */
+#view-achv{--pp-ink:#0c2b3a;--pp-deep:#0b4f6c;--pp-teal:#0f8b8d;--pp-teal-d:#0a6b6d;--pp-mint:#e3f4f2;--pp-sky:#e4edf9;--pp-lilac:#ebe8f8;--pp-coral:#d9573b;--pp-coral-s:#fde9e3;--pp-line:#cfe1e4;--pp-mu:#587482}
+#view-achv .pl-head h2{color:var(--pp-ink)}
+#view-achv .pl-head p{color:var(--pp-mu)}
+#view-achv .pl-head .fs,#view-achv .pl-bar .fs{box-shadow:0 0 0 1px var(--pp-line)}
+#view-achv .pl-bar .fs:focus{box-shadow:0 0 0 2px var(--pp-teal);outline:0}
+#view-achv .pl-t{background:var(--pp-mint);color:var(--pp-ink)}
+#view-achv .pl-t:nth-child(3){background:var(--pp-sky)}
+#view-achv .pl-t:nth-child(4){background:var(--pp-lilac)}
+#view-achv .pl-t small{color:var(--pp-mu)}
+#view-achv .pl-t b span{color:var(--pp-mu)}
+#view-achv .pl-t.hl{background:linear-gradient(135deg,var(--pp-deep),var(--pp-teal));color:#fff;box-shadow:0 16px 32px -16px #0b4f6ccc}
+#view-achv .pl-t.hl small{color:#cdeeed}
+#view-achv .pl-t .rg{background:conic-gradient(var(--c) calc(var(--p)*1%),#bfdcdc 0)}
+#view-achv .pl-up{background:#f1f8f8;box-shadow:0 0 0 1px var(--pp-line)}
+#view-achv .pl-up>summary{color:var(--pp-ink)}#view-plan .pl-up>summary small{color:var(--pp-mu)}
+#view-achv .drop{border-color:#9ec7cb;background:#fff;color:var(--pp-ink)}
+#view-achv .drop.over{border-color:var(--pp-teal);background:var(--pp-mint)}
+#view-achv .seg{box-shadow:0 0 0 1px var(--pp-line)}
+#view-achv .seg button{color:var(--pp-ink)}#view-plan .seg button:hover{background:var(--pp-mint)}
+#view-achv .seg button.on{background:var(--pp-deep);color:#fff}
+#view-achv .pc{border:1px solid var(--pp-line);box-shadow:inset 0 4px 0 var(--pp-teal),0 12px 28px -20px #0c2b3a80}
+#view-achv .pc.empty{border:2px dashed #a9cdd1;box-shadow:none;background:#f3fafa}
+#view-achv .pc-h h4{color:var(--pp-ink)}#view-plan .pc-h h4:hover{color:var(--pp-teal-d)}
+#view-achv .pc-h small,#view-achv .pc-inc small,#view-achv .pc-st small,#view-achv .pc-f,#view-achv .pc-none{color:var(--pp-mu)}
+#view-achv .pc-inc b{color:var(--pp-deep)}
+#view-achv .pc-st{border-color:var(--pp-line)}#view-plan .pc-st b{color:var(--pp-ink)}
+#view-achv .pill.g{background:#d1eeea;color:#0a5c5e}
+#view-achv .pill.r{background:var(--pp-coral-s);color:#b3412a}
+#view-achv .bt{background:var(--pp-deep);color:#fff}
+#view-achv .bt:hover{background:var(--pp-teal-d)}
+#view-achv .bt:disabled{background:#9db7c2}
+#view-achv .bt.w{background:#fff;color:var(--pp-deep);box-shadow:0 0 0 1px var(--pp-line)}
+#view-achv .bt.w:hover{background:#fff;box-shadow:0 0 0 1px var(--pp-teal)}
+#view-achv .btn-s{border-color:var(--pp-line);color:var(--pp-ink)}
+#view-achv .btn-s:hover{background:var(--pp-deep);border-color:var(--pp-deep);color:#fff}
+#view-achv .btn-s.d{background:var(--pp-coral-s);border-color:#f1c4b8;color:#b3412a}
+#view-achv .btn-s.d:hover{background:var(--pp-coral);border-color:var(--pp-coral);color:#fff}
+#view-achv .pl-grid.ach{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.ach-top{display:flex;align-items:center;gap:16px}
+.ach-top .pc-inc{flex:1;min-width:0}
+.ach-det{background:#eef6f7;border-radius:14px;padding:8px 14px}
+.ach-det>summary{cursor:pointer;font-size:13px;font-weight:700;color:#0c2b3a}
+.ach-det .tw{max-height:260px;margin-top:8px}
+.ach-det .t th{background:transparent;font-size:11.5px}
+.ach-note{margin-top:14px;font-size:12.5px;color:#587482}
 /* formulir & detail Plan (popup) */
 #mcard.mp-theme .sectt{background:linear-gradient(90deg,var(--pp-deep),var(--pp-teal));color:#fff;border:0}
 #mcard.mp-theme .mf-f label{color:var(--pp-mu)}
@@ -974,11 +1064,10 @@ tr.ho-row td{background:#eaf4f8}
     <div class="card rank"><div class="hd"><span id="rankTitle">Capaian Income per LP</span><select id="rankSel" onchange="S.rank=this.value;renderRank()"><option value="achv_asc">Urut: Terendah</option><option value="achv_desc">Urut: Tertinggi</option><option value="plan">Urut: Plan terbesar</option><option value="name">Urut: Nama A–Z</option></select></div>
      <div class="leg" id="rankLeg"></div>
      <div class="rs" id="rankList"></div></div>
-    <div class="card c3"><div class="hd">Tren Income Kumulatif (YTD) <small id="trendNote"></small></div><div id="trend"></div></div>
-    <div class="pillars" id="pillars"></div>
-    <div class="card c4"><div class="hd">Peta Kinerja <small>klik baris untuk memfilter</small></div>
+    <div class="card c3"><div class="hd">Peta Kinerja <small>klik baris untuk memfilter</small></div>
      <div class="tog"><button id="tgReg" class="on" onclick="setHeat('region')">Per Wilayah</button><button id="tgCoo" onclick="setHeat('coord')">Per Koordinator</button></div>
      <div class="tw" style="max-height:none"><table class="t hm" id="heat"></table></div></div>
+    <div class="pillars" id="pillars"></div>
     <div class="card c4"><div class="hd">Detail per Learning Point <small id="lpCount"></small></div>
      <div class="fl" style="margin-bottom:8px"><input class="fs" id="q" placeholder="Cari learning point / wilayah…" oninput="S.q=this.value;renderLPTable()" style="min-width:230px">
       <select class="fs" onchange="S.sort=this.value;renderLPTable()"><option value="achv_desc">Capaian tertinggi</option><option value="achv_asc">Capaian terendah</option><option value="name">Nama A–Z</option></select></div>
@@ -990,6 +1079,7 @@ tr.ho-row td{background:#eaf4f8}
   <div id="view-summary" class="view"></div>
   <div id="view-asset" class="view"></div>
   <div id="view-input" class="view"></div>
+  <div id="view-achv" class="view"></div>
   <div id="view-users" class="view"></div>
  </div>
 </div>
@@ -997,7 +1087,7 @@ tr.ho-row td{background:#eaf4f8}
 <script>
 /* ============ CONFIG ============ */
 const CONFIG={
-  API_URL:"https://script.google.com/macros/s/AKfycbwGKFipUTFM64MK0t517sEFY_0yyo9CmMCxHmyzJF6FiHyO_qR7FdzENaycugLxikLkGA/exec",                       // Tempel URL Apps Script (/exec) di sini. Kosong = mode demo.
+  API_URL:"https://script.google.com/macros/s/AKfycbzCTuLc6QopaRaiS6wYM570X0J9w9wCm8_l8qpoFUyYbvI76EZV7vr11TFBlxcUW1Gatw/exec",                       // Tempel URL Apps Script (/exec) di sini. Kosong = mode demo.
   LOGO:"logo ut school.png",        // nama file logo di GitHub
   // Template Excel LP kini tertanam di dalam file ini (lihat TEMPLATE_B64 di bagian bawah)
   LAST_DUE_MONTH:10,                // di mode server nilai ini diambil dari sheet Config
@@ -1007,7 +1097,12 @@ const PA_LABEL={both:"Plan vs Actual",plan:"Plan",actual:"Actual"};
 const MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const MON=MONTHS.map(m=>m.slice(0,3));
 const REGIONS=["Sumatera","Jawa","NTB","Kalimantan","Sulawesi","Papua & Maluku"];
+const AREAS=["I","II","III","HO"],areaLbl=a=>a?(a==="HO"?"HO":"Area "+a):"Belum diatur";
+const AREA_DEMO={"Jakarta":"HO","Tanjung Enim":"I","Pekanbaru":"I","Palembang":"I","Lampung":"I","Medan":"I","Makassar":"II","Manado":"II","Sorong":"II","Jayapura":"II","Semarang":"II","Surabaya":"II","Timika":"II","Samarinda":"III","Tanjung Redeb":"III","Banjarmasin":"III","Tanjung":"III","Sangatta":"III","Balikpapan":"III","Satui":"III","Batukajang":"III","Muaralawa":"III"};
 const REG_COL={Sumatera:"#3f6fb5",Jawa:"#f97316",NTB:"#7b61c9",Kalimantan:"#14b8a6",Sulawesi:"#ec4899","Papua & Maluku":"#64748b"};
+const REGION_CENTER={Sumatera:[-0.5,102],Jawa:[-7.3,110],NTB:[-8.6,116.8],Kalimantan:[-1.5,116],Sulawesi:[-2.5,121],"Papua & Maluku":[-3.5,136]};
+const regionList=()=>[...REGIONS,...[...new Set(LPS.map(l=>l.region))].filter(r=>r&&!REGIONS.includes(r))];
+const llOf=(a,b,r)=>{a=a==null||a===""?NaN:+a;b=b==null||b===""?NaN:+b;return isFinite(a)&&isFinite(b)&&!(a===0&&b===0)?[a,b]:(REGION_CENTER[r]||[-2.5,118])};
 const COORDS_LIST=["Medan","Surabaya","Makassar","Langsung HO"];
 
 /* ============ MASTER LP: [nama, wilayah, koordinator, lat, lng (perkiraan)] ============ */
@@ -1019,7 +1114,7 @@ const LP_MASTER=[
  ["Makassar","Sulawesi","Makassar",-5.1477,119.4327],["Manado","Sulawesi","Makassar",1.4748,124.8421],["Kolaka","Sulawesi","Makassar",-4.05,121.6],
  ["Sorong","Papua & Maluku","Makassar",-0.8762,131.2558],["Jayapura","Papua & Maluku","Makassar",-2.5337,140.7181],["Timika","Papua & Maluku","Makassar",-4.5333,136.8833],["Merauke","Papua & Maluku","Makassar",-8.4932,140.4018]
 ];
-let LPS=LP_MASTER.map((x,i)=>({id:"LP"+String(i+1).padStart(2,"0"),name:x[0],region:x[1],coord:x[2],ll:[x[3],x[4]]}));   // di mode server diganti oleh sheet LP_Master
+let LPS=LP_MASTER.map((x,i)=>({id:"LP"+String(i+1).padStart(2,"0"),name:x[0],region:x[1],coord:x[2],area:AREA_DEMO[x[0]]||"",ll:[x[3],x[4]]}));   // di mode server diganti oleh sheet LP_Master
 
 /* ============ MODEL LAPORAN (cermin slide Summary Achievement) ============
  report = {lp,month,status:"submitted|draft",pic,
@@ -1060,7 +1155,7 @@ function genDemo(year){year=year||CONFIG.YEAR;if(year>CONFIG.YEAR)return {};cons
 }
 
 /* ============ STATE & HELPERS ============ */
-const S={view:"dashboard",year:CONFIG.YEAR,batch:"all",month:CONFIG.LAST_DUE_MONTH,region:"all",coord:"all",q:"",sort:"achv_desc",rank:"achv_asc",attn:"low",heat:"region",aq:"",ac:"all",pa:"both"};
+const S={view:"dashboard",year:CONFIG.YEAR,batch:"all",month:CONFIG.LAST_DUE_MONTH,region:"all",coord:"all",area:"all",q:"",sort:"achv_desc",rank:"achv_asc",attn:"low",heat:"region",aq:"",ac:"all",pa:"both"};
 /* ---- Filter tahunan ----
    Laporan bersifat YTD per tahun kalender: tiap laporan dimiliki satu tahun (kolom year) dan kumulatifnya mulai dari nol tiap Januari.
    Maka data tahun terpilih = hanya laporan bertahun itu; batch/program yang berlanjut lintas tahun muncul di tiap tahun ia dilaporkan, tanpa dihitung ganda. */
@@ -1171,7 +1266,7 @@ const pkPct=(x,mx)=>cmp()?x.achv:pv(x)/mx*100;
 const pkCol=x=>cmp()?band(x.achv):S.pa==="plan"?"#3f6fb5":"#f5a800";
 const stLabel={submitted:["Sudah lapor","g"],draft:["Draft","a"],missing:["Belum lapor","r"]};
 const stPill=s=>`<span class="pill ${stLabel[s][1]}">${stLabel[s][0]}</span>`;
-function lpList(){return LPS.filter(l=>(S.region==="all"||l.region===S.region)&&(S.coord==="all"||(S.coord==="direct"?!l.coord:l.coord===S.coord)))}
+function lpList(){return LPS.filter(l=>(S.area==="all"||(S.area==="none"?!l.area:l.area===S.area))&&(S.region==="all"||l.region===S.region)&&(S.coord==="all"||(S.coord==="direct"?!l.coord:l.coord===S.coord)))}
 const curStatus=(id,m)=>(REP[id+"|"+m]||{status:"missing"}).status;
 function latest(id,m){for(let k=m;k>=1;k--){const r=REP[id+"|"+k];if(r&&r.status==="submitted")return r}return null}
 /* Aset diambil dari laporan terakhir (s.d. periode) yang final atau sudah memuat aset (termasuk draft hasil input aset manual). */
@@ -1335,7 +1430,7 @@ async function loadData(manual){
    YR[y]=r.reports||{};PL[y]=r.plans||{};foldIncome(YR[y],PL[y]);DEMO=false;BM=r.batchMaster||[];BR=r.batchRecords||[];if(Array.isArray(r.years))YEARS=r.years.map(Number).filter(Boolean);
    if(y!==S.year)return;   // pengguna sudah pindah tahun; data tahun ini tetap tersimpan di cache
    if(r.config){const dy=r.config.defaultYear!=null?r.config.defaultYear:(firstLoad?r.config.year:null);if(dy!=null){CONFIG.YEAR=dy;CONFIG.LAST_DUE_MONTH=r.config.lastDueMonth;if(!S.yearTouched&&S.year!==dy){S.year=dy;return await loadData(false)}}}
-   if(Array.isArray(r.lps)&&r.lps.length)LPS=r.lps.map(l=>({id:l.id,name:l.name,region:l.region,coord:l.coord||"",ll:[l.lat,l.lng]}));
+   if(Array.isArray(r.lps)&&r.lps.length)LPS=r.lps.map(l=>({id:l.id,name:l.name,region:l.region,coord:l.coord||"",area:l.area||"",ll:llOf(l.lat,l.lng,l.region)}));
    REP=YR[y];   // bulan data terjauh selalu tampil (lihat dueFor)
    syncMonth();
    setDataSrc("ok");
@@ -1349,8 +1444,9 @@ async function loadData(manual){
 /* ============ NAVIGASI ============ */
 const ICON={dashboard:'<path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/>',status:'<path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>',summary:'<path d="M4 4h16v4H4zm0 6h10v10H4zm12 0h4v10h-4z"/>',input:'<path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/>',asset:'<path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9z"/>',out:'<path d="M10 17l1.4-1.4L8.8 13H20v-2H8.8l2.6-2.6L10 7l-5 5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z"/>'};
 ICON.plan='<path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/>';
+ICON.achv='<path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/>';
 ICON.users='<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/>';
-const VIEWS={dashboard:"Dashboard Overview",plan:"Plan (Benchmark)",input:"Actual",asset:"Daftar Aset per LP",summary:"Ringkasan Konsolidasi",users:"Pengguna"};
+const VIEWS={dashboard:"Dashboard Overview",plan:"Plan (Benchmark)",input:"Actual",achv:"Achievement",asset:"Daftar Aset per LP",summary:"Ringkasan Konsolidasi",users:"Pengguna"};
 function renderNav(){
  const items=Object.entries(VIEWS).filter(([k])=>k!=="input"||isAdmin()).map(([k,v])=>`<div class="nl ${S.view===k?"on":""}" onclick="switchView('${k}')"><svg viewBox="0 0 24 24">${ICON[k]}</svg><span class="nt">${k==="users"&&!isAdmin()?"Akun Saya":v}</span>${k==="input"?'<span class="nt soon">ADMIN</span>':""}</div>`).join("");
  $("nav").innerHTML=items+`<div style="margin-top:auto;margin-bottom:12px"><div class="nl" style="color:#ef4444" onclick="logout()"><svg viewBox="0 0 24 24">${ICON.out}</svg><span class="nt">Keluar</span></div></div>`;
@@ -1364,15 +1460,16 @@ function toggleFullScreen(){const el=document.documentElement;if(!document.fulls
 function renderFilters(){
  $("fL").innerHTML=`<label>Tahun:</label><select class="fs" style="min-width:90px" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select>
  <label>Periode s.d.:</label><select class="fs" onchange="S.month=+this.value;S.monthTouched=true;renderAll()">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${S.month===i+1?"selected":""}>${MONTHS[i]} ${S.year}${i+1>dueNow()?" · belum jatuh tempo":""}</option>`).join("")}</select>${S.month>dueNow()?'<span class="late">Belum jatuh tempo · data = laporan terakhir yang masuk</span>':""}
- <label>Wilayah:</label><select class="fs" onchange="S.region=this.value;renderAll()"><option value="all">-- Semua Wilayah --</option>${REGIONS.map(r=>`<option ${S.region===r?"selected":""}>${esc(r)}</option>`).join("")}</select>
+ <label>Area:</label><select class="fs" onchange="S.area=this.value;renderAll()"><option value="all">Semua Area</option>${AREAS.map(a=>`<option value="${a}" ${S.area===a?"selected":""}>${areaLbl(a)}</option>`).join("")}${LPS.some(l=>!l.area)?`<option value="none" ${S.area==="none"?"selected":""}>Belum diatur</option>`:""}</select>
+ <label>Wilayah:</label><select class="fs" onchange="S.region=this.value;renderAll()"><option value="all">-- Semua Wilayah --</option>${regionList().map(r=>`<option ${S.region===r?"selected":""}>${esc(r)}</option>`).join("")}</select>
  <label>Koordinator:</label><select class="fs" style="min-width:110px" onchange="S.coord=this.value;renderAll()"><option value="all">Semua</option>${["Medan","Surabaya","Makassar"].map(c=>`<option value="${c}" ${S.coord===c?"selected":""}>${c}</option>`).join("")}<option value="direct" ${S.coord==="direct"?"selected":""}>Langsung HO</option></select>
  <label>Batch:</label><select class="fs" style="min-width:110px" onchange="S.batch=this.value;renderAll()"><option value="all">Semua Batch</option>${batchList().map(b=>`<option value="${esc(b)}" ${S.batch===b?"selected":""}>${esc(b)}</option>`).join("")}</select>
  <label>Data:</label><select class="fs" style="min-width:130px" onchange="S.pa=this.value;renderAll()"><option value="both" ${S.pa==="both"?"selected":""}>Plan vs Actual</option><option value="plan" ${S.pa==="plan"?"selected":""}>Plan saja</option><option value="actual" ${S.pa==="actual"?"selected":""}>Actual saja</option></select>`;
- const bn=$("batchNote");bn.classList.toggle("hide",S.batch==="all"||S.view==="input"||S.view==="plan"||S.view==="users");
+ const bn=$("batchNote");bn.classList.toggle("hide",S.batch==="all"||S.view==="input"||S.view==="plan"||S.view==="users"||S.view==="achv");
  bn.innerHTML=`<b>Filter batch: ${esc(S.batch)}</b> · periode ${spanText(S.batch)}. Rekrutmen/MCU dan Siswa/OJT menampilkan batch ini secara utuh, termasuk laporan dari tahun kalender lain selama batch berlangsung. Income, customer, Fasus, CSR, Bintalsik, dan aset dilaporkan per LP (bukan per batch) sehingga tidak ikut disaring.`+(S.view==="asset"?" Daftar aset tidak dipengaruhi batch.":"")+` <button class="btn-s" onclick="showBatchHistory()">Riwayat batch</button>`;
- $("fbar").classList.toggle("hide",S.view==="input"||S.view==="plan"||S.view==="users");
+ $("fbar").classList.toggle("hide",S.view==="input"||S.view==="plan"||S.view==="users"||S.view==="achv");
  const pn=$("planNote"),miss=LPS.filter(l=>!planOf(l.id)).length,waiting=S.pa==="both"?LPS.filter(l=>planOf(l.id)&&!latest(l.id,S.month)).length:0;   // sudah punya Plan, belum ada laporan Actual final
- pn.classList.toggle("hide",DEMO||(!miss&&!waiting)||S.view==="input"||S.view==="plan"||S.view==="users");
+ pn.classList.toggle("hide",DEMO||(!miss&&!waiting)||S.view==="input"||S.view==="plan"||S.view==="users"||S.view==="achv");
  pn.innerHTML=(miss?`<b>${miss} dari ${LPS.length} LP belum memiliki Plan ${S.year}.</b> Capaian LP tersebut memakai angka plan dari laporan lama (jika ada) atau belum bisa dihitung. <button class="btn-s" onclick="switchView('plan')">Buka menu Plan</button>`:"")+(waiting?`${miss?"<br>":""}<b>${waiting} LP sudah punya Plan ${S.year} tetapi belum ada laporan Actual final.</b> Capaian baru dihitung setelah laporan bulanannya masuk. <button class="btn-s" onclick="S.pa='plan';renderAll()">Lihat Plan saja</button>`:"");
 }
 function renderAll(){
@@ -1380,7 +1477,8 @@ function renderAll(){
  if(S.view==="dashboard")renderDashboard();
  else if(S.view==="summary")$("view-summary").innerHTML=viewSummary();
  else if(S.view==="asset"){$("view-asset").innerHTML=viewAsset();renderAssetBody()}
- else if(S.view==="input")$("view-input").innerHTML=viewInput();
+ else if(S.view==="input"){$("view-input").innerHTML=viewInput();renderActualGrid()}
+ else if(S.view==="achv")$("view-achv").innerHTML=viewAchv();
  else if(S.view==="users"){if(!$("umRoot"))$("view-users").innerHTML=viewUsers()}
  else if(S.view==="plan"){$("view-plan").innerHTML=viewPlan();renderPlanGrid()}
 }
@@ -1395,7 +1493,7 @@ function renderDashboard(){
   :`<div class="kpi" onclick="showInfo('cust')"><span>New customer / project <i class="i">ⓘ</i></span><b>${T.cust}</b><em>Fasus NT UTS terpakai ${T.fU}</em></div>`;
  $("kpis").innerHTML=kInc+kSis+kCus;
  $("g1").innerHTML=incGauge(T.plan,T.actual);renderIncTiles(T);
- renderMap(ms);renderAttn(ms);renderRank(ms);renderTrend(lps);renderPillars(ms,T);renderHeat();renderLPTable();
+ renderMap(ms);renderAttn(ms);renderRank(ms);renderPillars(ms,T);renderHeat();renderLPTable();
 }
 var lokLg=null;
 function mapLegend(){
@@ -1452,14 +1550,6 @@ function renderRank(ms){
  const mx=pkMax(ms),f={achv_asc:(a,b)=>(pk(a)??1e18)-(pk(b)??1e18),achv_desc:(a,b)=>(pk(b)??-1)-(pk(a)??-1),plan:(a,b)=>b.plan-a.plan,name:(a,b)=>a.lp.name.localeCompare(b.lp.name)}[S.rank];
  $("rankList").innerHTML=[...ms].sort(f).map(x=>`<div class="rrow" onclick="openLP('${x.lp.id}')" title="${esc(x.lp.name)}"><span>${esc(x.lp.name)}</span>${x.rep?vbar(pkPct(x,mx),pkCol(x)):vbar(null)}<b>${pkTxt(x)}</b></div>`).join("");
 }
-function renderTrend(lps){
- const labels=[],plan=[],act=[];
- const lastM=S.pa==="plan"?S.month:Math.max(0,...lps.map(l=>(latest(l.id,12)||{}).month||0));
- for(let m=1;m<=S.month;m++){labels.push(MON[m-1]);if(m>lastM){plan.push(0);act.push(0);continue}const ms=lps.map(l=>metrics(l,m)).filter(x=>x.rep);plan.push(sum(ms,x=>x.plan));act.push(sum(ms,x=>x.actual))}
- const series=[];if(showP())series.push({name:"Plan (tahunan)",color:"#9aa1a9",vals:plan,dash:1,w:2.5});if(showA())series.push({name:"Actual (YTD)",color:"#111",vals:act});
- $("trendNote").textContent=(cmp()?"Plan vs actual":PA_LABEL[S.pa])+" · Income";
- $("trend").innerHTML=lineChart(labels,series);
-}
 function pillarsHTML(ms,T){
  const P=S.pa,ba=batchAgg(ms),cl=p=>Math.min(100,Math.max(0,p||0)),tl=(v,l,c)=>`<div class="st" style="--c:${c}"><b>${v}</b><span>${l}</span></div>`;
  const fn=[["Seleksi",T.sel],["Psikotes",T.psi],["Interview",T.itv],["MCU",T.mcu]],top=T.sel||1;
@@ -1483,7 +1573,7 @@ function renderPillars(ms,T){$("pillars").innerHTML=pillarsHTML(ms,T)}
 function setHeat(k){S.heat=k;$("tgReg").classList.toggle("on",k==="region");$("tgCoo").classList.toggle("on",k==="coord");renderHeat()}
 function renderHeat(){
  const lps=lpList(),by=S.heat,P=S.pa;
- lastGroups=(by==="region"?REGIONS.map(r=>[r,lps.filter(l=>l.region===r),REG_COL[r]]):COORDS_LIST.map(c=>[c,lps.filter(l=>(l.coord||"Langsung HO")===c),"#6366f1"])).filter(g=>g[1].length);
+ lastGroups=(by==="region"?regionList().map(r=>[r,lps.filter(l=>l.region===r),REG_COL[r]||"#64748b"]):COORDS_LIST.map(c=>[c,lps.filter(l=>(l.coord||"Langsung HO")===c),"#6366f1"])).filter(g=>g[1].length);
  const mx=Math.max(1,...lastGroups.map(g=>g[1].length)),hcell=v=>`<td style="background:${heatBg(v)}"><b>${fp(v)}</b></td>`,num=v=>`<td><b>${v}</b></td>`,dash="<td>—</td>";
  const H=P==="both"?["Income vs plan","Siswa vs plan","MCU / Seleksi","Fasus","Customer"]:P==="plan"?["Income (plan)","Siswa (plan)","MCU / Seleksi","Fasus (plan)","Customer"]:["Income (actual)","Siswa (actual)","MCU / Seleksi","Fasus (terpakai)","Customer"];
  const cells=t=>P==="both"?hcell(t.achv)+hcell(pc(t.siswa,t.sPlan))+hcell(pc(t.mcu,t.sel))+hcell(pc(t.fU,t.fP))+num(t.cust):P==="plan"?num(rp(t.plan))+num(nf(t.sPlan))+dash+num(t.fP)+dash:num(rp(t.actual))+num(nf(t.siswa))+num(t.mcu+" / "+t.sel)+num(t.fU)+num(t.cust);
@@ -1514,30 +1604,102 @@ function viewSummary(){
  <div class="card astn"><div class="ab ${T.bad?"bad":"ok"}">${P==="plan"?"—":T.bad}</div><div style="flex:1"><div class="hd" style="margin:0 0 4px">Daftar Laporan Aset</div>${P==="plan"?onlyA:`<div class="desc">${T.bad} aset berstatus Rusak dari ${T.assets} aset yang dilaporkan. Rincian per LP tersedia di detail Learning Point.</div>`}</div>${P==="plan"?"":`<button class="bt noprint" onclick="switchView('asset')">Buka Daftar Aset per LP</button>`}</div>
  <div class="noprint" style="margin-top:14px"><button class="bt w" onclick="window.print()">🖨 Cetak / Simpan PDF</button></div>`;
 }
+function actualCard(l,r,m){
+ const sub=`${esc(l.region)}${l.area?" · "+areaLbl(l.area):""}`;
+ if(!r)return`<article class="pc empty"><div class="pc-h"><div><h4>${esc(l.name)}</h4><small>${sub}</small></div><span class="pill r">Belum ada</span></div><div class="pc-none">Laporan ${MONTHS[m-1]} ${S.year} belum masuk.</div><button class="bt" type="button" onclick="openManualReport('${l.id}',${m})">+ Isi laporan</button></article>`;
+ const k=r.kipl,act=(k.mandatory.actual||0)+(k.mandiri.actual||0),siswa=sum(r.akademik.batches,b=>b.siswa),dt=String(r.updatedAt||"").slice(0,10);
+ return`<article class="pc"><div class="pc-h"><div><h4 onclick="openLP('${l.id}')">${esc(l.name)}</h4><small>${sub}</small></div>${stPill(r.status)}</div>
+  <div class="pc-inc"><small>Income actual (YTD)</small><b>${rp(act)}</b></div>
+  <div class="pc-st"><div><b>${nf(siswa)}</b><small>Siswa</small></div><div><b>${r.kesiswaan.batches.length}</b><small>Batch rekrut</small></div><div><b>${k.customers.length}</b><small>Customer</small></div><div><b>${nf(k.fasusUsed)}</b><small>Fasus</small></div></div>
+  <div class="pc-f"><span>${esc(r.pic||"—")}${dt?" · "+esc(dt):""}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openManualReport('${l.id}',${m})">Edit</button><button class="btn-s" type="button" onclick="setSaved('${l.id}',${m},'${r.status==="draft"?"submitted":"draft"}')">Jadikan ${r.status==="draft"?"Final":"Draft"}</button><button class="btn-s d" type="button" onclick="deleteSaved('${l.id}',${m})">Hapus</button></span></div></article>`;
+}
+function renderActualGrid(){
+ const el=$("actGrid");if(!el)return;
+ const m=UP.month||dueNow(),q=IQ.q.trim().toLowerCase();
+ document.querySelectorAll("#acSeg button").forEach(x=>x.classList.toggle("on",x.dataset.v===IQ.f));
+ const rows=LPS.filter(l=>{const r=REP[l.id+"|"+m],st=r?r.status:"missing";return(!q||(l.name+" "+l.region).toLowerCase().includes(q))&&areaOk(l,IQ.a)&&(IQ.f==="all"||st===IQ.f)});
+ el.innerHTML=rows.length?rows.map(l=>actualCard(l,REP[l.id+"|"+m],m)).join(""):`<div class="ast-empty"><b>Tidak ada LP yang cocok</b>Ubah kata kunci atau filter.</div>`;
+}
 function viewInput(){
  if(!isAdmin())return`<div class="card"><div class="hd">Akses ditolak</div><div class="desc">Hanya HO (Admin) yang dapat mengubah data.</div></div>`;
  const okN=UP.files.filter(f=>f.report&&!f.dup).length,errN=UP.files.filter(f=>!f.report).length,m=UP.month||dueNow();
  const pill=f=>!f.report?'<span class="pill r">Ditolak</span>':f.dup?'<span class="pill n">Diganti file lain</span>':f.warnings.length?'<span class="pill a">Siap · '+f.warnings.length+' peringatan</span>':'<span class="pill g">Siap</span>';
  const notes=f=>(f.errors.length?`<ul class="msgs e">${f.errors.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(f.warnings.length?`<ul class="msgs w">${f.warnings.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+(f.dup?'<ul class="msgs w"><li>LP + bulan yang sama muncul di file yang lebih baru; file ini dilewati.</li></ul>':"")+(f.overwrite&&f.report&&!f.dup?'<ul class="msgs w"><li>Akan menimpa laporan yang sudah ada untuk LP + bulan ini.</li></ul>':"");
- const saved=LPS.map(l=>{const r=REP[l.id+"|"+m];return`<tr><td><b>${esc(l.name)}</b></td><td>${r?stPill(r.status):'<span class="pill r">Belum ada</span>'}</td><td>${r?esc(r.pic||"—"):"—"}</td><td class="tcell">${r?esc((r.updatedAt||"").slice(0,16).replace("T"," ")||"—"):"—"}</td><td><button class="btn-s" onclick="openManualReport('${l.id}',${m})">${r?"Edit":"Isi"}</button>${r?`<button class="btn-s" onclick="setSaved('${l.id}',${m},'${r.status==="draft"?"submitted":"draft"}')">Jadikan ${r.status==="draft"?"Final":"Draft"}</button><button class="btn-s d" onclick="deleteSaved('${l.id}',${m})">Hapus</button>`:"—"}</td></tr>`}).join("");
- return`<div class="card" style="margin-bottom:10px"><div class="hd">Cara input laporan Actual<small>pilih salah satu</small></div><div class="how">
-  <div class="how-i"><b>✎ Tulis langsung di aplikasi</b><span>Isi formulir untuk satu LP dan satu bulan, tanpa Excel. Bisa juga mengedit laporan yang sudah tersimpan.</span><button class="bt" type="button" onclick="openManualReport()">Buka formulir</button></div>
-  <div class="how-i"><b>⬇ Pakai template Excel</b><span>Unduh template, LP mengisinya, lalu unggah di Langkah 3 di bawah. Cocok untuk banyak LP sekaligus.</span><button class="bt w" type="button" onclick="downloadTemplate('laporan')">Unduh template</button></div></div></div>
- <div class="steps">
-  <div class="card"><div class="hd">Langkah 1 · Template untuk LP</div><div class="desc" style="margin-bottom:10px">Bagikan template ini ke setiap LP. LP mengisi kolom kuning (angka ACTUAL), lalu mengirim file ke HO. Plan tidak diisi di sini; HO mengaturnya di menu Plan. Satu file = satu LP untuk satu bulan.</div><button class="bt" type="button" onclick="downloadTemplate('laporan')">⬇ Unduh Template_Laporan_LP.xlsx</button></div>
-  <div class="card"><div class="hd">Langkah 2 · Pilih status hasil impor</div><div class="desc" style="margin-bottom:10px"><b>Final</b> langsung masuk hitungan dashboard. <b>Draft</b> tersimpan tetapi tidak dihitung sampai dijadikan Final.</div>
-   <select class="fs" onchange="UP.status=this.value"><option value="submitted" ${UP.status==="submitted"?"selected":""}>Final (masuk dashboard)</option><option value="draft" ${UP.status==="draft"?"selected":""}>Draft (belum dihitung)</option></select></div></div>
- <div class="card" style="margin-bottom:10px"><div class="hd">Langkah 3 · Unggah laporan LP (.xlsx, boleh banyak file sekaligus)<small>${DEMO?"MODE DEMO: data tidak disimpan ke spreadsheet":"data disimpan ke Google Spreadsheet"}</small></div>
-  <div class="drop" onclick="$('upFile').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');handleFiles(event.dataTransfer.files)">⬆ Klik atau seret file template yang sudah diisi ke sini<small>Sistem membaca, memeriksa, lalu menampilkan hasil cek sebelum apa pun disimpan</small></div>
+ const reps=LPS.map(l=>REP[l.id+"|"+m]),sub=reps.filter(r=>r&&r.status==="submitted"),drf=reps.filter(r=>r&&r.status==="draft").length,miss=LPS.length-sub.length-drf;
+ const pct=LPS.length?sub.length/LPS.length*100:0,inc=sum(sub,r=>(r.kipl.mandatory.actual||0)+(r.kipl.mandiri.actual||0)),sis=sum(sub,r=>sum(r.akademik.batches,b=>b.siswa));
+ const up=`<details class="pl-up" ${UP.files.length||UP.msg?"open":""}><summary><span>⬆ Unggah banyak laporan dari Excel</span><small>untuk mengisi banyak LP sekaligus</small></summary>
+  <div class="pl-upb"><div class="desc">Bagikan template ke setiap LP. LP mengisi kolom kuning (angka ACTUAL), lalu mengirim file ke HO. Plan tidak diisi di sini; HO mengaturnya di menu Plan. Satu file = satu LP untuk satu bulan. File dicek dulu sebelum disimpan.</div>
+  <div class="pl-uprow fl"><button class="bt w" type="button" onclick="downloadTemplate('laporan')">⬇ Unduh Template_Laporan_LP.xlsx</button>
+   <label class="desc" style="margin:0">Status hasil impor:</label><select class="fs" onchange="UP.status=this.value"><option value="submitted" ${UP.status==="submitted"?"selected":""}>Final (masuk dashboard)</option><option value="draft" ${UP.status==="draft"?"selected":""}>Draft (belum dihitung)</option></select></div>
+  <div class="drop" onclick="$('upFile').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');handleFiles(event.dataTransfer.files)">Klik atau seret file template yang sudah diisi (.xlsx, boleh banyak)<small>${DEMO?"MODE DEMO: data tidak disimpan ke spreadsheet":"Data disimpan ke Google Spreadsheet setelah dicek"}</small></div>
   <input type="file" id="upFile" class="hide" multiple accept=".xlsx,.xls" onchange="handleFiles(this.files);this.value=''">
-  ${UP.msg?`<div class="desc" style="margin-top:10px;font-weight:700">${esc(UP.msg)}</div>`:""}
+  ${UP.msg?`<div class="desc" style="margin-top:8px;font-weight:700">${esc(UP.msg)}</div>`:""}
   ${UP.files.length?`<div style="margin-top:12px"><div class="chips" style="margin-bottom:8px">${chip(okN,"siap diimpor","#2f8f5b")}${chip(errN,"ditolak","#d64545")}${chip(UP.files.length,"file dibaca","#3f6fb5")}</div>
   ${tbl(["File","Laporan","Hasil","Catatan"],UP.files.map((f,i)=>`<tr><td>${esc(f.fileName)}</td><td><b>${esc(f.label)}</b></td><td>${pill(f)}</td><td>${notes(f)||"—"}<button class="btn-s" style="margin-top:4px" onclick="removeUpload(${i})">Buang</button></td></tr>`))}
-  <div style="margin-top:10px;display:flex;gap:8px"><button class="bt" ${UP.busy||!okN?"disabled":""} onclick="importUploads()">${UP.busy?"Menyimpan…":"✔ Impor "+okN+" laporan"}</button><button class="bt w" onclick="UP.files=[];UP.msg='';renderAll()">Kosongkan daftar</button></div></div>`:""}</div>
- <div class="card" style="margin-bottom:10px"><div class="hd">Laporan tersimpan<span class="fl"><select class="fs" style="min-width:90px" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select><select class="fs" style="min-width:150px" onchange="UP.month=+this.value;renderAll()">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${m===i+1?"selected":""}>${MONTHS[i]} ${S.year}</option>`).join("")}</select></span></div>
-  ${tbl(["Learning Point","Status","PIC","Terakhir diubah","Aksi (khusus HO)"],[saved])}</div>
+  <div style="margin-top:10px;display:flex;gap:8px"><button class="bt" ${UP.busy||!okN?"disabled":""} onclick="importUploads()">${UP.busy?"Menyimpan…":"✔ Impor "+okN+" laporan"}</button><button class="bt w" onclick="UP.files=[];UP.msg='';renderAll()">Kosongkan daftar</button></div></div>`:""}</div></details>`;
+ return`<div class="pl-head"><h2>Actual ${S.year}</h2>
+   <select class="fs" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select>
+   <select class="fs" onchange="UP.month=+this.value;renderAll()">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${m===i+1?"selected":""}>${MONTHS[i]}</option>`).join("")}</select>
+   <div class="pl-act"><button class="bt" type="button" onclick="openManualReport()">+ Isi laporan</button><button class="bt w" type="button" onclick="downloadTemplate('laporan')">⬇ Template Excel</button></div>
+   <p>Actual adalah laporan bulanan tiap Learning Point. Isi langsung di aplikasi atau unggah template Excel. Dashboard membandingkannya dengan Plan.</p></div>
+ <div class="pl-sum">
+  <div class="pl-t ring"><div class="rg" style="--p:${pct};--c:${pct>=100?"#0b6b4f":"#0f8b8d"}"><b>${Math.round(pct)}%</b></div><div><small>LP sudah lapor ${MONTHS[m-1]}</small><b>${sub.length} <span>dari ${LPS.length}</span></b></div></div>
+  <div class="pl-t hl"><small>Total income actual (YTD, final)</small><b>${rp(inc)}</b></div>
+  <div class="pl-t"><small>Total siswa reguler</small><b>${nf(sis)}</b></div>
+  <div class="pl-t"><small>Draft · Belum lapor</small><b>${drf} <span>·</span> ${miss}</b></div></div>
+ ${up}
+ <div class="pl-bar"><input class="fs" placeholder="Cari Learning Point atau wilayah…" value="${esc(IQ.q)}" oninput="IQ.q=this.value;renderActualGrid()">
+  ${areaSel(IQ.a,"setActArea")}
+  <div class="seg" id="acSeg">${[["all","Semua"],["submitted","Sudah lapor"],["draft","Draft"],["missing","Belum lapor"]].map(([v,l])=>`<button data-v="${v}" onclick="IQ.f='${v}';renderActualGrid()">${l}</button>`).join("")}</div></div>
+ <div id="actGrid" class="pl-grid"></div>
+ <div class="pl-sec">Pengaturan lainnya</div>
  ${batchMasterCard()}
  <div class="card"><div class="hd">Akun &amp; password</div><div class="fl"><span class="desc" style="margin:0">Ganti password dan kelola user kini ada di menu <b>Pengguna</b>.</span><button class="bt" type="button" onclick="switchView('users')">Buka menu Pengguna</button></div></div>`;
+}
+
+/* ============ ACHIEVEMENT per AREA (Plan vs Actual) ============ */
+let AQ={m:null,a:"all",q:""};
+function setAchvArea(v){AQ.a=v;renderAll()}
+function achvMetrics(m){   // selalu mode Plan vs Actual, tanpa filter batch
+ const pa=S.pa,b=S.batch;S.pa="both";S.batch="all";
+ try{return LPS.map(l=>metrics(l,m))}finally{S.pa=pa;S.batch=b}
+}
+const achvPill=p=>p==null?'<span class="pill n">—</span>':`<span class="pill ${p>=85?"g":p>=70?"a":"r"}">${fp(p)}</span>`;
+function achvCard(x){
+ const l=x.lp,sub=`${esc(l.region)}${l.area?" · "+areaLbl(l.area):""}`;
+ if(!x.rep)return`<article class="pc empty"><div class="pc-h"><div><h4 onclick="openLP('${l.id}')">${esc(l.name)}</h4><small>${sub}</small></div><span class="pill r">Belum lapor</span></div>
+  <div class="pc-inc"><small>Plan income / tahun</small><b>${rp(x.plan)}</b></div><div class="pc-none">Laporan s.d. ${MONTHS[(AQ.m||dueNow())-1]} belum masuk, jadi capaian belum bisa dihitung.</div></article>`;
+ const p=x.achv,cl=Math.max(0,Math.min(100,p||0)),gap=x.plan-x.actual;
+ return`<article class="pc"><div class="pc-h"><div><h4 onclick="openLP('${l.id}')">${esc(l.name)}</h4><small>${sub}</small></div>${achvPill(p)}</div>
+  <div class="ach-top"><div class="rg" style="--p:${cl};--c:${band(p)}"><b>${p==null?"—":Math.round(p)+"%"}</b></div>
+   <div class="pc-inc"><small>Income actual (YTD)</small><b>${rp(x.actual)}</b><small>dari plan ${rp(x.plan)}</small></div></div>
+  <div class="pc-st"><div><b>${rs(gap)}</b><small>Gap income</small></div><div><b>${nf(x.siswa)}/${nf(x.sPlan)}</b><small>Siswa</small></div><div><b>${nf(x.fU)}/${nf(x.fP)}</b><small>Fasus</small></div><div><b>${nf(x.cust)}</b><small>Customer</small></div></div>
+  <div class="pc-f"><span>${esc(x.rep.pic||"—")} · data ${MON[x.rep.month-1]}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openLP('${l.id}')">Detail</button></span></div></article>`;
+}
+function achvSel(){const m=AQ.m||dueNow();return achvMetrics(m).filter(x=>areaOk(x.lp,AQ.a))}
+function renderAchvGrid(){
+ const el=$("achGrid");if(!el)return;const q=(AQ.q||"").trim().toLowerCase(),ord=[...AREAS,""];
+ const rows=achvSel().filter(x=>!q||(x.lp.name+" "+x.lp.region).toLowerCase().includes(q))
+  .sort((a,b)=>ord.indexOf(a.lp.area||"")-ord.indexOf(b.lp.area||"")||a.lp.name.localeCompare(b.lp.name));
+ el.innerHTML=rows.length?rows.map(achvCard).join(""):`<div class="ast-empty"><b>Tidak ada LP yang cocok</b>Ubah kata kunci atau area.</div>`;
+}
+function viewAchv(){
+ const m=AQ.m||dueNow(),sel=achvSel(),T=agg(sel),p=T.achv,cl=Math.max(0,Math.min(100,p||0));
+ const h=hoOf(),hoNote=h&&h.remain.income>0?`<div class="ach-note">Catatan: Plan HO (sisa plan utama yang belum dibagi ke LP) sebesar ${rp(h.remain.income)} tidak dimasukkan ke angka di atas.</div>`:"";
+ setTimeout(renderAchvGrid,0);
+ return`<div class="pl-head"><h2>Achievement ${S.year}</h2>
+   <select class="fs" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select>
+   <select class="fs" onchange="AQ.m=+this.value;renderAll()">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${m===i+1?"selected":""}>s.d. ${MONTHS[i]}</option>`).join("")}</select>
+   <p>Plan tahunan dibandingkan dengan Actual kumulatif (YTD) tiap Learning Point. Capaian = Actual ÷ Plan income. Hijau ≥ 85%, kuning 70–84%, merah &lt; 70%.</p></div>
+ <div class="pl-sum">
+  <div class="pl-t ring"><div class="rg" style="--p:${cl};--c:${band(p)}"><b>${p==null?"—":Math.round(p)+"%"}</b></div><div><small>Capaian income ${AQ.a==="all"?"semua area":areaLbl(AQ.a)}</small><b>${T.rep} <span>dari ${T.n} LP lapor</span></b></div></div>
+  <div class="pl-t hl"><small>Total plan income</small><b>${rp(T.plan)}</b></div>
+  <div class="pl-t"><small>Total actual income (YTD)</small><b>${rp(T.actual)}</b></div>
+  <div class="pl-t"><small>Gap terhadap plan</small><b>${rp(T.plan-T.actual)}</b></div></div>
+ <div class="pl-bar"><input class="fs" placeholder="Cari Learning Point atau wilayah…" value="${esc(AQ.q||"")}" oninput="AQ.q=this.value;renderAchvGrid()">
+  ${areaSel(AQ.a,"setAchvArea")}</div>
+ <div id="achGrid" class="pl-grid"></div>
+ ${hoNote}`;
 }
 let UP={files:[],status:"submitted",month:null,busy:false,msg:""};
 
@@ -1689,11 +1851,15 @@ function lpBody(id){
 /* ============ PLAN (menu khusus: template → PIC → unggah → Plan vs Actual) ============ */
 const ymS=v=>{const m=String(v||"").match(/(\d{4})-(\d{1,2})/);return m?MON[+m[2]-1]+" "+m[1]:"?"};
 const planPeriod=b=>b.start?ymS(b.start)+" – "+(b.end?ymS(b.end):"berjalan"):"—";
-let PQ={q:"",f:"all"};
+let PQ={q:"",f:"all",a:"all"},IQ={q:"",f:"all",a:"all"};
+const areaOk=(l,a)=>a==="all"||(a==="none"?!l.area:l.area===a);
+const areaSel=(cur,fn)=>`<select class="fs" aria-label="Filter area" onchange="${fn}(this.value)"><option value="all">Semua Area</option>${AREAS.map(a=>`<option value="${a}" ${cur===a?"selected":""}>${areaLbl(a)}</option>`).join("")}${LPS.some(l=>!l.area)?`<option value="none" ${cur==="none"?"selected":""}>Belum diatur</option>`:""}</select>`;
+function setPlanArea(v){PQ.a=v;renderPlanGrid()}
+function setActArea(v){IQ.a=v;renderActualGrid()}
 function planCard(l,p,adm){
- if(!p)return`<article class="pc empty"><div class="pc-h"><div><h4>${esc(l.name)}</h4><small>${esc(l.region)}</small></div><span class="pill r">Belum ada</span></div><div class="pc-none">Plan ${S.year} belum disusun.</div>${adm?`<button class="bt" type="button" onclick="openManualPlan('${l.id}')">+ Isi plan</button>`:""}</article>`;
+ if(!p)return`<article class="pc empty"><div class="pc-h"><div><h4>${esc(l.name)}</h4><small>${esc(l.region)}${l.area?" · "+areaLbl(l.area):""}</small></div><span class="pill r">Belum ada</span></div><div class="pc-none">Plan ${S.year} belum disusun.</div>${adm?`<button class="bt" type="button" onclick="openManualPlan('${l.id}')">+ Isi plan</button>`:""}</article>`;
  const siswa=sum(p.batches,b=>b.siswa),inc=(p.mandatory||0)+(p.mandiri||0),dt=String(p.updatedAt||"").slice(0,10);
- return`<article class="pc"><div class="pc-h"><div><h4 onclick="openPlan('${l.id}')">${esc(l.name)}</h4><small>${esc(l.region)}</small></div><span class="pill g">Ada</span></div>
+ return`<article class="pc"><div class="pc-h"><div><h4 onclick="openPlan('${l.id}')">${esc(l.name)}</h4><small>${esc(l.region)}${l.area?" · "+areaLbl(l.area):""}</small></div><span class="pill g">Ada</span></div>
   <div class="pc-inc"><small>Target income / tahun</small><b>${rp(inc)}</b></div>
   <div class="pc-st"><div><b>${nf(siswa)}</b><small>Plan siswa</small></div><div><b>${p.batches.length}</b><small>Batch</small></div><div><b>${nf(p.fasus)}</b><small>Fasus</small></div><div><b>${nf(p.cust)}</b><small>Customer</small></div></div>
   <div class="pc-f"><span>${esc(p.pic||"—")}${dt?" · "+esc(dt):""}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openPlan('${l.id}')">Detail</button>${adm?`<button class="btn-s" type="button" onclick="openManualPlan('${l.id}')">Edit</button><button class="btn-s d" type="button" onclick="deletePlan('${l.id}')">Hapus</button>`:""}</span></div></article>`;
@@ -1702,8 +1868,8 @@ function renderPlanGrid(){
  const el=$("planGrid");if(!el)return;
  const adm=isAdmin(),P=PL[S.year]||{},q=PQ.q.trim().toLowerCase();
  document.querySelectorAll("#plSeg button").forEach(x=>x.classList.toggle("on",x.dataset.v===PQ.f));
- const rows=LPS.filter(l=>(!q||(l.name+" "+l.region).toLowerCase().includes(q))&&(PQ.f==="all"||(PQ.f==="ada"?!!P[l.id]:!P[l.id])));
- const ho=(!q&&PQ.f==="all")?hoCard():"";
+ const rows=LPS.filter(l=>(!q||(l.name+" "+l.region).toLowerCase().includes(q))&&areaOk(l,PQ.a)&&(PQ.f==="all"||(PQ.f==="ada"?!!P[l.id]:!P[l.id])));
+ const ho=(!q&&PQ.f==="all"&&PQ.a==="all")?hoCard():"";
  el.innerHTML=(rows.length||ho)?ho+rows.map(l=>planCard(l,P[l.id],adm)).join(""):`<div class="ast-empty"><b>Tidak ada LP yang cocok</b>Ubah kata kunci atau filter.</div>`;
 }
 function viewPlan(){
@@ -1721,7 +1887,7 @@ function viewPlan(){
   <div style="margin-top:10px;display:flex;gap:8px"><button class="bt" ${PU.busy||!okN?"disabled":""} onclick="importPlans()">${PU.busy?"Menyimpan…":"✔ Simpan "+okN+" plan"}</button><button class="bt w" onclick="PU.files=[];PU.msg='';renderAll()">Kosongkan daftar</button></div></div>`:""}</div></details>`:"";
  return`<div class="pl-head"><h2>Plan ${S.year}</h2>
    <select class="fs" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select>
-   ${adm?`<div class="pl-act"><button class="bt" type="button" onclick="openManualPlan()">+ Isi / ubah plan</button></div>`:""}
+   ${adm?`<div class="pl-act"><button class="bt" type="button" onclick="openManualPlan()">+ Isi / ubah plan</button><button class="bt w" type="button" onclick="openLPForm()">+ Tambah Learning Point</button></div>`:""}
    <p>Plan adalah target tahunan (benchmark) per Learning Point. Dashboard membandingkannya dengan laporan bulanan tiap LP (Actual).</p></div>
  <div class="pl-sum">
   <div class="pl-t ring"><div class="rg" style="--p:${pct};--c:${pct>=100?"#0b6b4f":"#0f8b8d"}"><b>${Math.round(pct)}%</b></div><div><small>LP sudah punya plan</small><b>${list.length} <span>dari ${LPS.length}</span></b></div></div>
@@ -1731,6 +1897,7 @@ function viewPlan(){
  ${ultPanel()}
  ${up}
  <div class="pl-bar"><input class="fs" placeholder="Cari Learning Point atau wilayah…" value="${esc(PQ.q)}" oninput="PQ.q=this.value;renderPlanGrid()">
+  ${areaSel(PQ.a,"setPlanArea")}
   <div class="seg" id="plSeg">${[["all","Semua"],["ada","Sudah ada plan"],["belum","Belum ada plan"]].map(([v,l])=>`<button data-v="${v}" onclick="PQ.f='${v}';renderPlanGrid()">${l}</button>`).join("")}</div></div>
  <div id="planGrid" class="pl-grid"></div>`;
 }
@@ -2075,6 +2242,7 @@ function mpHtml(d){
  return`<form id="mfForm" class="mf" onsubmit="event.preventDefault();mpSave()" oninput="if(!event.target.closest('.cb'))this.dataset.dirty='1';mpAlloc()" novalidate>
   <div class="mf-g">${lpPicker("mp-lp",d.lp,"mpPick","lpBadgePlan")}${mfTxt("Tahun plan","mp-year",d.year||S.year,"",'type="number" min="2000" max="2100" onchange="mpCheck()"')}${mfTxt("Disusun oleh","mp-pic",d.pic,"Nama penyusun (ketik untuk saran)",'data-sug="planner" autocomplete="off"')}</div>
   <div id="mfHint" class="mf-hint"></div>
+  ${mfSec("PENGATURAN LEARNING POINT","Area dipakai oleh filter Area di dashboard. Perubahan area tersimpan lewat tombol di bawah atau saat Simpan plan.",`<div class="mf-g"><div class="mf-f"><label>Area</label><select class="mp-area">${[""].concat(AREAS).map(a=>`<option value="${a}" ${((LPS.find(l=>l.id===d.lp)||{}).area||"")===a?"selected":""}>${areaLbl(a)}</option>`).join("")}</select></div><div class="mf-f"><label>&nbsp;</label><button type="button" class="bt w" onclick="mpSaveArea()">Simpan area</button></div><div class="mf-f"><label>&nbsp;</label><button type="button" class="bt dng" onclick="delLP()">Hapus Learning Point</button></div></div>`)}
   <div id="mpAlloc" class="mp-alloc none"></div>
   ${mfSec("TARGET","Rupiah penuh; boleh ditulis 1.500.000.000.",`<div class="mf-g">${mfNum("Target income / tahun (Rp)","inc-d",d.mandatory,"wajib")}${mfNum("Target customer / project baru","cust-t",d.cust)}${mfNum("Plan Fasus NT UTS","fasus-t",d.fasus)}</div>`)}
   ${mfSec("BATCH &amp; PERIODE PELATIHAN","Periode batch boleh melewati pergantian tahun. Kosongkan &quot;Selesai&quot; bila batch masih berjalan.",`<div id="mpBat" class="mf-list">${bats.map(mpBat).join("")}</div><button type="button" class="bt w" onclick="mfAdd('bat')">+ Tambah batch</button>`)}
@@ -2124,12 +2292,70 @@ async function persistPlans(plans){
   plans.forEach(p=>{if(p.year!==S.year)delete PL[p.year]});await loadData(false);
  }else{plans.forEach(p=>{(PL[p.year]=PL[p.year]||{})[p.lp]={...p,updatedAt:new Date().toISOString()}});renderAll()}
 }
+
+
+/* ---------- TAMBAH LEARNING POINT ---------- */
+function openLPForm(){
+ if(!isAdmin())return;
+ const opt=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}" ${sel===v?"selected":""}>${esc(l)}</option>`).join("");
+ openModal("Tambah Learning Point",`<form id="mfForm" class="mf" onsubmit="event.preventDefault();lpnSave()" novalidate>
+  <div class="mf-g">${mfTxt("Nama Learning Point","lpn-name","","Mis. Bontang",'maxlength="40" autocomplete="off"')}
+   <div class="mf-f"><label>Wilayah</label><select class="lpn-reg" onchange="$('lpnRegNew').classList.toggle('hide',this.value!=='__new')">${opt(regionList().map(r=>[r,r]).concat([["__new","+ Wilayah baru…"]]),"")}</select><input id="lpnRegNew" class="lpn-regnew hide" style="margin-top:6px" placeholder="Nama wilayah baru" maxlength="40"></div>
+   <div class="mf-f"><label>Area</label><select class="lpn-area">${opt([[ "","Belum diatur"]].concat(AREAS.map(a=>[a,areaLbl(a)])),"")}</select></div></div>
+  <div class="mf-g"><div class="mf-f"><label>Koordinator</label><select class="lpn-coord">${opt(COORDS_LIST.map(c=>[c==="Langsung HO"?"":c,c]),"")}</select></div>
+   ${mfTxt("Latitude (opsional)","lpn-lat","","Mis. 0.1333",'inputmode="decimal" autocomplete="off"')}${mfTxt("Longitude (opsional)","lpn-lng","","Mis. 117.4833",'inputmode="decimal" autocomplete="off"')}</div>
+  <div class="desc">Koordinat dipakai untuk peta. Bila dikosongkan, titik diperkirakan dari wilayah dan bisa diisi nanti di sheet LP_Master.</div>
+  ${mfFoot("Tambah Learning Point")}</form>`,true);
+ const e=document.querySelector(".lpn-name");if(e)e.focus();
+}
+async function lpnSave(){
+ const q=c=>document.querySelector(c),name=q(".lpn-name").value.trim();let region=q(".lpn-reg").value;
+ if(region==="__new")region=q(".lpn-regnew").value.trim();
+ const area=q(".lpn-area").value,coord=q(".lpn-coord").value,la=q(".lpn-lat").value.trim().replace(",","."),ln=q(".lpn-lng").value.trim().replace(",",".");
+ const err=[];
+ if(name.length<2)err.push("Nama Learning Point wajib diisi (minimal 2 karakter).");
+ else if(LPS.some(l=>l.name.trim().toLowerCase()===name.toLowerCase()))err.push('Learning Point "'+name+'" sudah ada.');
+ if(!region)err.push("Wilayah wajib diisi.");
+ if((la===""||ln==="")&&(la!==""||ln!==""))err.push("Isi latitude dan longitude sekaligus, atau kosongkan keduanya.");
+ if(la!==""&&ln!==""&&(isNaN(+la)||isNaN(+ln)||Math.abs(+la)>90||Math.abs(+ln)>180))err.push("Koordinat tidak valid.");
+ if(err.length){mfMsg(err);return}
+ const b=$("mfBtn");b.disabled=true;b.textContent="Menyimpan…";
+ try{
+  let id;
+  if(CONFIG.API_URL){const r=await api("addLP",{name,region,coord,area,lat:la,lng:ln});if(!r.ok)throw new Error(r.message||"Gagal menambah Learning Point.");id=r.id;await loadData(false)}
+  else{id="LP"+String(LPS.reduce((m,l)=>Math.max(m,+String(l.id).replace(/\D/g,"")||0),0)+1).padStart(2,"0");LPS.push({id,name,region,coord,area,ll:llOf(la,ln,region)})}
+  closeModal();renderAll();toast("Learning Point "+name+" ditambahkan"+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok");
+  if(isAdmin()&&confirm("Learning Point "+name+" sudah ditambahkan.\nIsi Plan "+S.year+" untuk "+name+" sekarang?"))openManualPlan(id);
+ }catch(e){mfMsg([e.message]);b.disabled=false;b.textContent="✔ Tambah Learning Point"}
+}
+
+/* ---------- AREA & HAPUS LEARNING POINT ---------- */
+async function persistLP(id,patch){
+ const l=LPS.find(x=>x.id===id);
+ if(CONFIG.API_URL){const r=await api("saveLP",{id,...patch});if(!r.ok)throw new Error(r.message||"Gagal menyimpan Learning Point.")}
+ if(l)Object.assign(l,patch);
+}
+async function mpSaveArea(){
+ const id=mfRaw(mfQ(".mp-lp")),l=LPS.find(x=>x.id===id);if(!l){toast("Pilih Learning Point dulu.","err");return}
+ const a=mfRaw(mfQ(".mp-area"));
+ try{await persistLP(id,{area:a});renderAll();toast(l.name+" → "+areaLbl(a)+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok")}catch(e){mfMsg([e.message])}
+}
+async function delLP(){
+ const id=mfRaw(mfQ(".mp-lp")),l=LPS.find(x=>x.id===id);if(!l){toast("Pilih Learning Point dulu.","err");return}
+ const t=prompt("Hapus Learning Point "+l.name+"?\n\nLP ini hilang dari dashboard, plan, dan input data. Riwayat laporannya tetap ada di spreadsheet (LP_Master, kolom active = TIDAK) dan bisa dipulihkan.\n\nKetik nama LP untuk konfirmasi:");
+ if(t===null)return;if(t.trim().toLowerCase()!==l.name.toLowerCase()){toast("Nama tidak cocok. LP tidak dihapus.","err");return}
+ try{
+  if(CONFIG.API_URL){const r=await api("deleteLP",{id});if(!r.ok)throw new Error(r.message||"Gagal menghapus Learning Point.");await loadData(false)}
+  else LPS=LPS.filter(x=>x.id!==id);
+  closeModal();renderAll();toast("Learning Point "+l.name+" dihapus"+(DEMO?" (MODE DEMO).":"."),"ok")
+ }catch(e){mfMsg([e.message])}
+}
 async function mpSave(){
  const R=mpCollect();if(R.errors.length){mfMsg(R.errors);return}
  const p=R.plan,lp=LPS.find(l=>l.id===p.lp),ex=(PL[p.year]||{})[p.lp];
  if(!confirm("Simpan Plan "+p.year+" "+lp.name+"?"+(ex?"\nPlan yang sudah ada akan ditimpa.":"")+(R.warnings.length?"\n\nPeringatan:\n- "+R.warnings.join("\n- "):"")))return;
  const b=$("mfBtn");b.disabled=true;b.textContent="Menyimpan…";
- try{await persistPlans([p]);rememberName("planner",p.pic);closeModal();renderAll();toast("Plan "+p.year+" "+lp.name+" tersimpan"+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok")}
+ try{const na=mfRaw(mfQ(".mp-area"));if(na!==(lp.area||""))await persistLP(lp.id,{area:na});await persistPlans([p]);rememberName("planner",p.pic);closeModal();renderAll();toast("Plan "+p.year+" "+lp.name+" tersimpan"+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok")}
  catch(e){mfMsg([e.message]);b.disabled=false;b.textContent="✔ Simpan plan"}
 }
 
