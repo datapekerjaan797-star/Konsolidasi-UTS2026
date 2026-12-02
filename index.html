@@ -1243,9 +1243,11 @@ function monthTable(kind,lps){
  MTD=edit?{G,Ap,Fx,T:MON.map((_,i)=>D.reduce((t,d)=>t+d.P[i],0))}:null;
  let foot=`<tr><td>Total ${D.length} LP</td>${MON.map((_,i)=>cell(D.some(d=>d.A[i]!=null)?D.reduce((t,d)=>t+(d.A[i]||0),0):null,D.reduce((t,d)=>t+d.P[i],0))).join("")}${tot(D.reduce((t,d)=>t+sm(d.A),0),D.reduce((t,d)=>t+sm(d.P),0),D.some(d=>d.A.some(v=>v!=null)))}</tr>`;
  if(edit)foot=foot.replace("<tr>",'<tr class="mt-edit" onclick="mtOpen()" title="Klik untuk mengubah total per bulan">');
+ const editA=kind==="actual"&&isAdmin()&&lps.length===LPS.length;
+ if(editA)foot=foot.replace("<tr>",'<tr class="mt-edit" onclick="atOpen()" title="Klik untuk mengisi total actual per bulan">');
  const ttl={plan:"Target income per bulan",actual:"Income actual per bulan",achv:"Capaian per bulan"}[kind]+(pick?" · "+TLBL[sel]:"");
  const note={plan:"Target bulanan dari isian bulanan; bila tidak diisi, target tahunan × pola bulanan Plan Utama (rata ÷ 12 bila belum diatur).",actual:"Actual bulanan = kenaikan kumulatif dibanding laporan final sebelumnya. “—” = belum ada laporan final bulan itu.",achv:"Capaian = actual bulan itu ÷ target bulan itu. Baris Total = actual semua LP ÷ target semua LP. Kolom terakhir = actual YTD ÷ target setahun penuh."}[kind];
- return`<section class="pl-mt"><div class="pl-mth"><h3>${ttl}</h3><div class="mm-btns" style="margin:0"><div class="mt-vt"><button type="button" class="${VM.v==='line'?'':'on'}" onclick="VM.v='tbl';renderAll()">Tabel</button><button type="button" class="${VM.v==='line'?'on':''}" onclick="VM.v='line';renderAll()">Grafik garis</button></div>${pick?tgtSel():""}</div></div>${VM.v==='line'?mtLine(kind,D):`<div class="mt-wrap"><table class="mt"><thead><tr><th>Learning Point</th>${MON.map(m=>`<th>${m}</th>`).join("")}<th>${kind==="plan"?"Total tahun":kind==="actual"?"YTD":"YTD ÷ tahun"}</th></tr></thead><tbody>${body||'<tr><td colspan="14">Tidak ada LP.</td></tr>'}</tbody><tfoot>${foot}</tfoot></table></div>`}<div class="ach-note">${note}</div>${edit?`<div class="mt-ed"><div class="mm-btns" style="margin:0"><button class="bt" type="button" onclick="mtOpen()">✎ Ubah total per bulan</button><span class="desc" style="margin:0">Atau klik baris Total. Isi beberapa bulan, sisanya terisi otomatis dari total tahun.</span></div></div>`:(kind==="plan"&&sel==="mand"&&isAdmin()&&Ap>0?`<div class="ach-note">Untuk mengubah total per bulan, hapus filter/pencarian agar semua LP tampil.</div>`:"")}</section>`;
+ return`<section class="pl-mt"><div class="pl-mth"><h3>${ttl}</h3><div class="mm-btns" style="margin:0"><div class="mt-vt"><button type="button" class="${VM.v==='line'?'':'on'}" onclick="VM.v='tbl';renderAll()">Tabel</button><button type="button" class="${VM.v==='line'?'on':''}" onclick="VM.v='line';renderAll()">Grafik garis</button></div>${pick?tgtSel():""}</div></div>${VM.v==='line'?mtLine(kind,D):`<div class="mt-wrap"><table class="mt"><thead><tr><th>Learning Point</th>${MON.map(m=>`<th>${m}</th>`).join("")}<th>${kind==="plan"?"Total tahun":kind==="actual"?"YTD":"YTD ÷ tahun"}</th></tr></thead><tbody>${body||'<tr><td colspan="14">Tidak ada LP.</td></tr>'}</tbody><tfoot>${foot}</tfoot></table></div>`}<div class="ach-note">${note}</div>${edit?`<div class="mt-ed"><div class="mm-btns" style="margin:0"><button class="bt" type="button" onclick="mtOpen()">✎ Ubah total per bulan</button><span class="desc" style="margin:0">Atau klik baris Total. Isi beberapa bulan, sisanya terisi otomatis dari total tahun.</span></div></div>`:(kind==="plan"&&sel==="mand"&&isAdmin()&&Ap>0?`<div class="ach-note">Untuk mengubah total per bulan, hapus filter/pencarian agar semua LP tampil.</div>`:"")}${editA?`<div class="mt-ed"><div class="mm-btns" style="margin:0"><button class="bt" type="button" onclick="atOpen()">✎ Isi total actual per bulan</button><span class="desc" style="margin:0">Atau klik baris Total. Total satu bulan otomatis dibagi ke semua LP.</span></div></div>`:(kind==="actual"&&isAdmin()?`<div class="ach-note">Untuk mengisi total per bulan, hapus filter/pencarian agar semua LP tampil.</div>`:"")}</section>`;
 }
 
 /* ===== Edit TOTAL per bulan (Target Mandatory HO): lewat popup. Ketik sebagian bulan, sisanya otomatis =====
@@ -1301,6 +1303,83 @@ async function mtSave(){
  if(btn){btn.disabled=true;btn.textContent="Menyimpan…"}
  try{await persistPlans([ultPlanObj(S.year,u.pic,u,r)]);closeModal();toast("Pola bulanan tersimpan"+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok")}
  catch(e){mtErr(e.message);if(btn){btn.disabled=false;btn.textContent="✔ Simpan pola bulanan"}}
+}
+/* ===== Isi TOTAL ACTUAL per bulan (semua LP sekaligus) =====
+   Admin mengetik total income satu bulan; sistem membaginya ke semua LP (menurut target bulanan Mandatory atau rata),
+   lalu menyimpannya sebagai laporan FINAL tiap LP (income kumulatif = kumulatif bulan sebelumnya + bagian bulan ini).
+   Bulan yang dikosongkan atau tidak diubah tidak disentuh. Data lain di laporan (siswa, customer, aset, dst.) dipertahankan. */
+const AT={mode:"plan"};
+const atCur=m=>LPS.reduce((t,l)=>{const r=REP[l.id+"|"+m];return t+(r&&r.status==="submitted"?actMonthInc(l.id,m,r):0)},0);
+const atInputs=()=>[...document.querySelectorAll("#atForm .at-ti")];
+function atOpen(){
+ if(!isAdmin())return;
+ openModal("Total actual per bulan "+S.year+" · semua LP",`<form id="atForm" class="mf" onsubmit="event.preventDefault();atSave()" novalidate>
+  ${mfSec("TOTAL ACTUAL SEMUA LP PER BULAN","Ketik total income bulan itu (bukan kumulatif): nominal lengkap (mis. 2.000.000.000) atau satuan: 2 M, 1,8 M, 800 jt. Kotak yang dikosongkan atau tidak diubah tidak disentuh. Bulan yang diubah disimpan sebagai laporan FINAL setiap LP.",
+   `<div class="mf-g">${MONTHS.map((n,i)=>{const c=Math.round(atCur(i+1));return`<div class="mf-f"><label>${n}</label><input class="at-ti" inputmode="text" autocomplete="off" data-cur="${c}" value="${c>0?nf(c):""}" placeholder="—" onfocus="this.select()"></div>`}).join("")}</div>
+   <div class="mm-btns"><label class="desc" style="margin:0">Bagi ke LP menurut:</label><select class="fs" id="atMode" onchange="AT.mode=this.value;atPrev()"><option value="plan" ${AT.mode==="plan"?"selected":""}>Target Mandatory bulan itu (sama besar bila target kosong)</option><option value="equal" ${AT.mode==="equal"?"selected":""}>Rata ke semua LP</option></select></div>
+   <div id="atSum" class="desc"></div>`)}
+  <div id="atPrev"></div>
+  ${mfFoot("Simpan total actual")}</form>`,true);
+ $("mcard").classList.add("mp-theme");atPrev();
+}
+/* Hitung pembagian. Hasil: {months:[{m,T,shares:{id:rp}}],reports:[...],errs:[],warns:[]} */
+function atCalc(){
+ const out={months:[],reports:[],errs:[],warns:[]},els=atInputs();
+ const chg=[];
+ els.forEach((e,i)=>{
+  const raw=mfRaw(e);if(raw===""||Math.round(parseRp(raw))===Number(e.dataset.cur))return;
+  const n=parseRp(raw);
+  if(isNaN(n)||n<0){out.errs.push(MONTHS[i]+": angka tidak terbaca. Tulis lengkap (mis. 2.000.000.000) atau pakai 2 M / 800 jt.");return}
+  chg.push({m:i+1,T:Math.round(n)});
+ });
+ if(out.errs.length||!chg.length)return out;
+ const pins={};   // pins[id][m] = kumulatif baru
+ LPS.forEach(l=>pins[l.id]={});
+ const prev=(id,m)=>{for(let k=m-1;k>=1;k--){if(pins[id][k]!=null)return pins[id][k];const r=REP[id+"|"+k];if(r&&r.status==="submitted")return incCum(r)}return 0};
+ chg.forEach(({m,T})=>{
+  const w=LPS.map(l=>AT.mode==="plan"?Math.max(0,planMonth(planOf(l.id),m)):0),sw=w.reduce((a,b)=>a+b,0),eq=!(sw>0);
+  if(AT.mode==="plan"&&eq)out.warns.push(MONTHS[m-1]+": semua target bulanan kosong, total dibagi rata.");
+  const sh={};let used=0;
+  LPS.forEach((l,i)=>{sh[l.id]=i===LPS.length-1?T-used:Math.round(T*(eq?1/LPS.length:w[i]/sw));used+=sh[l.id]});
+  out.months.push({m,T,shares:sh});
+  LPS.forEach(l=>{
+   const cum=prev(l.id,m)+sh[l.id];pins[l.id][m]=cum;
+   const old=REP[l.id+"|"+m],base=old?JSON.parse(JSON.stringify(old)):{lp:l.id,year:S.year,month:m,status:"submitted",pic:"",kesiswaan:{batches:[],bintalsik:null},akademik:{batches:[],csr:{program:0,sekolah:0,peserta:0}},kipl:{mandiri:{plan:0,actual:0},mandatory:{plan:0,actual:0},customers:[],fasusPlan:0,fasusUsed:0},assets:[]};
+   base.lp=l.id;base.year=S.year;base.month=m;base.status="submitted";
+   base.kipl=base.kipl||{};base.kipl.mandiri={plan:0,actual:0};base.kipl.mandatory={plan:(base.kipl.mandatory&&base.kipl.mandatory.plan)||0,actual:cum};
+   delete base.updatedAt;out.reports.push(base);
+  });
+ });
+ // peringatan: laporan final bulan lain (tidak diubah) yang kumulatifnya kini lebih kecil dari bulan sebelumnya
+ const edited=new Set(chg.map(c=>c.m));let neg=[];
+ LPS.forEach(l=>{for(let k=1;k<=12;k++){if(edited.has(k))continue;const r=REP[l.id+"|"+k];if(!r||r.status!=="submitted")continue;const before=prev(l.id,k);if(incCum(r)<before&&[...edited].some(m=>m<k))neg.push(l.name+" ("+MON[k-1]+")")}});
+ if(neg.length)out.warns.push("Income bulan lain bisa menjadi negatif karena kumulatif laporannya lebih kecil dari bulan yang baru diisi: "+neg.slice(0,6).join(", ")+(neg.length>6?" dst.":"")+". Periksa dan ubah bulan tersebut juga.");
+ return out;
+}
+function atPrev(){
+ const el=$("atPrev"),sum=$("atSum");if(!el)return;
+ const r=atCalc();
+ if(r.errs.length){sum.textContent="⚠ "+r.errs.join(" · ");el.innerHTML="";return}
+ if(!r.months.length){sum.textContent="Belum ada bulan yang diubah. Ketik total satu bulan atau lebih.";el.innerHTML="";return}
+ sum.textContent=r.months.length+" bulan diubah ("+r.months.map(x=>MON[x.m-1]+" "+rs(x.T)).join(", ")+") · "+r.reports.length+" laporan LP akan disimpan sebagai FINAL."+(r.warns.length?" ⚠ "+r.warns.join(" ⚠ "):"");
+ el.innerHTML=`<div class="sh">Pembagian ke Learning Point</div>`+tbl(["Learning Point",...r.months.map(x=>MON[x.m-1])],LPS.map(l=>`<tr><td><b>${esc(l.name)}</b></td>${r.months.map(x=>`<td>${rs(x.shares[l.id])}</td>`).join("")}</tr>`).concat([`<tr class="lph"><td>Total</td>${r.months.map(x=>`<td>${rs(x.T)}</td>`).join("")}</tr>`]));
+}
+document.addEventListener("input",e=>{const t=e.target;if(t.classList&&t.classList.contains("at-ti"))atPrev()});
+async function atSave(){
+ if(!isAdmin())return;const r=atCalc(),msg=$("mfMsg");
+ const err=x=>{if(msg){msg.className="mf-msg e";msg.textContent=x}else toast(x,"err")};
+ if(r.errs.length)return err(r.errs.join(" "));
+ if(!r.months.length)return err("Belum ada bulan yang diubah.");
+ const exist=r.reports.filter(x=>REP[x.lp+"|"+x.month]).length;
+ if(!confirm("Simpan total actual "+S.year+" untuk "+r.months.map(x=>MONTHS[x.m-1]).join(", ")+"?\n\n"+r.reports.length+" laporan LP akan disimpan sebagai FINAL"+(exist?" ("+exist+" menimpa laporan yang sudah ada; data lain di laporan tetap)":"")+"."+(r.warns.length?"\n\nPeringatan:\n- "+r.warns.join("\n- "):"")))return;
+ const b=$("mfBtn");if(b){b.disabled=true;b.textContent="Menyimpan…"}
+ try{
+  if(CONFIG.API_URL){
+   for(let i=0;i<r.reports.length;i+=100){const j=await api("importReports",{reports:r.reports.slice(i,i+100)});if(!j.ok)throw new Error(j.message||"Simpan gagal.");if(j.failed&&j.failed.length)throw new Error(j.failed.map(x=>x.error).join("; "))}
+   await loadData(false);
+  }else{r.reports.forEach(x=>{(YR[x.year]=YR[x.year]||{})[x.lp+"|"+x.month]={...x,updatedAt:new Date().toISOString()}});REP=YR[S.year];syncMonth()}
+  closeModal();renderAll();toast("Total actual tersimpan untuk "+r.months.length+" bulan"+(DEMO?" (MODE DEMO: tidak masuk spreadsheet).":"."),"ok");
+ }catch(e){err(e.message);if(b){b.disabled=false;b.textContent="✔ Simpan total actual"}}
 }
 function setVM(v){VM.mode=v;renderAll()}
 function setVMMonth(v){VM.m=+v;renderAll()}
