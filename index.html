@@ -968,7 +968,7 @@ svg.lc{display:block;overflow:visible}
 #mcard.mp-theme .mf-foot{border-top-color:var(--pp-line)}
 #mcard.mp-theme .desc{color:var(--pp-mu)}
 #mcard.mp-theme input[type=month]{font-size:12px;padding:9px 6px 9px 10px}
-#mcard.mp-theme .mf-row[data-k="bat"]{grid-template-columns:1.1fr 1.35fr 1.35fr repeat(4,.8fr) auto}
+#mcard.mp-theme .mf-row[data-k="bat"]{grid-template-columns:1.1fr 1.35fr 1.35fr repeat(6,.8fr) auto}
 @media(max-width:760px){#mcard.mp-theme .mf-row[data-k="bat"]{grid-template-columns:1fr 1fr}}
 /* ===== Plan utama / Plan HO ===== */
 .ult{background:var(--pp-card,#fff);border:1px solid var(--pp-line,#dbe7ea);border-radius:16px;padding:16px 18px;margin:0 0 14px}
@@ -1115,7 +1115,7 @@ tr.ho-row td{background:#eaf4f8}
 <script>
 /* ============ CONFIG ============ */
 const CONFIG={
-  API_URL:"https://script.google.com/macros/s/AKfycbz_XO-VSBRCyGq2tHTXMLqgZ5GdIaEhapKgwxt2QhA8D_8i7L6GxRD8HmIsWmgSNQvTgw/exec",                       // Tempel URL Apps Script (/exec) di sini. Kosong = mode demo.
+  API_URL:"https://script.google.com/macros/s/AKfycbwSdjgSfDx3O-fp0ehuVc6GAAPqGsIJiIaRavZoIwfWW6FpgUjkeatMM9TbV5_0foIpjQ/exec",                       // Tempel URL Apps Script (/exec) di sini. Kosong = mode demo.
   LOGO:"logo ut school.png",        // nama file logo di GitHub
   // Template Excel LP kini tertanam di dalam file ini (lihat TEMPLATE_B64 di bagian bawah)
   LAST_DUE_MONTH:10,                // di mode server nilai ini diambil dari sheet Config
@@ -1194,7 +1194,7 @@ function dueFor(y){
 }
 const dueNow=()=>dueFor(S.year);
 /* Mode tampilan bersama untuk Plan, Actual, Achievement: "ytd" (kumulatif / target tahunan) atau "month" (satu bulan saja). */
-const VM={mode:"ytd",m:null,t:"mand"};   // t = target yang dibandingkan di tabel: mand (Mandatory/HO) atau sec (Sekunder/LP)
+const VM={mode:"ytd",m:null,t:"mand"};   // t = target yang dibandingkan di tabel: mand (Mandatory/HO) atau sec (Mandiri/LP)
 const isMonthMode=()=>VM.mode==="month";
 const actMonth=()=>{if(VM.m)return VM.m;let mx=0;LPS.forEach(l=>{for(let m=12;m>mx;m--)if(REP[l.id+"|"+m]){mx=m;break}});return mx||dueNow()};
 const incCum=r=>r?(r.kipl.mandiri.actual||0)+(r.kipl.mandatory.actual||0):0;
@@ -1205,13 +1205,13 @@ const actMonthInc=(id,m,r)=>incCum(r)-prevCum(id,m);
 function planMonth(p,m,kind){if(!p)return 0;const sw=seasonW(p.year||S.year),mf0=sw?sw[m-1]:1/12;if(kind==="sec"){const b=p.m_secondary;if(b&&b.some&&b.some(v=>v>0))return Number(b[m-1])||0;return(p.secondary||0)*mf0}const a=p.m_mandatory;if(a&&a.some&&a.some(v=>v>0))return Number(a[m-1])||0;return((p.mandatory||0)+(p.mandiri||0))*mf0}
 /* Realisasi income per bulan (12 nilai): kenaikan kumulatif tiap laporan final dibanding laporan final sebelumnya. null = belum ada laporan final bulan itu. */
 function actSeries(id){const out=[];let prev=0;for(let m=1;m<=12;m++){const r=REP[id+"|"+m];if(r&&r.status==="submitted"){const c=incCum(r);out.push(c-prev);prev=c}else out.push(null)}return out}
-const TLBL={mand:"Mandatory (HO)",sec:"Sekunder (LP)"};
-const tgtSel=()=>`<select class="fs" aria-label="Target" onchange="VM.t=this.value;renderAll()"><option value="mand" ${VM.t==="mand"?"selected":""}>Target Mandatory (HO)</option><option value="sec" ${VM.t==="sec"?"selected":""}>Target Sekunder (LP)</option></select>`;
+const TLBL={mand:"Mandatory (HO)",sec:"Mandiri (LP)"};
+const tgtSel=()=>`<select class="fs" aria-label="Target" onchange="VM.t=this.value;renderAll()"><option value="mand" ${VM.t==="mand"?"selected":""}>Target Mandatory (HO)</option><option value="sec" ${VM.t==="sec"?"selected":""}>Target Mandiri (LP)</option></select>`;
 /* Grafik garis 12 bulan (SVG murni). Total semua LP, atau satu LP bila dipilih. */
 function mtLine(kind,D){
  const one=VM.s&&VM.s!=="all"?D.find(d=>d.l.id===VM.s):null,Z=one?[one]:D;
  const P=MON.map((_,i)=>Z.reduce((t,d)=>t+d.P[i],0)),A=MON.map((_,i)=>Z.some(d=>d.A[i]!=null)?Z.reduce((t,d)=>t+(d.A[i]||0),0):null);
- const pc=kind==="achv",tl=VM.t==="sec"?"Sekunder":"Mandatory";
+ const pc=kind==="achv",tl=VM.t==="sec"?"Mandiri":"Mandatory";
  const ser=pc?[{n:"Capaian bulanan",c:"#0b4f6c",v:MON.map((_,i)=>A[i]==null||!(P[i]>0)?null:A[i]/P[i]*100)}]
   :[{n:"Target "+tl,c:"#0b4f6c",v:P.map(v=>v>0?v:null)},{n:"Actual",c:"#e08e00",v:A,dash:"6 4"}];
  const all=ser.flatMap(x=>x.v).filter(v=>v!=null),mx0=Math.max(0,...all);
@@ -1263,7 +1263,7 @@ function mtOpen(){
  openModal("Total target per bulan "+S.year+" · Mandatory (HO)",`<form id="mtForm" class="mf" onsubmit="event.preventDefault();mtSave()" novalidate>
   ${mfSec("TOTAL SEMUA LP PER BULAN","Total tahun <b>"+mtNom(d.G)+"</b> (Rp "+mtFmt(d.G)+"). Ketik nominal lengkap (mis. 1.000.000.000) atau pakai satuan: 1 M, 1,8 M, 800 jt. Bulan yang Anda ketik dipakai apa adanya; bulan lain (abu-abu) terisi otomatis = (total tahun − bulan yang diisi) ÷ jumlah bulan sisa. Kosongkan kotak untuk mengembalikannya ke otomatis.",
    `<div class="mf-g">${MONTHS.map((n,i)=>`<div class="mf-f"><label>${n}</label><input class="mt-ti" inputmode="text" autocomplete="off" value="${d.T[i]>0?mtNom(d.T[i]):"0"}" data-v="${d.T[i]}" onfocus="this.select()"></div>`).join("")}</div><div id="mtSum" class="desc" style="margin-top:8px"></div>`)}
-  <div class="desc">Pola ini membagi target tahunan tiap LP ke 12 bulan, kecuali LP yang punya target bulanan sendiri. Target Sekunder (LP) tanpa target bulanan sendiri ikut memakai pola yang sama.</div>
+  <div class="desc">Pola ini membagi target tahunan tiap LP ke 12 bulan, kecuali LP yang punya target bulanan sendiri. Target Mandiri (LP) tanpa target bulanan sendiri ikut memakai pola yang sama.</div>
   ${mfFoot("Simpan pola bulanan")}</form>`,true);
  $("mcard").classList.add("mp-theme");mtShow(mtCalc());
 }
@@ -1396,7 +1396,7 @@ function foldIncome(reps,plans){
  Object.values(plans||{}).forEach(p=>{
   if(p.m_mandiri&&p.m_mandiri.some(v=>v>0)){const a=eff(p.m_mandatory,p.mandatory),b=eff(p.m_mandiri,p.mandiri);p.m_mandatory=a.map((v,i)=>v+b[i])}
   p.m_mandiri=null;if(p.mandiri){p.mandatory=(p.mandatory||0)+p.mandiri}p.mandiri=0;
-  p.secondary=Number(p.secondary)||0;if(!Array.isArray(p.m_secondary))p.m_secondary=null;   // target sekunder = target LP sendiri
+  p.secondary=Number(p.secondary)||0;if(!Array.isArray(p.m_secondary))p.m_secondary=null;   // target mandiri = target LP sendiri
  });
 }
 /* Plan = target TAHUNAN apa adanya (tidak dibagi per bulan). Parameter m dipertahankan agar pemanggil lama tetap jalan. */
@@ -1830,7 +1830,7 @@ function carryCard(l,c,m){
  return`<article class="pc carry"><div class="pc-h"><div><h4 onclick="openLP('${l.id}')">${esc(l.name)}</h4><small>${sub}</small></div><span class="pill a">Data ${MON[c.month-1]}</span></div>
   <div class="pc-inc"><small>Income actual (YTD s.d. ${mo})</small><b>${rp(act)}</b></div>
   <div class="pc-st"><div><b>${nf(siswa)}</b><small>Siswa</small></div><div><b>${c.kesiswaan.batches.length}</b><small>Batch rekrut</small></div><div><b>${k.customers.length}</b><small>Customer</small></div><div><b>${nf(k.fasusUsed)}</b><small>Fasus</small></div></div>
-  <div class="pc-f"><span>Laporan ${MONTHS[m-1]} belum masuk · memakai laporan ${mo}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openManualReport('${l.id}',${m})">+ Isi laporan</button></span></div></article>`;
+  <div class="pc-f"><span>Laporan ${MONTHS[m-1]} belum masuk · memakai laporan ${mo}</span><span class="pc-a">${pdfBtn(l.id)}<button class="btn-s" type="button" onclick="openManualReport('${l.id}',${m})">+ Isi laporan</button></span></div></article>`;
 }
 function actualCard(l,r,m,c){
  const sub=`${esc(l.region)}${l.area?" · "+areaLbl(l.area):""}`;
@@ -1840,7 +1840,7 @@ function actualCard(l,r,m,c){
  return`<article class="pc"><div class="pc-h"><div><h4 onclick="openLP('${l.id}')">${esc(l.name)}</h4><small>${sub}</small></div>${stPill(r.status)}</div>
   <div class="pc-inc"><small>${mm?"Income actual · "+MONTHS[m-1]:"Income actual (YTD)"}</small><b>${rp(act)}</b></div>
   <div class="pc-st"><div><b>${nf(siswa)}</b><small>Siswa</small></div><div><b>${r.kesiswaan.batches.length}</b><small>Batch rekrut</small></div><div><b>${k.customers.length}</b><small>Customer</small></div><div><b>${nf(k.fasusUsed)}</b><small>Fasus</small></div></div>
-  <div class="pc-f"><span>${esc(r.pic||"—")}${dt?" · "+esc(dt):""}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openManualReport('${l.id}',${m})">Edit</button><button class="btn-s" type="button" onclick="setSaved('${l.id}',${m},'${r.status==="draft"?"submitted":"draft"}')">Jadikan ${r.status==="draft"?"Final":"Draft"}</button><button class="btn-s d" type="button" onclick="deleteSaved('${l.id}',${m})">Hapus</button></span></div></article>`;
+  <div class="pc-f"><span>${esc(r.pic||"—")}${dt?" · "+esc(dt):""}</span><span class="pc-a">${pdfBtn(l.id)}<button class="btn-s" type="button" onclick="openManualReport('${l.id}',${m})">Edit</button><button class="btn-s" type="button" onclick="setSaved('${l.id}',${m},'${r.status==="draft"?"submitted":"draft"}')">Jadikan ${r.status==="draft"?"Final":"Draft"}</button><button class="btn-s d" type="button" onclick="deleteSaved('${l.id}',${m})">Hapus</button></span></div></article>`;
 }
 function renderActualGrid(){
  const el=$("actGrid");if(!el)return;
@@ -1912,9 +1912,9 @@ function achvCard(x){
  const p=x.achv,cl=Math.max(0,Math.min(100,p||0)),gap=x.plan-x.actual;
  return`<article class="pc"><div class="pc-h"><div><h4 onclick="openLP('${l.id}')">${esc(l.name)}</h4><small>${sub}</small></div>${achvPill(p)}</div>
   <div class="ach-top"><div class="rg" style="--p:${cl};--c:${band(p)}"><b>${p==null?"—":Math.round(p)+"%"}</b></div>
-   <div class="pc-inc"><small>${isMonthMode()?"Income actual · "+MONTHS[actMonth()-1]:"Income actual (YTD)"}</small><b>${rp(x.actual)}</b><small>dari Mandatory ${isMonthMode()?"bulan ini ":""}${rp(x.plan)}</small><small>${x.secPlan>0?"vs Sekunder "+fp(x.secAchv)+" · "+rp(x.secPlan):"Sekunder belum diisi"}</small></div></div>
+   <div class="pc-inc"><small>${isMonthMode()?"Income actual · "+MONTHS[actMonth()-1]:"Income actual (YTD)"}</small><b>${rp(x.actual)}</b><small>dari Mandatory ${isMonthMode()?"bulan ini ":""}${rp(x.plan)}</small><small>${x.secPlan>0?"vs Mandiri "+fp(x.secAchv)+" · "+rp(x.secPlan):"Mandiri belum diisi"}</small></div></div>
   <div class="pc-st"><div><b>${rs(gap)}</b><small>Gap income</small></div><div><b>${nf(x.siswa)}/${nf(x.sPlan)}</b><small>Siswa</small></div><div><b>${nf(x.fU)}/${nf(x.fP)}</b><small>Fasus</small></div><div><b>${nf(x.cust)}</b><small>Customer</small></div></div>
-  <div class="pc-f"><span>${esc(x.rep.pic||"—")} · data ${MON[x.rep.month-1]}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openLP('${l.id}')">Detail</button></span></div></article>`;
+  <div class="pc-f"><span>${esc(x.rep.pic||"—")} · data ${MON[x.rep.month-1]}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openLP('${l.id}')">Detail</button>${pdfBtn(l.id)}</span></div></article>`;
 }
 function achvSel(){const m=actMonth();return achvMetrics(m).filter(x=>areaOk(x.lp,AQ.a))}
 function renderAchvGrid(){
@@ -1935,8 +1935,8 @@ function viewAchv(){
    <div class="pl-act"><button class="bt" type="button" onclick="exportAchv('xlsx')">⬇ Extract Excel</button><button class="bt w" type="button" onclick="exportAchv('pdf')">⬇ Extract PDF</button></div>
    <p>${mm?"Mode <b>Per bulan</b>: Actual bulan "+MONTHS[m-1]+" dibandingkan dengan Plan bulan itu (target bulanan, atau tahunan × pola bulanan Plan Utama (rata ÷ 12 bila belum diatur)).":"Mode <b>YTD</b>: Actual kumulatif tahun berjalan dibandingkan dengan Plan tahunan."} Capaian = Actual ÷ Plan income. Hijau ≥ 85%, kuning 70–84%, merah &lt; 70%.</p></div>
  <div class="pl-sum">
-  <div class="pl-t ring"><div class="rg" style="--p:${cl};--c:${band(p)}"><b>${p==null?"—":Math.round(p)+"%"}</b></div><div><small>Capaian income ${mm?MONTHS[m-1]+" · ":""}${AQ.a==="all"?"semua area":areaLbl(AQ.a)}</small><b>${T.rep} <span>dari ${T.n} LP lapor</span></b><small>vs Sekunder: ${sP>0?fp(pc(T.actual,sP)):"belum diisi"}</small></div></div>
-  <div class="pl-t hl"><small>${mm?"Total Mandatory · "+MONTHS[m-1]:"Total Mandatory (HO)"}</small><b>${rp(T.plan)}</b><small style="display:block;margin-top:3px">Sekunder (LP): ${rp(sP)}</small></div>
+  <div class="pl-t ring"><div class="rg" style="--p:${cl};--c:${band(p)}"><b>${p==null?"—":Math.round(p)+"%"}</b></div><div><small>Capaian income ${mm?MONTHS[m-1]+" · ":""}${AQ.a==="all"?"semua area":areaLbl(AQ.a)}</small><b>${T.rep} <span>dari ${T.n} LP lapor</span></b><small>vs Mandiri: ${sP>0?fp(pc(T.actual,sP)):"belum diisi"}</small></div></div>
+  <div class="pl-t hl"><small>${mm?"Total Mandatory · "+MONTHS[m-1]:"Total Mandatory (HO)"}</small><b>${rp(T.plan)}</b><small style="display:block;margin-top:3px">Mandiri (LP): ${rp(sP)}</small></div>
   <div class="pl-t"><small>${mm?"Total actual income · "+MONTHS[m-1]:"Total actual income (YTD)"}</small><b>${rp(T.actual)}</b></div>
   <div class="pl-t"><small>Gap terhadap plan</small><b>${rp(T.plan-T.actual)}</b></div></div>
  <div id="achTbl"></div>
@@ -1963,13 +1963,13 @@ function achvReport(){
 
  R.sheets.push({name:"Ringkasan",sections:[sec("Ringkasan",["Keterangan","Nilai"],[
   ["Tahun",S.year],["Periode",periode],["Filter area",areaTxt],["Pencarian",AQ.q||"—"],["Jumlah LP",ms.length],["LP sudah lapor",T.rep],
-  ["Total target Mandatory (HO)",xM(T.plan)],["Total target Sekunder (LP)",xM(sP)],["Total actual",xM(T.actual)],
-  ["Capaian vs Mandatory",xP(pc(T.actual,T.plan))],["Capaian vs Sekunder",xP(sP>0?pc(T.actual,sP):null)],["Gap terhadap Mandatory",xM(T.plan-T.actual)],
+  ["Total target Mandatory (HO)",xM(T.plan)],["Total target Mandiri (LP)",xM(sP)],["Total actual",xM(T.actual)],
+  ["Capaian vs Mandatory",xP(pc(T.actual,T.plan))],["Capaian vs Mandiri",xP(sP>0?pc(T.actual,sP):null)],["Gap terhadap Mandatory",xM(T.plan-T.actual)],
   ["Siswa reguler (actual / plan)",nf(T.siswa)+" / "+nf(T.sPlan)],["Aset tercatat",astAll],["Aset rusak",astBad],["Dibuat",new Date().toLocaleString("id-ID")]],null,
-  "Mandatory = target yang ditetapkan HO. Sekunder = target yang disusun LP sendiri. "+(mm?"Mode per bulan: actual = kenaikan kumulatif bulan itu.":"Mode YTD: actual = kumulatif tahun berjalan dibanding target setahun.")+" Plan HO (sisa plan utama yang belum dibagi) tidak termasuk. Nilai dalam Rupiah.")]});
+  "Mandatory = target yang ditetapkan HO. Mandiri = target yang disusun LP sendiri. "+(mm?"Mode per bulan: actual = kenaikan kumulatif bulan itu.":"Mode YTD: actual = kumulatif tahun berjalan dibanding target setahun.")+" Plan HO (sisa plan utama yang belum dibagi) tidak termasuk. Nilai dalam Rupiah.")]});
 
  R.sheets.push({name:"Per LP",sections:[sec("Achievement per Learning Point",
-  ["Learning Point","Wilayah","Area","Koordinator","PIC","Status","Data s.d.","Target Mandatory","Target Sekunder","Actual","% Mandatory","% Sekunder","Gap Mandatory","Aset","Aset rusak"],
+  ["Learning Point","Wilayah","Area","Koordinator","PIC","Status","Data s.d.","Target Mandatory","Target Mandiri","Actual","% Mandatory","% Mandiri","Gap Mandatory","Aset","Aset rusak"],
   ms.map(x=>[x.lp.name,x.lp.region,ar(x.lp),x.lp.coord||"Langsung HO",x.rep?(x.rep.pic||"—"):"—",x.rep?"Sudah lapor":"Belum lapor",dm(x.rep),xM(x.plan),xM(x.secPlan),xM(x.actual),xP(x.rep?x.achv:null),xP(x.rep&&x.secPlan>0?x.secAchv:null),x.rep?xM(x.plan-x.actual):"—",xN(x.assetN),xN(x.bad)]),
   ["Total","","","","",T.rep+" / "+ms.length,"",xM(T.plan),xM(sP),xM(T.actual),xP(pc(T.actual,T.plan)),xP(sP>0?pc(T.actual,sP):null),xM(T.plan-T.actual),xN(astAll),xN(astBad)])]});
 
@@ -1988,7 +1988,7 @@ function achvReport(){
   return sec(title,mh,rows,foot,note)};
  R.sheets.push({name:"Per Bulan",sections:[
   blk("Target Mandatory (HO) per bulan","plan","Target bulanan bila diisi; jika tidak, target tahunan × pola bulanan Plan Utama (rata ÷ 12 bila belum diatur)."),
-  blk("Target Sekunder (LP) per bulan","sec","Target bulanan bila diisi; jika tidak, target tahunan × pola bulanan Plan Utama (rata ÷ 12 bila belum diatur)."),
+  blk("Target Mandiri (LP) per bulan","sec","Target bulanan bila diisi; jika tidak, target tahunan × pola bulanan Plan Utama (rata ÷ 12 bila belum diatur)."),
   blk("Actual per bulan","act","Actual bulanan = kenaikan kumulatif dibanding laporan final sebelumnya. “—” = belum ada laporan final bulan itu."),
   blk("Capaian per bulan vs Mandatory","ach","Actual bulan itu ÷ target Mandatory bulan itu. Kolom Total = actual YTD ÷ target setahun.")]});
 
@@ -2220,12 +2220,12 @@ const areaSel=(cur,fn)=>`<select class="fs" aria-label="Filter area" onchange="$
 function setPlanArea(v){PQ.a=v;renderPlanGrid()}
 function setActArea(v){IQ.a=v;renderActualGrid()}
 function planCard(l,p,adm){
- if(!p)return`<article class="pc empty"><div class="pc-h"><div><h4>${esc(l.name)}</h4><small>${esc(l.region)}${l.area?" · "+areaLbl(l.area):""}</small></div><span class="pill r">Belum ada</span></div><div class="pc-none">Plan ${S.year} belum disusun.</div>${adm?`<button class="bt" type="button" onclick="openManualPlan('${l.id}')">+ Isi plan</button>`:""}</article>`;
+ if(!p)return`<article class="pc empty"><div class="pc-h"><div><h4>${esc(l.name)}</h4><small>${esc(l.region)}${l.area?" · "+areaLbl(l.area):""}</small></div><span class="pill r">Belum ada</span></div><div class="pc-none">Plan ${S.year} belum disusun.</div><div class="pc-a">${adm?`<button class="bt" type="button" onclick="openManualPlan('${l.id}')">+ Isi plan</button>`:""}${pdfBtn(l.id)}</div></article>`;
  const siswa=sum(p.batches,b=>b.siswa),mm=isMonthMode(),inc=mm?planMonth(p,actMonth()):(p.mandatory||0)+(p.mandiri||0),sec=mm?planMonth(p,actMonth(),"sec"):(p.secondary||0),dt=String(p.updatedAt||"").slice(0,10);
  return`<article class="pc"><div class="pc-h"><div><h4 onclick="openPlan('${l.id}')">${esc(l.name)}</h4><small>${esc(l.region)}${l.area?" · "+areaLbl(l.area):""}</small></div><span class="pill g">Ada</span></div>
-  <div class="pc-inc"><small>${mm?"Mandatory · "+MONTHS[actMonth()-1]:"Mandatory (HO) / tahun"}</small><b>${rp(inc)}</b><small>${sec>0?"Sekunder (LP) "+rp(sec):"Sekunder belum diisi"}</small></div>
+  <div class="pc-inc"><small>${mm?"Total Plan · "+MONTHS[actMonth()-1]:"Total Plan / tahun"} (Mandatory + Mandiri)</small><b>${rp(inc+sec)}</b><small>Mandatory (HO) ${rp(inc)}</small><small>${sec>0?"Mandiri (LP) "+rp(sec):"Mandiri belum diisi"}</small></div>
   <div class="pc-st"><div><b>${nf(siswa)}</b><small>Plan siswa</small></div><div><b>${p.batches.length}</b><small>Batch</small></div><div><b>${nf(p.fasus)}</b><small>Fasus</small></div><div><b>${nf(p.cust)}</b><small>Customer</small></div></div>
-  <div class="pc-f"><span>${esc(p.pic||"—")}${dt?" · "+esc(dt):""}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openPlan('${l.id}')">Detail</button>${adm?`<button class="btn-s" type="button" onclick="openManualPlan('${l.id}')">Edit</button><button class="btn-s d" type="button" onclick="deletePlan('${l.id}')">Hapus</button>`:""}</span></div></article>`;
+  <div class="pc-f"><span>${esc(p.pic||"—")}${dt?" · "+esc(dt):""}</span><span class="pc-a"><button class="btn-s" type="button" onclick="openPlan('${l.id}')">Detail</button>${pdfBtn(l.id)}${adm?`<button class="btn-s" type="button" onclick="openManualPlan('${l.id}')">Edit</button><button class="btn-s d" type="button" onclick="deletePlan('${l.id}')">Hapus</button>`:""}</span></div></article>`;
 }
 function renderPlanGrid(){
  const el=$("planGrid");if(!el)return;
@@ -2256,7 +2256,7 @@ function viewPlan(){
    <p>${isMonthMode()?"Mode <b>Per bulan</b>: target income bulan "+MONTHS[actMonth()-1]+" (target bulanan bila diisi, jika tidak target tahunan × pola bulanan Plan Utama (rata ÷ 12 bila belum diatur)). Plan siswa, Fasus, dan customer tetap target tahunan.":"Plan adalah target tahunan (benchmark) per Learning Point. Dashboard membandingkannya dengan laporan bulanan tiap LP (Actual)."}</p></div>
  <div class="pl-sum">
   <div class="pl-t ring"><div class="rg" style="--p:${pct};--c:${pct>=100?"#0b6b4f":"#0f8b8d"}"><b>${Math.round(pct)}%</b></div><div><small>LP sudah punya plan</small><b>${list.length} <span>dari ${LPS.length}</span></b></div></div>
-  <div class="pl-t hl"><small>${isMonthMode()?"Total Mandatory "+MONTHS[actMonth()-1]:"Total Mandatory (HO) semua LP"}</small><b>${rp(inc)}</b><small style="display:block;margin-top:3px">Sekunder (LP): ${rp(secT)}</small></div>
+  <div class="pl-t hl"><small>${isMonthMode()?"Total Plan "+MONTHS[actMonth()-1]:"Total Plan semua LP"} (Mandatory + Mandiri)</small><b>${rp(inc+secT)}</b><small style="display:block;margin-top:3px">Mandatory (HO): ${rp(inc)} · Mandiri (LP): ${rp(secT)}</small></div>
   <div class="pl-t"><small>Total plan siswa</small><b>${nf(sum(list,p=>sum(p.batches,b=>b.siswa)))}</b></div>
   <div class="pl-t"><small>Fasus · Customer baru</small><b>${nf(sum(list,p=>p.fasus))} <span>·</span> ${nf(sum(list,p=>p.cust))}</b></div></div>
  ${ultPanel()}
@@ -2283,18 +2283,18 @@ function parsePlanRows(rows,fileName){
  if(lp&&year)R.label=lp.name+" · Plan "+year;
  const mo=(b,t)=>{if(!has(b)&&!has(t))return null;const bv=V[b],mn=typeof bv==="number"?bv:(MONTH_IDX[T(b).toLowerCase()]||parseNum(bv)),yv=parseNum(V[t]);if(!mn||isNaN(mn)||mn<1||mn>12||yv==null||isNaN(yv)||yv<2000)return"bad";return yv+"-"+String(mn).padStart(2,"0")};
  const batches=[];
- for(let n=1;n<=4;n++){const p="bat"+n+".";if(!["nama","kelas","siswa","seleksi","mcu","mulai_bln","mulai_thn","selesai_bln","selesai_thn"].some(f=>has(p+f)))continue;
+ for(let n=1;n<=4;n++){const p="bat"+n+".";if(!["nama","kelas","siswa","seleksi","psikotes","interview","mcu","mulai_bln","mulai_thn","selesai_bln","selesai_thn"].some(f=>has(p+f)))continue;
   const nm=T(p+"nama");if(!nm)R.errors.push("Batch "+n+": nama batch kosong.");
   const st=mo(p+"mulai_bln",p+"mulai_thn"),en=mo(p+"selesai_bln",p+"selesai_thn");
   if(st==="bad"||en==="bad")R.errors.push("Batch "+n+": bulan/tahun periode tidak valid (isi bulan dan tahun).");
   else{if(!st)R.warnings.push("Batch "+n+" ("+nm+"): periode mulai kosong.");if(st&&en&&en<st)R.errors.push("Batch "+n+" ("+nm+"): periode selesai sebelum periode mulai.");
    if(year&&st&&(st>year+"-12"||(en&&en<year+"-01")))R.warnings.push("Batch "+n+" ("+nm+"): periode tidak beririsan dengan tahun plan "+year+".")}
-  batches.push({name:nm||"Batch",start:st&&st!=="bad"?st:"",end:en&&en!=="bad"?en:"",kelas:N(p+"kelas","Batch "+n+" kelas"),siswa:N(p+"siswa","Batch "+n+" plan siswa"),seleksi:N(p+"seleksi","Batch "+n+" plan seleksi"),mcu:N(p+"mcu","Batch "+n+" plan MCU")})}
+  batches.push({name:nm||"Batch",start:st&&st!=="bad"?st:"",end:en&&en!=="bad"?en:"",kelas:N(p+"kelas","Batch "+n+" kelas"),siswa:N(p+"siswa","Batch "+n+" plan siswa"),seleksi:N(p+"seleksi","Batch "+n+" plan seleksi"),psikotes:N(p+"psikotes","Batch "+n+" plan psikotes"),interview:N(p+"interview","Batch "+n+" plan interview"),mcu:N(p+"mcu","Batch "+n+" plan MCU")})}
  let incAny=false,incTot=0;for(const k of["mandiri","mandatory"])if(has("inc."+k)){incAny=true;incTot+=N("inc."+k,"Plan tahunan income")}if(!incAny)R.errors.push("Plan tahunan income wajib diisi (isi 0 jika tidak ada).");
  const mon=k=>{const ks=Array.from({length:12},(_,i)=>k+".m"+String(i+1).padStart(2,"0"));if(!ks.some(has))return null;return ks.map(x=>N(x,"Target bulanan "+x))};
   /* peringatan selisih bulanan vs tahunan dihitung di bawah */
- const sec=has("inc.secondary")?N("inc.secondary","Plan tahunan sekunder"):0,mS=mon("secondary"),mA=mon("mandiri"),mB=mon("mandatory"),mT=(mA||mB)?Array.from({length:12},(_,i)=>(mA?mA[i]:0)+(mB?mB[i]:0)):null,cust=N("cust.target","Target customer"),fasus=N("fasus.plan","Plan Fasus");if(mT){const t=mT.reduce((p,c)=>p+c,0);if(incTot>0&&Math.abs(t-incTot)>incTot*.01)R.warnings.push("Target bulanan berjumlah "+rp(t)+", berbeda dengan target tahunan "+rp(incTot)+". Dashboard memakai target bulanan.")}
- if(mS){const t=mS.reduce((p,c)=>p+c,0);if(sec>0&&Math.abs(t-sec)>sec*.01)R.warnings.push("Target bulanan sekunder berjumlah "+rp(t)+", berbeda dengan target sekunder tahunan "+rp(sec)+".")}
+ const sec=has("inc.secondary")?N("inc.secondary","Plan tahunan mandiri"):0,mS=mon("secondary"),mA=mon("mandiri"),mB=mon("mandatory"),mT=(mA||mB)?Array.from({length:12},(_,i)=>(mA?mA[i]:0)+(mB?mB[i]:0)):null,cust=N("cust.target","Target customer"),fasus=N("fasus.plan","Plan Fasus");if(mT){const t=mT.reduce((p,c)=>p+c,0);if(incTot>0&&Math.abs(t-incTot)>incTot*.01)R.warnings.push("Target bulanan berjumlah "+rp(t)+", berbeda dengan target tahunan "+rp(incTot)+". Dashboard memakai target bulanan.")}
+ if(mS){const t=mS.reduce((p,c)=>p+c,0);if(sec>0&&Math.abs(t-sec)>sec*.01)R.warnings.push("Target bulanan mandiri berjumlah "+rp(t)+", berbeda dengan target mandiri tahunan "+rp(sec)+".")}
  if(!batches.length)R.warnings.push("Tidak ada batch pada plan ini.");
  if(!R.errors.length){R.plan={lp:lp.id,year,pic:T("info.pic"),mandiri:0,mandatory:incTot,m_mandiri:null,m_mandatory:mT,secondary:sec,m_secondary:mS,cust,fasus,batches};R.overwrite=!!(PL[year]&&PL[year][lp.id])}
  return R;
@@ -2335,10 +2335,110 @@ function openPlan(id){
   return`<tr><td>${MONTHS[i]}</td><td>${rp(PM[i])}</td><td>${PS[i]>0?rp(PS[i]):"—"}</td><td>${a==null?"—":rp(a)}</td><td style="background:${heatBg(pm)}"><b>${a==null?"—":fp(pm)}</b></td><td style="background:${heatBg(ps)}"><b>${a==null||!(PS[i]>0)?"—":fp(ps)}</b></td><td>${a==null?"—":rp(cum)}</td></tr>`});
  const tA=sm(A),tM=sm(PM),tS=sm(PS),has=A.some(v=>v!=null);
  mrows.push(`<tr><td><b>Total</b></td><td><b>${rp(tM)}</b></td><td><b>${tS>0?rp(tS):"—"}</b></td><td><b>${has?rp(tA):"—"}</b></td><td><b>${has?fp(pc(tA,tM)):"—"}</b></td><td><b>${has&&tS>0?fp(pc(tA,tS)):"—"}</b></td><td><b>${has?rp(tA):"—"}</b></td></tr>`);
- openModal("Plan "+S.year+" · "+lp.name,`<div class="chips">${chip(p.pic||"—","Disusun oleh","#587482")}${chip(rp(p.mandatory),"Mandatory (HO) / tahun","#0b4f6c")}${chip(p.secondary>0?rp(p.secondary):"—","Sekunder (LP) / tahun","#7b61c9")}${chip(p.fasus,"Fasus","#0f8b8d")}${chip(p.cust,"Target customer","#d9573b")}</div>
- <div class="sectt">BATCH & PERIODE PELATIHAN</div>${tbl(["Batch","Periode","Kelas","Plan siswa","Plan seleksi","Plan lolos MCU"],p.batches.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${planPeriod(b)}</td><td>${b.kelas}</td><td>${b.siswa}</td><td>${b.seleksi}</td><td>${b.mcu}</td></tr>`),"Belum ada batch pada plan ini.")}
- <div class="sectt">PER BULAN · ACTUAL VS TARGET MANDATORY &amp; SEKUNDER</div><div class="desc">Target bulanan memakai isian bulanan; bila kosong, target tahunan × pola bulanan Plan Utama (rata ÷ 12 bila belum diatur). Actual bulanan = kenaikan kumulatif dibanding laporan final sebelumnya (laporan final saja).</div>${tbl(["Bulan","Mandatory","Sekunder","Actual bulan","% Mandatory","% Sekunder","Actual YTD"],mrows)}`,true);$("mcard").classList.add("mp-theme");
+ openModal("Plan "+S.year+" · "+lp.name,`<div class="chips">${chip(p.pic||"—","Disusun oleh","#587482")}${chip(rp((p.mandatory||0)+(p.secondary||0)),"Total Plan / tahun","#0f8b8d")}${chip(rp(p.mandatory),"Mandatory (HO) / tahun","#0b4f6c")}${chip(p.secondary>0?rp(p.secondary):"—","Mandiri (LP) / tahun","#7b61c9")}${chip(p.fasus,"Fasus","#0f8b8d")}${chip(p.cust,"Target customer","#d9573b")}</div>
+ <div class="sectt">BATCH & PERIODE PELATIHAN</div>${tbl(["Batch","Periode","Kelas","Plan siswa","Plan seleksi","Plan psikotes","Plan interview","Plan lolos MCU"],p.batches.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${planPeriod(b)}</td><td>${b.kelas}</td><td>${b.siswa}</td><td>${b.seleksi}</td><td>${b.psikotes||0}</td><td>${b.interview||0}</td><td>${b.mcu}</td></tr>`),"Belum ada batch pada plan ini.")}
+ <div class="sectt">PER BULAN · ACTUAL VS TARGET MANDATORY &amp; MANDIRI</div><div class="desc">Target bulanan memakai isian bulanan; bila kosong, target tahunan × pola bulanan Plan Utama (rata ÷ 12 bila belum diatur). Actual bulanan = kenaikan kumulatif dibanding laporan final sebelumnya (laporan final saja).</div>${tbl(["Bulan","Mandatory","Mandiri","Actual bulan","% Mandatory","% Mandiri","Actual YTD"],mrows)}`,true);$("mcard").classList.add("mp-theme");
 }
+
+
+/* ============ EXTRACT PDF PER LEARNING POINT ============
+   Satu halaman A4 landscape: Kesiswaan (kiri) dan Income (kanan), nama PIC di kanan bawah. Dibuat lewat jendela cetak > Simpan sebagai PDF. */
+function lpPdfHtml(id){
+ const lp=LPS.find(l=>l.id===id);if(!lp)return"";
+ const m=(S.view==="input"||S.view==="achv")?actMonth():S.month,r=latest(id,m),pl=planOf(id),k=r?r.kipl:null;
+ const mand=pl?(pl.mandatory||0)+(pl.mandiri||0):(r?r.kipl.mandatory.plan+r.kipl.mandiri.plan:0),mdi=pl?(pl.secondary||0):0,tot=mand+mdi;
+ const act=r?incCum(r):0,pTot=pc(act,tot),pMan=pc(act,mand),cl=p=>Math.max(0,Math.min(100,p||0));
+ const per=r?MONTHS[r.month-1]+" "+S.year:MONTHS[m-1]+" "+S.year;
+ const pb=n=>pl?(pl.batches||[]).find(b=>batchKey(b.name)===batchKey(n)):null;
+ const tile=(v,l,c)=>`<div class="tl" style="--c:${c}"><b>${v}</b><span>${l}</span></div>`;
+ const ring=(p,c,sz)=>`<div class="rg" style="--p:${cl(p)};--c:${c};--s:${sz||64}px"><b>${p==null?"—":Math.round(p)+"%"}</b></div>`;
+ const fnl=(L,V,P,cap)=>{const top=V[0]||1;return`<div class="fn">${cap?`<h5>${cap}</h5>`:""}${L.map((l,i)=>{const w=i?Math.max(46,Math.min(100,V[i]/top*100||46)):100;return`<div class="fb k${i}" style="width:${w}%"><span>${l}</span><b>${nf(V[i])}</b><em>${P&&P[i]?"plan "+nf(P[i]):(i&&V[i-1]?fp(pc(V[i],V[i-1])):"")}</em></div>`}).join("")}</div>`};
+ const FL=["Seleksi","Psikotes","Interview","MCU"];
+ const rek=r?r.kesiswaan.batches:[],reg=r?r.akademik.batches:[],bin=r&&r.kesiswaan.bintalsik,csr=r?r.akademik.csr:null;
+ let rekH=rek.map(b=>{const p=pb(b.name);return fnl(FL,[b.seleksi,b.psikotes,b.interview,b.mcu],p?[p.seleksi,p.psikotes,p.interview,p.mcu]:null,"Rekrutmen &amp; MCU · "+esc(b.name))}).join("");
+ if(!rekH&&pl){rekH=(pl.batches||[]).filter(b=>b.seleksi||b.psikotes||b.interview||b.mcu).map(b=>fnl(FL,[b.seleksi,b.psikotes,b.interview,b.mcu],null,"Rekrutmen &amp; MCU · "+esc(b.name)+" (plan)")).join("")}
+ if(!rekH)rekH='<p class="nd">Belum ada data rekrutmen.</p>';
+ let regH=reg.map(b=>{const p=pb(b.name),sp=p?p.siswa:(b.siswaPlan||0),pp=pc(b.siswa,sp);return`<div class="bc">${ring(pp,band(pp),70)}<div class="bi"><h4>${esc(b.name)}</h4><small>${nf(b.siswa)} dari ${nf(sp)} siswa</small><div class="tg">${tile(nf(b.kelas),"Kelas","#f5a800")}${tile(nf(b.ojt),"Lokasi OJT","#7b61c9")}</div></div></div>`}).join("");
+ if(!regH&&pl)regH=(pl.batches||[]).map(b=>`<div class="bc">${ring(null,"#cbd0d6",70)}<div class="bi"><h4>${esc(b.name)} <i>plan</i></h4><small>${planPeriod(b)}</small><div class="tg">${tile(nf(b.siswa),"Plan siswa","#2f8f5b")}${tile(nf(b.kelas),"Plan kelas","#f5a800")}</div></div></div>`).join("");
+ if(!regH)regH='<p class="nd">Belum ada data reguler.</p>';
+ const binH=bin?`<div class="sc"><h3>Bintalsik${bin.lokasi?" · "+esc(bin.lokasi):""}</h3><div class="tg4">${tile(nf(bin.seleksi),"Seleksi","#f5a800")}${tile(nf(bin.psikotes),"Psikotes","#f5a800")}${tile(nf(bin.interview),"Interview","#f5a800")}${tile(nf(bin.mcu),"MCU","#2f8f5b")}</div></div>`:"";
+ const csrH=csr&&(csr.program||csr.sekolah||csr.peserta)?`<div class="sc"><h3>Program CSR</h3><div class="tg">${tile(nf(csr.program),"Program","#2f8f5b")}${tile(nf(csr.sekolah),"Sekolah / PT","#3f6fb5")}${tile(nf(csr.peserta),"Peserta","#f5a800")}</div></div>`:"";
+ const fU=k?k.fasusUsed:0,fP=pl?pl.fasus:(k?k.fasusPlan:0),cu=k?k.customers.length:0,cP=pl?pl.cust:0,fo=pc(fU,fP);
+ const pic=(r&&r.pic)||(pl&&pl.pic)||"—",ini=esc(String(pic).trim().charAt(0).toUpperCase()||"?");
+ const hb=r?(tot>0?pTot:null):null;
+ return`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>UTSchool_${esc(lp.name.replace(/\W+/g,"_"))}_${S.year}</title><style>
+@page{size:A4 landscape;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--ink:#15191e;--mu:#5b6670;--soft:#f2f4f6;--y:#f5a800;--b:#3f6fb5;--g:#2f8f5b}
+body{margin:0;font:11.5px/1.35 'Manrope','Segoe UI',Arial,sans-serif;color:var(--ink)}
+.pg{height:192mm;display:flex;flex-direction:column;gap:11px}
+.hero{position:relative;overflow:hidden;border-radius:26px;color:#fff;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:radial-gradient(circle at 100% 0,#f5a800 0 95px,transparent 96px),radial-gradient(circle at 12% 130%,#3f6fb566 0,transparent 55%),linear-gradient(135deg,#1d252d,#0f1317)}
+.hero small.e{color:var(--y);font-weight:800;letter-spacing:.14em;font-size:10px}
+.hero h1{font:800 38px/1.05 'Bricolage Grotesque','Segoe UI',Arial,sans-serif;letter-spacing:-1.2px;margin:5px 0 9px}
+.chp{display:flex;gap:6px;flex-wrap:wrap}.chp span{background:#ffffff1c;border-radius:99px;padding:3px 12px;font-weight:700;font-size:10.5px}
+.hero .rg{--s:92px;margin-right:34px}.hero .rg::before{background:#1b2229}.hero .rg b{color:#fff;font-size:22px}
+.hc{text-align:center}.hc small{display:block;margin-top:5px;color:#aab4be;font-weight:700;font-size:10px;margin-right:34px}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;flex:1;min-height:0}
+.card{border-radius:22px;background:#fff;box-shadow:0 0 0 1px #e3e8ee;padding:16px 18px;position:relative;overflow:hidden}
+.card.k{box-shadow:inset 0 5px 0 var(--y),0 0 0 1px #e3e8ee;background:linear-gradient(180deg,#fff4d6,#fff 110px)}
+.card.i{box-shadow:inset 0 5px 0 var(--g),0 0 0 1px #e3e8ee;background:linear-gradient(180deg,#e0f2e8,#fff 110px)}
+.lbl{display:inline-block;border-radius:99px;padding:4px 16px;font:800 12px 'Bricolage Grotesque','Segoe UI',Arial,sans-serif;letter-spacing:.06em;margin:4px 0 8px}
+.k .lbl{background:var(--y);color:var(--ink)}.i .lbl{background:var(--g);color:#fff}
+h3{font:800 11px 'Manrope',Arial,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);margin:9px 0 5px}
+h4{font:700 13px 'Bricolage Grotesque','Segoe UI',Arial,sans-serif;margin:0}h4 i{font:700 9px Arial;background:var(--soft);border-radius:9px;padding:1px 7px;color:var(--mu);font-style:normal}
+h5{margin:0 0 4px;font-size:11px;font-weight:800;color:var(--mu)}
+.fn{margin:3px 0 7px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.fb{display:flex;align-items:baseline;gap:8px;border-radius:11px;padding:5px 13px;color:var(--ink)}
+.fb span{flex:1;font-weight:700;font-size:11px}.fb b{font:800 15px 'Bricolage Grotesque',Arial,sans-serif}.fb em{font-style:normal;font-size:9.5px;font-weight:800;opacity:.75;min-width:52px;text-align:right}
+.k0{background:#fbd774}.k1{background:#f5b93a}.k2{background:#e39a12;color:#fff}.k3{background:#b87400;color:#fff}
+.bc{display:flex;gap:13px;align-items:center;background:#fff;border-radius:16px;padding:9px 12px;margin-bottom:6px;box-shadow:0 0 0 1px #eef1f5}
+.bi{flex:1;min-width:0}.bi small{color:var(--mu);font-weight:600;font-size:10.5px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:5px}.tg4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tl{border-radius:11px;padding:6px 9px;background:#f4f6f8;background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
+.tl b{display:block;font:800 17px/1 'Bricolage Grotesque',Arial,sans-serif;color:color-mix(in srgb,var(--c) 60%,#10151a)}.tl span{display:block;margin-top:3px;font-size:9.5px;font-weight:700;color:var(--mu)}
+.rg{--s:64px;position:relative;flex:none;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#e4e9ee 0)}
+.rg::before{content:"";position:absolute;inset:calc(var(--s)*.13);border-radius:50%;background:#fff}.rg b{position:relative;font:800 calc(var(--s)*.24) 'Bricolage Grotesque',Arial,sans-serif}
+.nd{color:#8d99a5;margin:2px 0 6px;background:var(--soft);border-radius:11px;padding:8px 12px;border:1px dashed #cfd6dd}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ib{border-radius:16px;padding:10px 13px;background:#fff;box-shadow:0 0 0 1px #e3e8ee}.ib small{display:block;color:var(--mu);font-weight:700;font-size:10px}.ib b{display:block;margin-top:2px;font:800 19px/1.1 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:-.5px}
+.ib.m{background:#e6eefb;box-shadow:none}.ib.m b{color:#2c4f86}.ib.d{background:#ebe8f8;box-shadow:none}.ib.d b{color:#4b3f94}
+.ib.t{background:#fdf0cf;box-shadow:none}.ib.t b{color:#7a5600}
+.ib.a{grid-column:1/-1;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;box-shadow:none;padding:12px 16px}
+.ib.a small{color:#aab4be}.ib.a b{color:var(--y);font-size:26px}.ib.a .rg::before{background:var(--ink)}.ib.a .rg b{color:#fff;font-size:13px}
+.bar{height:10px;border-radius:99px;background:#e4e8ec;overflow:hidden;margin:10px 0 3px}.bar i{display:block;height:100%;border-radius:99px}
+.cap{margin:0;font-size:10.5px;font-weight:700;color:var(--mu)}
+.oth{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.oc{display:flex;align-items:center;gap:11px;background:var(--soft);border-radius:16px;padding:9px 12px}.oc b{display:block;font:800 18px/1 'Bricolage Grotesque',Arial,sans-serif}.oc small{display:block;color:var(--mu);font-weight:700;font-size:9.5px;margin-top:2px}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ft small{color:#8d99a5;font-size:9.5px}
+.pic{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:5px 20px 5px 6px}
+.pic i{width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font:800 15px 'Bricolage Grotesque',Arial,sans-serif;font-style:normal}
+.pic small{display:block;color:#aab4be;font-size:9px;font-weight:700}.pic b{font:700 14px 'Bricolage Grotesque',Arial,sans-serif}
+</style></head><body><div class="pg">
+<div class="hero"><div><small class="e">UT SCHOOL · KONSOLIDASI ${S.year}</small><h1>${esc(lp.name)}</h1><div class="chp"><span>${esc(lp.region)}</span>${lp.area?`<span>${areaLbl(lp.area)}</span>`:""}<span>${r?"Data laporan "+esc(per):"Belum ada laporan"}</span></div></div>
+<div class="hc">${ring(hb,hb==null?"#cbd0d6":band(hb),92)}<small>Capaian income</small></div></div>
+<div class="cols">
+<section class="card k"><span class="lbl">KESISWAAN</span>${rekH}${binH}<div class="sc"><h3>Regular</h3>${regH}</div>${csrH}</section>
+<section class="card i"><span class="lbl">INCOME</span>
+ <div class="inc"><div class="ib m"><small>Plan Mandatory (HO)</small><b>${rp(mand)}</b></div><div class="ib d"><small>Plan Mandiri (LP)</small><b>${mdi>0?rp(mdi):"—"}</b></div><div class="ib t"><small>Total Plan</small><b>${rp(tot)}</b></div><div class="ib" style="background:var(--soft);box-shadow:none"><small>Gap</small><b>${r&&tot>0?rp(tot-act):"—"}</b></div>
+ <div class="ib a"><div><small>Actual YTD s.d. ${esc(per)}</small><b>${r?rp(act):"Belum lapor"}</b></div></div></div>
+ ${r&&tot>0?`<div class="bar"><i style="width:${cl(pTot)}%;background:${band(pTot)}"></i></div><p class="cap">${fp(pTot)} dari total plan${mand>0&&mdi>0?" · "+fp(pMan)+" dari Mandatory saja":""}</p>`:""}
+ <h3>Lainnya</h3><div class="oth"><div class="oc">${ring(cP?pc(cu,cP):null,"#7b61c9",46)}<div><b>${nf(cu)}${cP?" / "+nf(cP):""}</b><small>New customer / project</small></div></div><div class="oc">${ring(fP?fo:null,"#2f8f5b",46)}<div><b>${nf(fU)}${fP?" / "+nf(fP):""}</b><small>Fasus NT UTS terpakai</small></div></div></div>
+</section></div>
+<div class="ft"><small>Dibuat ${esc(new Date().toLocaleString("id-ID"))} · Yayasan Karya Bakti United Tractors</small><div class="pic"><i>${ini}</i><div><small>Nama PIC</small><b>${esc(pic)}</b></div></div></div>
+</div></body></html>`;
+}
+function exportLPPdf(id){
+ let html;try{html=lpPdfHtml(id)}catch(e){toast("Gagal menyusun PDF: "+e.message,"err");return}
+ if(!html){toast("Learning Point tidak ditemukan.","err");return}
+ const old=document.title,lp=LPS.find(l=>l.id===id);
+ try{
+  const f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+  const d=f.contentWindow.document;d.open();d.write(html);d.close();
+  setTimeout(()=>{try{document.title="UTSchool_"+lp.name.replace(/\W+/g,"_")+"_"+S.year;f.contentWindow.focus();f.contentWindow.print()}finally{setTimeout(()=>{document.title=old;f.remove()},1500)}},350);
+  toast("Pilih “Simpan sebagai PDF” pada jendela cetak.","ok");
+ }catch(e){toast("Gagal membuka jendela cetak: "+e.message,"err")}
+}
+const pdfBtn=id=>`<button class="btn-s" type="button" onclick="exportLPPdf('${id}')" title="Extract PDF ${esc((LPS.find(l=>l.id===id)||{}).name||"")}">⬇ PDF</button>`;
 
 /* ============ DETAIL LP (drawer + peta) ============ */
 let lpMapI=null;
@@ -2346,13 +2446,13 @@ function closeLP(){if(lpMapI){try{lpMapI.remove()}catch(e){}lpMapI=null}const d=
 function planBox(id){
  const pl=planOf(id);
  if(!pl)return`<div class="sbox"><h4>Plan ${S.year}</h4><div class="empty">Belum ada Plan ${S.year} untuk LP ini. HO dapat mengunggahnya di menu Plan.</div></div>`;
- return`<div class="sbox"><h4>Plan ${S.year} (benchmark)</h4><div class="chips" style="margin-bottom:8px">${chip(rp(pl.mandatory),"Mandatory (HO) / tahun","#3f6fb5")}${chip(pl.secondary>0?rp(pl.secondary):"—","Sekunder (LP) / tahun","#0f8b8d")}${chip(nf(sum(pl.batches,b=>b.siswa)),"Plan siswa","#2f8f5b")}${chip(pl.fasus,"Fasus","#7b61c9")}${chip(pl.cust,"Target customer","#f5a800")}</div>${pl.batches.length?tbl(["Batch","Periode","Kelas","Plan siswa"],pl.batches.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${planPeriod(b)}</td><td>${b.kelas}</td><td>${b.siswa}</td></tr>`)):""}</div>`;
+ return`<div class="sbox"><h4>Plan ${S.year} (benchmark)</h4><div class="chips" style="margin-bottom:8px">${chip(rp((pl.mandatory||0)+(pl.secondary||0)),"Total Plan / tahun","#0f8b8d")}${chip(rp(pl.mandatory),"Mandatory (HO) / tahun","#3f6fb5")}${chip(pl.secondary>0?rp(pl.secondary):"—","Mandiri (LP) / tahun","#0f8b8d")}${chip(nf(sum(pl.batches,b=>b.siswa)),"Plan siswa","#2f8f5b")}${chip(pl.fasus,"Fasus","#7b61c9")}${chip(pl.cust,"Target customer","#f5a800")}</div>${pl.batches.length?tbl(["Batch","Periode","Kelas","Plan siswa"],pl.batches.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${planPeriod(b)}</td><td>${b.kelas}</td><td>${b.siswa}</td></tr>`)):""}</div>`;
 }
 function openLP(id){
  closeModal();closeLP();
  const{lp,m,r,body}=lpBody(id),col=REG_COL[lp.region]||"#64748b",ll=lp.ll,bc=m.achv==null?"#64748b":band(m.achv);
  const tiles=r?`<div class="kt"><div><b>${cmp()?fp(m.achv):rs(pv(m))}</b><small>${cmp()?"Capaian income":PA_LABEL[S.pa]+" income"}</small></div><div><b>${rp(showA()?m.actual:m.plan)}</b><small>Income ${showA()?"actual (YTD)":"plan (tahunan)"}</small></div><div><b>${cmp()?m.siswa+" / "+m.sPlan:S.pa==="plan"?m.sPlan:m.siswa}</b><small>Siswa reguler</small></div><div><b>${m.cust}</b><small>Customer / project baru</small></div></div>`:"";
- $("lpDrawer").innerHTML=`<div class="dov" onclick="closeLP()"></div><aside class="dwr" role="dialog" aria-label="Detail ${esc(lp.name)}"><div class="dwh"><div style="display:flex;justify-content:space-between;gap:10px"><div><span class="bdg" style="background:${col}22;color:${col}">${esc(lp.region)}</span><span class="bdg">${lp.coord?"Koordinator "+esc(lp.coord):"Langsung ke HO"}</span>${stPill(m.status)}<h2>${esc(lp.name)}</h2><small>${lp.id} · ${r&&!r.virtual?"data laporan "+MONTHS[r.month-1]+" "+S.year+(r.pic?" · PIC "+esc(r.pic):""):"belum ada laporan "+S.year}</small></div><button class="xbtn" style="align-self:flex-start" onclick="closeLP()">Tutup ✕</button></div></div>
+ $("lpDrawer").innerHTML=`<div class="dov" onclick="closeLP()"></div><aside class="dwr" role="dialog" aria-label="Detail ${esc(lp.name)}"><div class="dwh"><div style="display:flex;justify-content:space-between;gap:10px"><div><span class="bdg" style="background:${col}22;color:${col}">${esc(lp.region)}</span><span class="bdg">${lp.coord?"Koordinator "+esc(lp.coord):"Langsung ke HO"}</span>${stPill(m.status)}<h2>${esc(lp.name)}</h2><small>${lp.id} · ${r&&!r.virtual?"data laporan "+MONTHS[r.month-1]+" "+S.year+(r.pic?" · PIC "+esc(r.pic):""):"belum ada laporan "+S.year}</small></div><div style="align-self:flex-start;display:flex;gap:8px"><button class="xbtn" onclick="exportLPPdf('${id}')">⬇ Extract PDF</button><button class="xbtn" onclick="closeLP()">Tutup ✕</button></div></div></div>
  <div class="dwb"><div class="mcap"><span>📍 Lokasi perkiraan (pusat kota)</span><a href="https://www.google.com/maps/search/?api=1&amp;query=${ll[0]},${ll[1]}" target="_blank" rel="noopener">Buka di Google Maps ↗</a></div><div id="lpMap" class="lmap"></div>${tiles}${planBox(id)}${body}</div></aside>`;
  if(typeof L!=="undefined"){
   const mp=lpMapI=L.map("lpMap",{scrollWheelZoom:false}).setView(ll,9);
@@ -2511,7 +2611,7 @@ const mfRek=(b={})=>`<div class="mf-row" data-k="rek">${mfTxt("Batch","c-name",b
 const mfReg=(b={})=>`<div class="mf-row" data-k="reg">${mfTxt("Batch","c-name",b.name,"Reguler Batch 39")}${mfNum("Kelas","c-kelas",b.kelas)}${mfNum("Plan siswa (opsional)","c-plan",b.siswaPlan)}${mfNum("Siswa","c-siswa",b.siswa)}${mfNum("Lokasi OJT","c-ojt",b.ojt)}${mfX}</div>`;
 const mfCust=(c={})=>`<div class="mf-row" data-k="cust">${mfTxt("Nama customer / project","c-name",c.name,"PT …")}${mfSel("Jenis","c-type",[["New Customer","New Customer"],["New Project","New Project"]],c.type)}${mfX}</div>`;
 const mfAset=(a={})=>`<div class="mf-row" data-k="aset">${mfTxt("Nama aset","c-name",a.name,"mis. Battery Hidrometer (LVA)")}${mfSel("Kondisi","c-cond",[["Baik","Baik"],["Rusak","Rusak"]],a.cond)}${mfX}</div>`;
-const mpBat=(b={})=>`<div class="mf-row" data-k="bat">${mfTxt("Batch","c-name",b.name,"Batch 40")}${mfTxt("Mulai","c-start",b.start,"","type=\"month\"")}${mfTxt("Selesai (kosong = berjalan)","c-end",b.end,"","type=\"month\"")}${mfNum("Kelas","c-kelas",b.kelas)}${mfNum("Plan siswa","c-siswa",b.siswa)}${mfNum("Plan seleksi","c-sel",b.seleksi)}${mfNum("Plan lolos MCU","c-mcu",b.mcu)}${mfX}</div>`;
+const mpBat=(b={})=>`<div class="mf-row" data-k="bat">${mfTxt("Batch","c-name",b.name,"Batch 40")}${mfTxt("Mulai","c-start",b.start,"","type=\"month\"")}${mfTxt("Selesai (kosong = berjalan)","c-end",b.end,"","type=\"month\"")}${mfNum("Kelas","c-kelas",b.kelas)}${mfNum("Plan siswa","c-siswa",b.siswa)}${mfNum("Plan seleksi","c-sel",b.seleksi)}${mfNum("Plan psikotes","c-psi",b.psikotes)}${mfNum("Plan interview","c-itv",b.interview)}${mfNum("Plan lolos MCU","c-mcu",b.mcu)}${mfX}</div>`;
 function mfAdd(k){
  const M={rek:["mfRek",mfRek],reg:["mfReg",mfReg],cust:["mfCust",mfCust],aset:["mfAset",mfAset],bat:["mpBat",mpBat]},c=$(M[k][0]);
  if(c.children.length>=MFMAX[k]){toast("Maksimal "+MFMAX[k]+" baris.","err");return}
@@ -2613,15 +2713,15 @@ function mpHtml(d){
   <div id="mfHint" class="mf-hint"></div>
   ${mfSec("PENGATURAN LEARNING POINT","Area dipakai oleh filter Area di dashboard. Perubahan area tersimpan lewat tombol di bawah atau saat Simpan plan.",`<div class="mf-g"><div class="mf-f"><label>Area</label><select class="mp-area">${[""].concat(AREAS).map(a=>`<option value="${a}" ${((LPS.find(l=>l.id===d.lp)||{}).area||"")===a?"selected":""}>${areaLbl(a)}</option>`).join("")}</select></div><div class="mf-f"><label>&nbsp;</label><button type="button" class="bt w" onclick="mpSaveArea()">Simpan area</button></div><div class="mf-f"><label>&nbsp;</label><button type="button" class="bt dng" onclick="delLP()">Hapus Learning Point</button></div></div>`)}
   <div id="mpAlloc" class="mp-alloc none"></div>
-  ${mfSec("TARGET","Rupiah penuh; boleh ditulis 1.500.000.000. Mandatory = target yang ditetapkan HO untuk LP ini. Sekunder = target yang disusun LP sendiri.",`<div class="mf-g">${mfNum("Target Mandatory / tahun (Rp) · HO","inc-d",d.mandatory,"wajib")}${mfNum("Target Sekunder / tahun (Rp) · LP","sec-d",d.secondary,"opsional")}${mfNum("Target customer / project baru","cust-t",d.cust)}${mfNum("Plan Fasus NT UTS","fasus-t",d.fasus)}</div>`)}
-  ${mfSec("TARGET INCOME PER BULAN (opsional)","Bukan kumulatif. Kosongkan semua = target tahunan dibagi sesuai pola bulanan Plan Utama (rata 12 bulan bila pola belum diatur).",`<details class="mm-det" ${hasM||hasS?"open":""}><summary>Isi target per bulan</summary><div class="mm-btns"><button type="button" class="btn-s" onclick="mpSplit()">Bagi dari target tahunan (ikuti pola bulanan)</button><button type="button" class="btn-s" onclick="mpClearMon()">Kosongkan</button><span id="mmSum" class="desc" style="margin:0"></span></div><div class="sectt">Mandatory (HO)</div><div class="mf-g">${MONTHS.map((n,i)=>mfNum(n,"mm-d",mm[i]||"","")).join("")}</div><div class="sectt">Sekunder (LP)</div><div class="mf-g">${MONTHS.map((n,i)=>mfNum(n,"mm-s",ms[i]||"","")).join("")}</div></details>`)}
+  ${mfSec("TARGET","Rupiah penuh; boleh ditulis 1.500.000.000. Mandatory = target yang ditetapkan HO untuk LP ini. Mandiri = target yang disusun LP sendiri.",`<div class="mf-g">${mfNum("Target Mandatory / tahun (Rp) · HO","inc-d",d.mandatory,"wajib")}${mfNum("Target Mandiri / tahun (Rp) · LP","sec-d",d.secondary,"opsional")}${mfNum("Target customer / project baru","cust-t",d.cust)}${mfNum("Plan Fasus NT UTS","fasus-t",d.fasus)}</div>`)}
+  ${mfSec("TARGET INCOME PER BULAN (opsional)","Bukan kumulatif. Kosongkan semua = target tahunan dibagi sesuai pola bulanan Plan Utama (rata 12 bulan bila pola belum diatur).",`<details class="mm-det" ${hasM||hasS?"open":""}><summary>Isi target per bulan</summary><div class="mm-btns"><button type="button" class="btn-s" onclick="mpSplit()">Bagi dari target tahunan (ikuti pola bulanan)</button><button type="button" class="btn-s" onclick="mpClearMon()">Kosongkan</button><span id="mmSum" class="desc" style="margin:0"></span></div><div class="sectt">Mandatory (HO)</div><div class="mf-g">${MONTHS.map((n,i)=>mfNum(n,"mm-d",mm[i]||"","")).join("")}</div><div class="sectt">Mandiri (LP)</div><div class="mf-g">${MONTHS.map((n,i)=>mfNum(n,"mm-s",ms[i]||"","")).join("")}</div></details>`)}
   ${mfSec("BATCH &amp; PERIODE PELATIHAN","Periode batch boleh melewati pergantian tahun. Kosongkan &quot;Selesai&quot; bila batch masih berjalan.",`<div id="mpBat" class="mf-list">${bats.map(mpBat).join("")}</div><button type="button" class="bt w" onclick="mfAdd('bat')">+ Tambah batch</button>`)}
   ${mfFoot("Simpan plan")}</form>`;
 }
 function mpSum(){
  const el=$("mmSum");if(!el)return;const tot=c=>[...document.querySelectorAll("#mfForm ."+c)].reduce((t,e)=>{const v=parseNum(mfRaw(e));return t+(v==null||isNaN(v)?0:v)},0),
   a=tot("mm-d"),b=tot("mm-s"),ann=parseNum(mfRaw(mfQ(".inc-d")))||0,as=parseNum(mfRaw(mfQ(".sec-d")))||0,tx=(t,n,l)=>t?l+" "+rp(t)+(n?(Math.abs(t-n)>n*.01?" (≠ tahunan)":" (= tahunan)"):""):"";
- el.textContent=[tx(a,ann,"Mandatory bulanan:"),tx(b,as,"Sekunder bulanan:")].filter(Boolean).join(" · ");
+ el.textContent=[tx(a,ann,"Mandatory bulanan:"),tx(b,as,"Mandiri bulanan:")].filter(Boolean).join(" · ");
 }
 function mpSplit(){
  const a=parseNum(mfRaw(mfQ(".inc-d"))),b=parseNum(mfRaw(mfQ(".sec-d")));
@@ -2647,15 +2747,16 @@ function mpCollect(){
  if(!LPS.some(l=>l.id===lp))R.errors.push("Pilih Learning Point.");
  if(year==null||isNaN(year)||year<2000||year>2100||Math.floor(year)!==year)R.errors.push("Tahun plan tidak valid.");
  const incEl=q(".inc-d");let incTot=0;if(raw(incEl)===""){R.errors.push("Target income tahunan wajib diisi (isi 0 jika tidak ada).")}else incTot=N(incEl,"Target income tahunan");
- const secEl=q(".sec-d"),sec=N(secEl,"Target sekunder");
+ const secEl=q(".sec-d"),sec=N(secEl,"Target mandiri");
  const mon=(cls,ann,lbl)=>{const els=qa("."+cls);if(!els.some(e=>raw(e)!==""))return null;const a=els.map((e,i)=>N(e,"Target bulanan "+lbl+" "+MON[i])),t=a.reduce((p,c)=>p+c,0);if(ann>0&&Math.abs(t-ann)>ann*.01)R.warnings.push("Target bulanan "+lbl+" berjumlah "+rp(t)+", berbeda dengan target tahunan "+rp(ann)+". Dashboard memakai target bulanan.");return a};
- const mT=mon("mm-d",incTot,"Mandatory"),mS=mon("mm-s",sec,"Sekunder");
- const batches=[];qa('[data-k="bat"]').forEach((r,i)=>{if(!["c-name","c-start","c-end","c-kelas","c-siswa","c-sel","c-mcu"].some(c=>raw(q("."+c,r))!==""))return;
+ const mT=mon("mm-d",incTot,"Mandatory"),mS=mon("mm-s",sec,"Mandiri");
+ const batches=[];qa('[data-k="bat"]').forEach((r,i)=>{if(!["c-name","c-start","c-end","c-kelas","c-siswa","c-sel","c-psi","c-itv","c-mcu"].some(c=>raw(q("."+c,r))!==""))return;
   const L="Batch "+(i+1),nm=raw(q(".c-name",r)),st=raw(q(".c-start",r)),en=raw(q(".c-end",r));if(!nm)R.errors.push(L+": nama batch kosong.");
   if(!st)R.warnings.push(L+" ("+nm+"): periode mulai kosong.");
   if(st&&en&&en<st)R.errors.push(L+" ("+nm+"): periode selesai sebelum periode mulai.");
   if(year&&st&&(st>year+"-12"||(en&&en<year+"-01")))R.warnings.push(L+" ("+nm+"): periode tidak beririsan dengan tahun plan "+year+".");
-  batches.push({name:nm||"Batch",start:st,end:en,kelas:N(q(".c-kelas",r),L+" kelas"),siswa:N(q(".c-siswa",r),L+" plan siswa"),seleksi:N(q(".c-sel",r),L+" plan seleksi"),mcu:N(q(".c-mcu",r),L+" plan MCU")})});
+  batches.push({name:nm||"Batch",start:st,end:en,kelas:N(q(".c-kelas",r),L+" kelas"),siswa:N(q(".c-siswa",r),L+" plan siswa"),seleksi:N(q(".c-sel",r),L+" plan seleksi"),psikotes:N(q(".c-psi",r),L+" plan psikotes"),interview:N(q(".c-itv",r),L+" plan interview"),mcu:N(q(".c-mcu",r),L+" plan MCU")});
+  const bb=batches[batches.length-1];[["psikotes","seleksi"],["interview","psikotes"],["mcu","interview"]].forEach(([a,b])=>{if(bb[a]>bb[b]&&bb[b]>0)R.warnings.push(L+" ("+nm+"): plan "+a+" ("+bb[a]+") lebih besar dari plan "+b+" ("+bb[b]+")")})});
  if(!batches.length)R.warnings.push("Tidak ada batch pada plan ini.");
  const cust=N(q(".cust-t"),"Target customer"),fasus=N(q(".fasus-t"),"Plan Fasus");
  if(!R.errors.length)R.plan={lp,year,pic:raw(q(".mp-pic")),mandiri:0,mandatory:incTot,m_mandiri:null,m_mandatory:mT,secondary:sec,m_secondary:mS,cust,fasus,batches};
