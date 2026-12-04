@@ -620,6 +620,10 @@ svg.lc{display:block;overflow:visible}
 @media(max-width:900px){.ast-sum{grid-template-columns:1fr 1fr}.ast-box.ringb{grid-column:1/-1}}
 
 /* ================= REDESIGN v7 · aksen warna terkendali ================= */
+.phint{font-size:12px;font-weight:600;color:#667085}.mapbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#mcard.mp-theme .tw{max-height:none;height:auto;flex:none;overflow-x:auto;overflow-y:hidden}
+#mcard.mp-theme .t th,#mcard.mp-theme .mt th{position:static}
+#mcard.mp-theme .mt tfoot td{position:static}
 .late{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:#fdf0cf;color:#7a5600;font-size:12px;font-weight:700}
 /* kartu pilar: garis warna di atas + label berwarna */
 .pillars>*:nth-child(1){--pc:#f5a800}.pillars>*:nth-child(2){--pc:#3f6fb5}.pillars>*:nth-child(3){--pc:#2f8f5b}
@@ -1084,7 +1088,7 @@ tr.ho-row td{background:#eaf4f8}
   <div id="view-dashboard" class="view on">
    <div class="grid">
     <div class="kpis" id="kpis"></div>
-    <div class="card c3 mapcard"><div class="hd">Peta Sebaran Learning Point <small id="mapNote"></small></div><div id="lokMap"></div></div>
+    <div class="card c3 mapcard"><div class="hd">Peta Sebaran Learning Point <small id="mapNote"></small></div><div class="mapbar"><span class="phint">Warna lingkaran:</span><div class="seg" id="mapModeSeg"></div></div><div id="lokMap"></div></div>
     <div class="card c1"><div class="hd">Perlu Perhatian</div>
      <div class="tog"><button id="tgLow" class="on" onclick="setAttn('low')">Capaian rendah</button><button id="tgAsset" onclick="setAttn('asset')">Aset rusak</button></div>
      <div id="attn"></div></div>
@@ -1125,7 +1129,7 @@ const PA_LABEL={both:"Plan vs Actual",plan:"Plan",actual:"Actual"};
 const MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const MON=MONTHS.map(m=>m.slice(0,3));
 const REGIONS=["Sumatera","Jawa","NTB","Kalimantan","Sulawesi","Papua & Maluku"];
-const AREAS=["I","II","III","HO"],areaLbl=a=>a?(a==="HO"?"HO":"Area "+a):"Belum diatur";
+const AREAS=["I","II","III","HO"],AREA_ORD=["HO","I","II","III",""],areaLbl=a=>a?(a==="HO"?"HO":"Area "+a):"Belum diatur";
 const AREA_DEMO={"Jakarta":"HO","Tanjung Enim":"I","Pekanbaru":"I","Palembang":"I","Lampung":"I","Medan":"I","Makassar":"II","Manado":"II","Sorong":"II","Jayapura":"II","Semarang":"II","Surabaya":"II","Timika":"II","Samarinda":"III","Tanjung Redeb":"III","Banjarmasin":"III","Tanjung":"III","Sangatta":"III","Balikpapan":"III","Satui":"III","Batukajang":"III","Muaralawa":"III"};
 const REG_COL={Sumatera:"#3f6fb5",Jawa:"#f97316",NTB:"#7b61c9",Kalimantan:"#14b8a6",Sulawesi:"#ec4899","Papua & Maluku":"#64748b"};
 const REGION_CENTER={Sumatera:[-0.5,102],Jawa:[-7.3,110],NTB:[-8.6,116.8],Kalimantan:[-1.5,116],Sulawesi:[-2.5,121],"Papua & Maluku":[-3.5,136]};
@@ -1183,7 +1187,7 @@ function genDemo(year){year=year||CONFIG.YEAR;if(year>CONFIG.YEAR)return {};cons
 }
 
 /* ============ STATE & HELPERS ============ */
-const S={view:"dashboard",year:CONFIG.YEAR,batch:"all",month:CONFIG.LAST_DUE_MONTH,region:"all",coord:"all",area:"all",q:"",sort:"achv_desc",rank:"achv_asc",attn:"low",heat:"region",aq:"",ac:"all",pa:"both"};
+const S={view:"dashboard",year:CONFIG.YEAR,batch:"all",month:CONFIG.LAST_DUE_MONTH,pmA:"ytd",pmP:"all",rFrom:1,rTo:12,mapColor:"batch",region:"all",coord:"all",area:"all",q:"",sort:"achv_desc",rank:"achv_asc",attn:"low",heat:"region",aq:"",ac:"all",pa:"both"};
 /* ---- Filter tahunan ----
    Laporan bersifat YTD per tahun kalender: tiap laporan dimiliki satu tahun (kolom year) dan kumulatifnya mulai dari nol tiap Januari.
    Maka data tahun terpilih = hanya laporan bertahun itu; batch/program yang berlanjut lintas tahun muncul di tiap tahun ia dilaporkan, tanpa dihitung ganda. */
@@ -1402,7 +1406,7 @@ function foldIncome(reps,plans){
 /* Plan = target TAHUNAN apa adanya (tidak dibagi per bulan). Parameter m dipertahankan agar pemanggil lama tetap jalan. */
 function planYTD(p,kind,m){return p[kind]||0}
 function bPlan(id,b){const pl=planOf(id);if(!pl)return b.siswaPlan||0;const k=batchKey(b.name),m=pl.batches.find(x=>batchKey(x.name)===k);return m?m.siswa:0}
-function pInc(id,x){const pl=planOf(id);return pl?planYTD(pl,"mandiri",x.month)+planYTD(pl,"mandatory",x.month):x.kipl.mandiri.plan+x.kipl.mandatory.plan}
+function pInc(id,x){const pl=planOf(id);return pl?planYTD(pl,"mandiri",x.month)+planYTD(pl,"mandatory",x.month)+(S.view==="achv"?0:(Number(pl.secondary)||0)):x.kipl.mandiri.plan+x.kipl.mandatory.plan}
 function yearList(){
  const ys=[CONFIG.YEAR,new Date().getFullYear(),S.year,...YEARS,...Object.keys(YR).map(Number)].filter(y=>y>=2000&&y<=2100);
  const lo=Math.max(2000,Math.min(...ys)-1),hi=Math.min(2100,Math.max(...ys)+1),out=[];
@@ -1494,7 +1498,7 @@ function latest(id,m){for(let k=m;k>=1;k--){const r=REP[id+"|"+k];if(r&&r.status
 function latestAssetRep(id,m){for(let k=m;k>=1;k--){const r=REP[id+"|"+k];if(r&&(r.status==="submitted"||(r.assets&&r.assets.length)))return r}return null}
 /* Laporan "virtual" untuk LP yang baru punya Plan (belum ada laporan bulanan); hanya dipakai di mode Plan saja, tidak pernah disimpan. */
 function planOnlyRep(pl,m){return{virtual:true,month:m,pic:pl.pic||"",kesiswaan:{batches:[],bintalsik:null},akademik:{batches:(pl.batches||[]).map(b=>({name:b.name,kelas:b.kelas,siswaPlan:b.siswa,siswa:0,ojt:0})),csr:{program:0,sekolah:0,peserta:0}},kipl:{mandiri:{plan:0,actual:0},mandatory:{plan:0,actual:0},customers:[],fasusPlan:pl.fasus,fasusUsed:0},assets:[]}}
-function metrics(lp,m=S.month){
+function metrics0(lp,m=S.month){
  let r=latest(lp.id,m),nb=0,bm=null;
  if(!r&&S.pa==="plan"){const p0=planOf(lp.id);if(p0)r=planOnlyRep(p0,m)}   // mode "Plan saja": LP yang baru punya plan (belum ada laporan) tetap tampil
  const stale=!!(r&&r.month<m);
@@ -1518,6 +1522,89 @@ function metrics(lp,m=S.month){
  o.cust=k.customers.length;o.fU=k.fasusUsed;o.fP=pl?pl.fasus:k.fasusPlan;o.cP=pl?pl.cust:0
  return o;
 }
+
+/* ============ PERIODE DASHBOARD (v2) ============
+   Data Actual / Plan vs Actual : "Bulan" (hanya bulan itu) atau "YTD" (kumulatif Januari s.d. bulan itu).
+   Data Plan saja               : "Bulan", "Semua bulan" (setahun penuh) atau "Rentang" (dari bulan A s.d. bulan B).
+   Berlaku hanya di Dashboard Overview; view lain (Ringkasan, Aset, Achievement, ...) tetap memakai metrics0 seperti semula. */
+const dashOn=()=>S.view==="dashboard";
+function perSpec(){
+ if(S.pa==="plan"){
+  if(S.pmP==="month")return{k:"month",a:S.month,b:S.month};
+  if(S.pmP==="range"){const a=Math.min(S.rFrom,S.rTo),b=Math.max(S.rFrom,S.rTo);return{k:"range",a,b}}
+  return{k:"all",a:1,b:12};
+ }
+ return S.pmA==="month"?{k:"month",a:S.month,b:S.month}:{k:"ytd",a:1,b:S.month};
+}
+const monthsTxt=(a,b)=>a===b?MONTHS[a-1]:MON[a-1]+" – "+MON[b-1];
+function perShort(){if(!dashOn())return"YTD";const sp=perSpec();return sp.k==="ytd"?"YTD":sp.k==="all"?"tahunan":sp.k==="month"?MONTHS[sp.a-1]:MON[sp.a-1]+"–"+MON[sp.b-1]}
+function perLong(){
+ if(!dashOn())return S.pa==="plan"?"Target setahun penuh "+S.year:"Kumulatif s.d. "+MONTHS[S.month-1]+" "+S.year;
+ const sp=perSpec(),y=S.year;
+ if(S.pa==="plan")return sp.k==="all"?"Target setahun penuh "+y:sp.k==="month"?"Target bulan "+MONTHS[sp.a-1]+" "+y:"Target "+monthsTxt(sp.a,sp.b)+" "+y;
+ return sp.k==="month"?"Hanya bulan "+MONTHS[sp.a-1]+" "+y+" (kenaikan dari bulan sebelumnya)":"Kumulatif Jan – "+MON[sp.b-1]+" "+y;
+}
+function perTitle(){
+ if(!dashOn())return"s.d. "+MONTHS[S.month-1]+" "+S.year;
+ const sp=perSpec(),y=S.year;
+ return sp.k==="ytd"?"YTD s.d. "+MONTHS[sp.b-1]+" "+y:sp.k==="all"?"setahun "+y:sp.k==="month"?"bulan "+MONTHS[sp.a-1]+" "+y:monthsTxt(sp.a,sp.b)+" "+y;
+}
+function asOfTxt(){if(!dashOn())return MONTHS[S.month-1];const sp=perSpec();return sp.k==="all"?"tahun "+S.year:sp.k==="range"?monthsTxt(sp.a,sp.b):MONTHS[sp.a-1]}
+const planHead=()=>{if(!dashOn())return"Plan tahunan";const k=perSpec().k;return k==="month"||k==="range"?"Plan "+perShort():"Plan tahunan"};
+const planTot=(pl,m)=>planMonth(pl,m)+planMonth(pl,m,"sec");   // Mandatory (HO) + Mandiri (LP), sama dengan "Total Plan" di halaman Plan
+const planInc=(pl,a,b)=>{let t=0;for(let i=a;i<=b;i++)t+=planTot(pl,i);return t};
+/* Plan tahunan di dashboard/ringkasan = Mandatory (HO) + Mandiri (LP). Achievement tetap memisahkan keduanya sendiri, jadi tidak lewat sini. */
+function withSec(o,lp){
+ const pl=planOf(lp.id),sec=pl?Number(pl.secondary)||0:0;
+ if(!(sec>0))return o;
+ o.planAll=(o.planAll||0)+sec;
+ if(o.rep||S.pa!=="actual"){o.plan=(o.plan||0)+sec;o.mandt={...o.mandt,plan:(o.mandt.plan||0)+sec}}
+ if(o.rep)o.achv=pc(o.actual,o.plan);
+ return o;
+}
+function periodFrac(a,b){const sw=seasonW(S.year);let f=0;for(let i=a;i<=b;i++)f+=sw?sw[i-1]:1/12;return f}
+function hoFrac(){
+ if(!dashOn())return 1;const sp=perSpec();if(sp.k==="ytd"||sp.k==="all")return 1;
+ return periodFrac(sp.a,sp.b);
+}
+function legacyPlanMonth(id,m){
+ const r=REP[id+"|"+m];if(!r||r.status!=="submitted")return 0;
+ const cum=x=>x?(x.kipl.mandiri.plan||0)+(x.kipl.mandatory.plan||0):0;let prev=0;
+ for(let k=m-1;k>=1;k--){const q=REP[id+"|"+k];if(q&&q.status==="submitted"){prev=cum(q);break}}
+ return Math.max(0,cum(r)-prev);
+}
+function metrics(lp,m){
+ if(m===undefined)m=S.month;
+ if(!dashOn())return S.view==="summary"?withSec(metrics0(lp,m),lp):metrics0(lp,m);
+ const sp=perSpec(),pl=planOf(lp.id);
+ if(S.pa==="plan"){
+  if(sp.k==="all")return withSec(metrics0(lp,12),lp);
+  const o=metrics0(lp,sp.b);
+  if(pl){const v=planInc(pl,sp.a,sp.b);o.plan=v;o.planAll=v;o.mand={...o.mand,plan:0};o.mandt={...o.mandt,plan:v}}
+  else{const f=periodFrac(sp.a,sp.b);o.plan*=f;o.planAll*=f;o.mand={...o.mand,plan:(o.mand.plan||0)*f};o.mandt={...o.mandt,plan:(o.mandt.plan||0)*f}}   // tanpa Plan tahunan (data lama/demo): bagi sesuai pola bulanan
+  return o;
+ }
+ if(sp.k==="ytd")return withSec(metrics0(lp,m),lp);
+ /* Bulan: hanya laporan FINAL bulan itu; actual = kenaikan kumulatif dibanding laporan final sebelumnya */
+ const mm=sp.a,cur=REP[lp.id+"|"+mm],ok=!!(cur&&cur.status==="submitted"),o=metrics0(lp,mm),pM=pl?planTot(pl,mm):legacyPlanMonth(lp.id,mm);
+ if(!ok){
+  const hp=pl&&S.pa!=="actual";
+  return{lp,status:curStatus(lp.id,mm),rep:null,stale:false,nb:0,batchMonth:null,ast:o.ast,astMonth:o.astMonth,assetN:o.assetN,bad:o.bad,
+   planAll:pl?pM:0,plan:hp?pM:0,actual:0,achv:null,mand:{plan:0,actual:0},mandt:{plan:0,actual:0},siswa:0,ojt:0,cust:0,fU:0,
+   sPlan:hp?sum(pl.batches,b=>b.siswa):0,fP:hp?pl.fasus:0,cP:hp?pl.cust:0};
+ }
+ const act=actMonthInc(lp.id,mm,cur);
+ o.actual=act;o.mand={plan:0,actual:0};o.mandt={plan:pM,actual:act};o.plan=pM;o.planAll=pM;o.achv=pc(act,pM);
+ return o;
+}
+/* Info batch per LP untuk warna peta: batch di plan tahun terpilih + batch (berjalan/dilaporkan) yang periodenya beririsan dengan tahun itu */
+function lpBatchInfo(id){
+ const names=new Set(),pl=planOf(id),lo=ymOf(S.year,1),hi=ymOf(S.year,12);
+ if(pl)(pl.batches||[]).forEach(b=>names.add(batchKey(b.name)));
+ (BX.by[id]||[]).forEach(r=>r.keys.forEach(k=>{const sp=BX.spans[k];if(sp&&sp.s<=hi&&(sp.e==null||sp.e>=lo))names.add(k)}));
+ return names;
+}
+const BCOL={yes:"#0f8b8d",no:"#f2a541"};
 function agg(ms){
  const a=ms.filter(x=>x.rep),T={n:ms.length,sub:ms.filter(x=>x.status==="submitted").length,draft:ms.filter(x=>x.status==="draft").length,rep:a.length};
  ["actual","sel","psi","itv","mcu","siswa","ojt","cust","fU"].forEach(k=>T[k]=sum(a,x=>x[k]));
@@ -1540,8 +1627,8 @@ function gauge(parts,big,sub){
  return`<div class="gauge"><svg viewBox="0 0 160 160"><circle r="${r}" cx="80" cy="80" fill="none" stroke="#e5e7eb" stroke-width="12"/>${segs}</svg><div class="gc"><b>${big}</b><span>${sub}</span></div></div>`;
 }
 function incGauge(plan,actual){
- if(S.pa==="plan")return gauge([{v:plan,c:"#3f6fb5",l:"Plan "+rp(plan)}],rs(plan),rp(plan)+"<br>plan YTD");
- if(S.pa==="actual")return gauge([{v:actual,c:"#f5a800",l:"Actual "+rp(actual)}],rs(actual),rp(actual)+"<br>actual YTD");
+ if(S.pa==="plan")return gauge([{v:plan,c:"#3f6fb5",l:"Plan "+rp(plan)}],rs(plan),rp(plan)+"<br>plan "+perShort());
+ if(S.pa==="actual")return gauge([{v:actual,c:"#f5a800",l:"Actual "+rp(actual)}],rs(actual),rp(actual)+"<br>actual "+perShort());
  const p=pc(actual,plan);return gauge([{v:Math.min(actual,plan),c:band(p),l:"Actual "+rp(actual)},{v:Math.max(plan-actual,0),c:"#e5e7eb",l:"Gap "+rp(plan-actual)}],fp(p),rp(actual)+"<br>dari "+rp(plan));
 }
 function lineChart(labels,series){
@@ -1575,7 +1662,7 @@ function closeModal(){$("modal").classList.remove("open")}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeLP()}});
 const chip=(v,l,c)=>`<span class="ch" style="--c:${c}"><b>${v}</b>${l}</span>`;
 const tbl=(heads,rows,emptyMsg)=>`<div class="tw"><table class="t"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")||`<tr><td colspan="${heads.length}" class="empty">${emptyMsg||"Tidak ada data."}</td></tr>`}</tbody></table></div>`;
-function incHeads(){return["Learning Point",...(showP()?["Plan tahunan"]:[]),...(showA()?["Actual YTD"]:[]),...(cmp()?["Capaian"]:[])]}
+function incHeads(){return["Learning Point",...(showP()?[planHead()]:[]),...(showA()?["Actual "+perShort()]:[]),...(cmp()?["Capaian"]:[])]}
 function incRows(ms,kind){
  return ms.filter(x=>x.rep||x.plan>0).map(x=>{const o={plan:x.plan,actual:x.actual},p=pc(o.actual,o.plan);return{x,o,p}})
  .sort((a,b)=>cmp()?(a.p??999)-(b.p??999):S.pa==="plan"?b.o.plan-a.o.plan:b.o.actual-a.o.actual)
@@ -1585,13 +1672,13 @@ function showInfo(key){
  const ms=lpList().map(l=>metrics(l)),T=aggTop(ms),per=MONTHS[S.month-1]+" "+S.year,md=PA_LABEL[S.pa],hoX=(k,A)=>(T.ho&&S.pa!=="actual"&&T.ho[k]>0)?[hoTr([...(showA()?A:[]),nf(T.ho[k]),...(cmp()?["—"]:[]),...(showA()&&k==="siswa"?["—"]:[])])]:[];
  if(key==="tot"){
   const t=[T.plan,T.actual],nm="Income";
-  openModal(nm+" · "+md+" · s.d. "+per,`<div class="desc">Income kumulatif tahun berjalan (YTD), dari laporan terakhir tiap LP. ${cmp()?"Diurutkan dari capaian terendah.":"Hanya menampilkan data "+md+"; diurutkan dari nilai terbesar."}</div><div class="chips">${showP()?chip(rp(t[0]),"Plan","#3f6fb5"):""}${showA()?chip(rp(t[1]),"Actual","#2f8f5b"):""}${cmp()?chip(fp(pc(t[1],t[0])),"Capaian","#f5a800")+chip(rp(t[0]-t[1]),"Gap","#d64545"):""}</div>`+tbl(incHeads(),incRows(ms,key).concat(T.ho&&S.pa!=="actual"&&T.ho.incYTD>0?[hoTr([rp(T.ho.incYTD),...(showA()?["—"]:[]),...(cmp()?["—"]:[])])]:[])),true);
+  openModal(nm+" · "+md+" · "+perTitle(),`<div class="desc">Income kumulatif tahun berjalan (YTD), dari laporan terakhir tiap LP. ${cmp()?"Diurutkan dari capaian terendah.":"Hanya menampilkan data "+md+"; diurutkan dari nilai terbesar."}</div><div class="chips">${showP()?chip(rp(t[0]),"Plan","#3f6fb5"):""}${showA()?chip(rp(t[1]),"Actual","#2f8f5b"):""}${cmp()?chip(fp(pc(t[1],t[0])),"Capaian","#f5a800")+chip(rp(t[0]-t[1]),"Gap","#d64545"):""}</div>`+tbl(incHeads(),incRows(ms,key).concat(T.ho&&S.pa!=="actual"&&T.ho.incYTD>0?[hoTr([rp(T.ho.incYTD),...(showA()?["—"]:[]),...(cmp()?["—"]:[])])]:[])),true);
  }else if(key==="sis"){
   const rows=ms.filter(x=>x.rep||x.sPlan>0).sort((a,b)=>cmp()?(pc(a.siswa,a.sPlan)??999)-(pc(b.siswa,b.sPlan)??999):S.pa==="plan"?b.sPlan-a.sPlan:b.siswa-a.siswa).map(x=>{const p=pc(x.siswa,x.sPlan);return`<tr class="cl" onclick="openLP('${x.lp.id}')"><td><b>${esc(x.lp.name)}</b></td>${showA()?`<td>${x.siswa}</td>`:""}${showP()?`<td>${x.sPlan}</td>`:""}${cmp()?`<td style="background:${heatBg(p)}"><b>${fp(p)}</b></td>`:""}${showA()?`<td>${x.ojt}</td>`:""}</tr>`});
-  openModal("Siswa Reguler · "+md+" · s.d. "+per,`<div class="desc">Siswa reguler seluruh batch. Hanya menampilkan data ${md}.</div><div class="chips">${showA()?chip(nf(T.siswa),"Siswa","#2f8f5b"):""}${showP()?chip(nf(T.sPlan),"Plan","#3f6fb5"):""}${cmp()?chip(fp(pc(T.siswa,T.sPlan)),"Terisi","#f5a800"):""}${showA()?chip(T.ojt,"Lokasi OJT","#7b61c9"):""}</div>`+tbl(["Learning Point",...(showA()?["Siswa"]:[]),...(showP()?["Plan"]:[]),...(cmp()?["%"]:[]),...(showA()?["OJT"]:[])],rows.concat(hoX("siswa",["—"]))));
+  openModal("Siswa Reguler · "+md+" · "+perTitle(),`<div class="desc">Siswa reguler seluruh batch. Hanya menampilkan data ${md}.</div><div class="chips">${showA()?chip(nf(T.siswa),"Siswa","#2f8f5b"):""}${showP()?chip(nf(T.sPlan),"Plan","#3f6fb5"):""}${cmp()?chip(fp(pc(T.siswa,T.sPlan)),"Terisi","#f5a800"):""}${showA()?chip(T.ojt,"Lokasi OJT","#7b61c9"):""}</div>`+tbl(["Learning Point",...(showA()?["Siswa"]:[]),...(showP()?["Plan"]:[]),...(cmp()?["%"]:[]),...(showA()?["OJT"]:[])],rows.concat(hoX("siswa",["—"]))));
  }else if(key==="cust"){
   const rows=ms.filter(x=>x.rep||x.fP>0).sort((a,b)=>S.pa==="plan"?b.fP-a.fP:b.cust-a.cust).map(x=>{const p=pc(x.fU,x.fP);return`<tr class="cl" onclick="openLP('${x.lp.id}')"><td><b>${esc(x.lp.name)}</b></td>${showA()?`<td>${x.cust}</td><td>${x.fU}</td>`:""}${showP()?`<td>${x.fP}</td>`:""}${cmp()?`<td style="background:${heatBg(p)}"><b>${fp(p)}</b></td>`:""}</tr>`});
-  openModal("New Customer / Project & Fasus · "+md+" · s.d. "+per,`<div class="desc">New customer/project (Big 5) dan pemakaian fasus NT UTS. Hanya menampilkan data ${md}.</div><div class="chips">${showA()?chip(T.cust,"New customer/project","#2f8f5b")+chip(T.fU,"Fasus terpakai","#3f6fb5"):""}${showP()?chip(T.fP,"Fasus direncanakan","#3f6fb5"):""}${cmp()?chip(fp(pc(T.fU,T.fP)),"Fasus %","#f5a800"):""}</div>`+tbl(["Learning Point",...(showA()?["Customer / Project","Fasus terpakai"]:[]),...(showP()?["Fasus plan"]:[]),...(cmp()?["%"]:[])],rows.concat(hoX("fasus",["—","—"]))));
+  openModal("New Customer / Project & Fasus · "+md+" · "+perTitle(),`<div class="desc">New customer/project (Big 5) dan pemakaian fasus NT UTS. Hanya menampilkan data ${md}.</div><div class="chips">${showA()?chip(T.cust,"New customer/project","#2f8f5b")+chip(T.fU,"Fasus terpakai","#3f6fb5"):""}${showP()?chip(T.fP,"Fasus direncanakan","#3f6fb5"):""}${cmp()?chip(fp(pc(T.fU,T.fP)),"Fasus %","#f5a800"):""}</div>`+tbl(["Learning Point",...(showA()?["Customer / Project","Fasus terpakai"]:[]),...(showP()?["Fasus plan"]:[]),...(cmp()?["%"]:[])],rows.concat(hoX("fasus",["—","—"]))));
  }
 }
 
@@ -1678,14 +1765,31 @@ function toggleFullScreen(){const el=document.documentElement;if(!document.fulls
 ["fullscreenchange","webkitfullscreenchange"].forEach(e=>document.addEventListener(e,()=>setTimeout(()=>lokMap&&lokMap.invalidateSize(),250)));
 
 /* ============ RENDER ============ */
+function periodUI(){
+ const sp=perSpec(),plan=S.pa==="plan",cur=sp.k;
+ const modes=plan?[["month","Bulan"],["all","Semua bulan"],["range","Rentang"]]:[["month","Bulan"],["ytd","YTD"]];
+ const mopt=v=>Array.from({length:12},(_,i)=>`<option value="${i+1}" ${v===i+1?"selected":""}>${MONTHS[i]} ${S.year}</option>`).join("");
+ const seg=`<div class="seg" role="group" aria-label="Mode periode">${modes.map(([k,l])=>`<button type="button" class="${cur===k?"on":""}" onclick="setPeriodMode('${k}')">${l}</button>`).join("")}</div>`;
+ let ctl="";
+ if(cur==="month"||cur==="ytd")ctl=`<select class="fs" aria-label="Bulan" onchange="S.month=+this.value;S.monthTouched=true;renderAll()">${mopt(S.month)}</select>`;
+ else if(cur==="range")ctl=`<label>Dari</label><select class="fs" aria-label="Dari bulan" onchange="setRange('from',this.value)">${mopt(sp.a)}</select><label>s.d.</label><select class="fs" aria-label="Sampai bulan" onchange="setRange('to',this.value)">${mopt(sp.b)}</select>`;
+ let hint=perLong();
+ if(cur==="ytd"&&S.month>dueNow())hint+=" · belum jatuh tempo, memakai laporan terakhir yang masuk";
+ const tip=plan&&cur!=="all"?"Plan siswa, Fasus, dan customer tetap target tahunan; hanya income yang dibagi per bulan.":"";
+ return`<label>Periode:</label>${seg}${ctl}<span class="phint" ${tip?`title="${tip}"`:""}>${esc(hint)}</span>`;
+}
+function setPeriodMode(k){if(S.pa==="plan")S.pmP=k;else S.pmA=k;S.monthTouched=true;renderAll()}
+function setRange(w,v){v=+v;if(w==="from"){S.rFrom=v;if(S.rTo<v)S.rTo=v}else{S.rTo=v;if(S.rFrom>v)S.rFrom=v}renderAll()}
 function renderFilters(){
- $("fL").innerHTML=`<label>Tahun:</label><select class="fs" style="min-width:90px" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select>
- <label>Periode s.d.:</label><select class="fs" onchange="S.month=+this.value;S.monthTouched=true;renderAll()">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${S.month===i+1?"selected":""}>${MONTHS[i]} ${S.year}${i+1>dueNow()?" · belum jatuh tempo":""}</option>`).join("")}</select>${S.month>dueNow()?'<span class="late">Belum jatuh tempo · data = laporan terakhir yang masuk</span>':""}
- <label>Area:</label><select class="fs" onchange="S.area=this.value;renderAll()"><option value="all">Semua Area</option>${AREAS.map(a=>`<option value="${a}" ${S.area===a?"selected":""}>${areaLbl(a)}</option>`).join("")}${LPS.some(l=>!l.area)?`<option value="none" ${S.area==="none"?"selected":""}>Belum diatur</option>`:""}</select>
- <label>Wilayah:</label><select class="fs" onchange="S.region=this.value;renderAll()"><option value="all">-- Semua Wilayah --</option>${regionList().map(r=>`<option ${S.region===r?"selected":""}>${esc(r)}</option>`).join("")}</select>
- <label>Koordinator:</label><select class="fs" style="min-width:110px" onchange="S.coord=this.value;renderAll()"><option value="all">Semua</option>${["Medan","Surabaya","Makassar"].map(c=>`<option value="${c}" ${S.coord===c?"selected":""}>${c}</option>`).join("")}<option value="direct" ${S.coord==="direct"?"selected":""}>Langsung HO</option></select>
- <label>Batch:</label><select class="fs" style="min-width:110px" onchange="S.batch=this.value;renderAll()"><option value="all">Semua Batch</option>${batchList().map(b=>`<option value="${esc(b)}" ${S.batch===b?"selected":""}>${esc(b)}</option>`).join("")}</select>
- <label>Data:</label><select class="fs" style="min-width:130px" onchange="S.pa=this.value;renderAll()"><option value="both" ${S.pa==="both"?"selected":""}>Plan vs Actual</option><option value="plan" ${S.pa==="plan"?"selected":""}>Plan saja</option><option value="actual" ${S.pa==="actual"?"selected":""}>Actual saja</option></select>`;
+ const dash=S.view==="dashboard";
+ const yearSel=`<label>Tahun:</label><select class="fs" style="min-width:90px" onchange="switchYear(+this.value)">${yearList().map(y=>`<option value="${y}" ${S.year===y?"selected":""}>${y}</option>`).join("")}</select>`;
+ const oldMonth=`<label>Periode s.d.:</label><select class="fs" onchange="S.month=+this.value;S.monthTouched=true;renderAll()">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${S.month===i+1?"selected":""}>${MONTHS[i]} ${S.year}${i+1>dueNow()?" · belum jatuh tempo":""}</option>`).join("")}</select>${S.month>dueNow()?'<span class="late">Belum jatuh tempo · data = laporan terakhir yang masuk</span>':""}`;
+ const areaSel=`<label>Area:</label><select class="fs" onchange="S.area=this.value;renderAll()"><option value="all">Semua Area</option>${AREAS.map(a=>`<option value="${a}" ${S.area===a?"selected":""}>${areaLbl(a)}</option>`).join("")}${LPS.some(l=>!l.area)?`<option value="none" ${S.area==="none"?"selected":""}>Belum diatur</option>`:""}</select>`;
+ const wilSel=`<label>Wilayah:</label><select class="fs" onchange="S.region=this.value;renderAll()"><option value="all">-- Semua Wilayah --</option>${regionList().map(r=>`<option ${S.region===r?"selected":""}>${esc(r)}</option>`).join("")}</select>`;
+ const kooSel=`<label>Koordinator:</label><select class="fs" style="min-width:110px" onchange="S.coord=this.value;renderAll()"><option value="all">Semua</option>${["Medan","Surabaya","Makassar"].map(c=>`<option value="${c}" ${S.coord===c?"selected":""}>${c}</option>`).join("")}<option value="direct" ${S.coord==="direct"?"selected":""}>Langsung HO</option></select>`;
+ const batSel=`<label>Batch:</label><select class="fs" style="min-width:110px" onchange="S.batch=this.value;renderAll()"><option value="all">Semua Batch</option>${batchList().map(b=>`<option value="${esc(b)}" ${S.batch===b?"selected":""}>${esc(b)}</option>`).join("")}</select>`;
+ const dataSel=`<label>Data:</label><select class="fs" style="min-width:130px" onchange="S.pa=this.value;renderAll()"><option value="both" ${S.pa==="both"?"selected":""}>Plan vs Actual</option><option value="plan" ${S.pa==="plan"?"selected":""}>Plan saja</option><option value="actual" ${S.pa==="actual"?"selected":""}>Actual saja</option></select>`;
+ $("fL").innerHTML=dash?yearSel+" "+dataSel+" "+periodUI()+" "+areaSel:yearSel+oldMonth+areaSel+wilSel+kooSel+batSel+dataSel;
  const bn=$("batchNote");bn.classList.toggle("hide",S.batch==="all"||S.view==="input"||S.view==="plan"||S.view==="users"||S.view==="achv");
  bn.innerHTML=`<b>Filter batch: ${esc(S.batch)}</b> · periode ${spanText(S.batch)}. Rekrutmen/MCU dan Siswa/OJT menampilkan batch ini secara utuh, termasuk laporan dari tahun kalender lain selama batch berlangsung. Income, customer, Fasus, CSR, Bintalsik, dan aset dilaporkan per LP (bukan per batch) sehingga tidak ikut disaring.`+(S.view==="asset"?" Daftar aset tidak dipengaruhi batch.":"")+` <button class="btn-s" onclick="showBatchHistory()">Riwayat batch</button>`;
  $("fbar").classList.toggle("hide",S.view==="input"||S.view==="plan"||S.view==="users"||S.view==="achv");
@@ -1693,8 +1797,11 @@ function renderFilters(){
  pn.classList.toggle("hide",DEMO||(!miss&&!waiting)||S.view==="input"||S.view==="plan"||S.view==="users"||S.view==="achv");
  pn.innerHTML=(miss?`<b>${miss} dari ${LPS.length} LP belum memiliki Plan ${S.year}.</b> Capaian LP tersebut memakai angka plan dari laporan lama (jika ada) atau belum bisa dihitung. <button class="btn-s" onclick="switchView('plan')">Buka menu Plan</button>`:"")+(waiting?`${miss?"<br>":""}<b>${waiting} LP sudah punya Plan ${S.year} tetapi belum ada laporan Actual final.</b> Capaian baru dihitung setelah laporan bulanannya masuk. <button class="btn-s" onclick="S.pa='plan';renderAll()">Lihat Plan saja</button>`:"");
 }
+/* HO (area "HO", atau Jakarta bila areanya belum diatur) selalu di urutan pertama di Plan, Actual, Achievement, dan tabel bulanan. Sisanya mengikuti urutan ID LP. */
+const isHOlp=l=>l.area==="HO"||(!l.area&&l.name==="Jakarta");
+function sortLPS(){LPS.sort((a,b)=>(isHOlp(b)-isHOlp(a))||String(a.id).localeCompare(String(b.id),undefined,{numeric:true}))}
 function renderAll(){
- if(!SESSION)return;rebuildBX();renderFilters();
+ if(!SESSION)return;sortLPS();if(S.view==="dashboard"){S.region="all";S.coord="all";S.batch="all"}rebuildBX();renderFilters();
  if(S.view==="dashboard")renderDashboard();
  else if(S.view==="summary")$("view-summary").innerHTML=viewSummary();
  else if(S.view==="asset"){$("view-asset").innerHTML=viewAsset();renderAssetBody()}
@@ -1705,8 +1812,8 @@ function renderAll(){
 }
 function renderDashboard(){
  const lps=lpList(),ms=lps.map(l=>metrics(l)),T=aggTop(ms),per=MONTHS[S.month-1],P=S.pa;
- const kInc=cmp()?`<div class="kpi" onclick="showInfo('tot')"><span>Capaian income (YTD) <i class="i">ⓘ</i></span><b>${fp(T.achv)}</b>${vbar(T.achv)}<em>${rp(T.actual)} dari plan ${rp(T.plan)}</em>${T.ho||T.rep<T.n?`<em class="kn">${T.ho?"Termasuk Plan HO "+rp(T.ho.incYTD)+" · ":""}${T.rep} dari ${T.n} LP sudah lapor</em>`:""}</div>`
-  :`<div class="kpi" onclick="showInfo('tot')"><span>Income ${P==="plan"?"Plan (tahunan)":"Actual (YTD)"} <i class="i">ⓘ</i></span><b>${rp(P==="plan"?T.plan:T.actual)}</b><em>${P==="plan"?"Target setahun penuh "+S.year:"Kumulatif s.d. "+per+" "+S.year}</em></div>`;
+ const kInc=cmp()?`<div class="kpi" onclick="showInfo('tot')"><span>Capaian income (${perShort()}) <i class="i">ⓘ</i></span><b>${fp(T.achv)}</b>${vbar(T.achv)}<em>${rp(T.actual)} dari plan ${rp(T.plan)}</em>${T.ho||T.rep<T.n?`<em class="kn">${T.ho?"Termasuk Plan HO "+rp(T.ho.incYTD)+" · ":""}${T.rep} dari ${T.n} LP sudah lapor</em>`:""}</div>`
+  :`<div class="kpi" onclick="showInfo('tot')"><span>Income ${P==="plan"?"Plan":"Actual"} (${perShort()}) <i class="i">ⓘ</i></span><b>${rp(P==="plan"?T.plan:T.actual)}</b><em>${perLong()}</em></div>`;
  const kSis=cmp()?`<div class="kpi" onclick="showInfo('sis')"><span>Siswa reguler <i class="i">ⓘ</i></span><b>${nf(T.siswa)}<small> / ${nf(T.sPlan)}</small></b>${vbar(pc(T.siswa,T.sPlan),"#3f6fb5")}<em>${fp(pc(T.siswa,T.sPlan))} dari plan · ${T.ojt} lokasi OJT</em></div>`
   :`<div class="kpi" onclick="showInfo('sis')"><span>Siswa reguler ${P==="plan"?"(Plan)":"(Actual)"} <i class="i">ⓘ</i></span><b>${nf(P==="plan"?T.sPlan:T.siswa)}</b><em>${P==="plan"?"Plan siswa seluruh batch reguler":T.ojt+" lokasi OJT"}</em></div>`;
  const kCus=cmp()?`<div class="kpi" onclick="showInfo('cust')"><span>New customer / project <i class="i">ⓘ</i></span><b>${T.cust}</b>${vbar(pc(T.fU,T.fP),"#7b61c9")}<em>${T.cP?"Target customer "+T.cP+" · ":""}Fasus NT UTS terpakai ${T.fU} / ${T.fP} (${fp(pc(T.fU,T.fP))})</em></div>`
@@ -1717,14 +1824,19 @@ function renderDashboard(){
  renderMap(ms);renderAttn(ms);renderRank(ms);renderPillars(ms,T);renderHeat();renderLPTable();
 }
 var lokLg=null;
-function mapLegend(){
+function mapLegend(ms){
+ if(S.mapColor==="batch"){
+  const y=(ms||[]).filter(x=>lpBatchInfo(x.lp.id).size>0).length,n=(ms||[]).length-y;
+  return`<i style="background:${BCOL.yes}"></i>Ada batch (${y} LP)<br><i style="background:${BCOL.no}"></i>Tanpa batch (${n} LP)<br><span style="font-weight:600;color:#555">Batch = ada di plan atau sedang berjalan<br>Ukuran = ${S.pa==="plan"?"plan":"actual"} income</span>`;
+ }
  if(cmp())return'<i style="background:#2f8f5b"></i>Capaian ≥ 85%<br><i style="background:#e8a317"></i>70–84%<br><i style="background:#d64545"></i>&lt; 70%<br><i style="background:#cbd0d6"></i>Belum ada laporan<br><span style="font-weight:600;color:#555">Ukuran = actual income</span>';
  const n=S.pa==="plan"?"Plan":"Actual";
- return`<i style="background:${pkCol(null)}"></i>${n} income (YTD)<br><i style="background:#cbd0d6"></i>Belum ada laporan<br><span style="font-weight:600;color:#555">Ukuran = ${n.toLowerCase()} income</span>`;
+ return`<i style="background:${pkCol(null)}"></i>${n} income (${perShort()})<br><i style="background:#cbd0d6"></i>Belum ada laporan<br><span style="font-weight:600;color:#555">Ukuran = ${n.toLowerCase()} income</span>`;
 }
+function setMapColor(k){S.mapColor=k;renderAll()}
 function renderIncTiles(T){
  const tl=(v,l,c)=>`<div class="st" style="--c:${c}"><b>${v}</b><span>${l}</span></div>`;
- $("incTiles").innerHTML=(showP()?tl(rp(T.plan),"Plan tahunan","#3f6fb5"):"")+(showA()?tl(rp(T.actual),"Actual YTD","#2f8f5b"):"")+(cmp()?tl(fp(T.achv),"Capaian","#f5a800")+tl(rp(T.plan-T.actual),"Gap","#d64545"):"");
+ $("incTiles").innerHTML=(showP()?tl(rp(T.plan),planHead(),"#3f6fb5"):"")+(showA()?tl(rp(T.actual),"Actual "+perShort(),"#2f8f5b"):"")+(cmp()?tl(fp(T.achv),"Capaian","#f5a800")+tl(rp(T.plan-T.actual),"Gap","#d64545"):"");
 }
 function renderMap(ms){
  const box=$("lokMap");
@@ -1738,11 +1850,12 @@ function renderMap(ms){
   lg.addTo(lokMap);
   if(window.ResizeObserver)new ResizeObserver(()=>lokMap.invalidateSize()).observe(box);
  }
- if(lokLg)lokLg.innerHTML=mapLegend();
+ if(lokLg)lokLg.innerHTML=mapLegend(ms);
+ const mseg=$("mapModeSeg");if(mseg)mseg.innerHTML=[["batch","Ada / tidak ada batch"],["default",cmp()?"Capaian":"Nilai income"]].map(([k,l])=>`<button type="button" class="${S.mapColor===k?"on":""}" onclick="setMapColor('${k}')">${l}</button>`).join("");
  lokLayer.clearLayers();const pts=[];
  ms.forEach(x=>{
-  const v=S.pa==="plan"?x.plan:x.actual,r=x.rep?Math.min(28,9+Math.sqrt(v/1e8)*1.9):9,col=x.rep?pkCol(x):"#cbd0d6",m=L.circleMarker(x.lp.ll,{radius:r,color:"#000",weight:2,fillColor:col,fillOpacity:.82}).addTo(lokLayer);
-  m.bindTooltip(`<b>${esc(x.lp.name)}</b> · ${x.rep?pkTxt(x):"belum ada laporan"}`,{direction:"top",sticky:true});
+  const v=S.pa==="plan"?x.plan:x.actual,r=x.rep?Math.min(28,9+Math.sqrt(v/1e8)*1.9):9,nb=lpBatchInfo(x.lp.id).size,col=S.mapColor==="batch"?(nb>0?BCOL.yes:BCOL.no):(x.rep?pkCol(x):"#cbd0d6"),m=L.circleMarker(x.lp.ll,{radius:r,color:"#000",weight:2,fillColor:col,fillOpacity:.82}).addTo(lokLayer);
+  m.bindTooltip(`<b>${esc(x.lp.name)}</b> · ${x.rep?pkTxt(x):"belum ada laporan"} · ${nb>0?nb+" batch":"tanpa batch"}`,{direction:"top",sticky:true});
   m.on("click",()=>openLP(x.lp.id));m.on("mouseover",()=>m.setStyle({weight:4}));m.on("mouseout",()=>m.setStyle({weight:2}));
   L.marker(x.lp.ll,{icon:L.divIcon({className:"",html:`<div class="ml">${x.rep?(cmp()?Math.round(x.achv)+"%":rs(v)):"–"}</div>`,iconSize:[40,16],iconAnchor:[20,8]}),interactive:false}).addTo(lokLayer);
   pts.push(x.lp.ll);
@@ -1767,7 +1880,7 @@ function renderAttn(ms){
 function renderRank(ms){
  ms=ms||lpList().map(l=>metrics(l));
  $("rankTitle").textContent=cmp()?"Capaian Income per LP":"Income "+PA_LABEL[S.pa]+" per LP";
- $("rankLeg").innerHTML=cmp()?'<span><i style="background:#2f8f5b"></i>≥ 85%</span><span><i style="background:#e8a317"></i>70–84%</span><span><i style="background:#d64545"></i>&lt; 70%</span><span style="color:#777;font-weight:600">Klik baris untuk detail LP</span>':`<span><i style="background:${pkCol(null)}"></i>${PA_LABEL[S.pa]} income (YTD)</span><span style="color:#777;font-weight:600">Klik baris untuk detail LP</span>`;
+ $("rankLeg").innerHTML=cmp()?'<span><i style="background:#2f8f5b"></i>≥ 85%</span><span><i style="background:#e8a317"></i>70–84%</span><span><i style="background:#d64545"></i>&lt; 70%</span><span style="color:#777;font-weight:600">Klik baris untuk detail LP</span>':`<span><i style="background:${pkCol(null)}"></i>${PA_LABEL[S.pa]} income (${perShort()})</span><span style="color:#777;font-weight:600">Klik baris untuk detail LP</span>`;
  const mx=pkMax(ms),f={achv_asc:(a,b)=>(pk(a)??1e18)-(pk(b)??1e18),achv_desc:(a,b)=>(pk(b)??-1)-(pk(a)??-1),plan:(a,b)=>b.plan-a.plan,name:(a,b)=>a.lp.name.localeCompare(b.lp.name)}[S.rank];
  $("rankList").innerHTML=[...ms].sort(f).map(x=>`<div class="rrow" onclick="openLP('${x.lp.id}')" title="${esc(x.lp.name)}"><span>${esc(x.lp.name)}</span>${x.rep?vbar(pkPct(x,mx),pkCol(x)):vbar(null)}<b>${pkTxt(x)}</b></div>`).join("");
 }
@@ -1786,7 +1899,7 @@ function pillarsHTML(ms,T){
  const fo=pc(T.fU,T.fP),fasus=cmp()?`${vbar(fo,"#f5a800")}<div class="sgrid s3" style="margin-top:10px">${tl(T.fU,"Terpakai","#2f8f5b")}${tl(T.fP,"Direncanakan","#3f6fb5")}${tl(fp(fo),"Optimalisasi","#f5a800")}</div>`:`<div class="sgrid s3">${P==="plan"?tl(T.fP,"Direncanakan","#3f6fb5"):tl(T.fU,"Terpakai","#2f8f5b")}</div>`;
  return`<div class="card"><div class="ph">KESISWAAN</div>${kes}</div>
  <div class="card"><div class="ph">AKADEMIK</div>${aka}<div class="sh">Program CSR</div>${csr}</div>
- <div class="card"><div class="ph">KIPL</div><div class="sh" style="margin-top:6px">${kHead} as of ${MONTHS[S.month-1]}</div><div class="bigv">${bigv}</div>
+ <div class="card"><div class="ph">KIPL</div><div class="sh" style="margin-top:6px">${kHead} as of ${asOfTxt()}</div><div class="bigv">${bigv}</div>
   ${showA()?`<div class="sh">New Project / New Customer</div><div class="sgrid s3">${tl(T.cust,"Total (Big 5)","#2f8f5b")}</div>`:""}
   <div class="sh">Optimalisasi Fasus NT UTS</div>${fasus}</div>`;
 }
@@ -1799,9 +1912,9 @@ function renderHeat(){
  const H=P==="both"?["Income vs plan","Siswa vs plan","MCU / Seleksi","Fasus","Customer"]:P==="plan"?["Income (plan)","Siswa (plan)","MCU / Seleksi","Fasus (plan)","Customer"]:["Income (actual)","Siswa (actual)","MCU / Seleksi","Fasus (terpakai)","Customer"];
  const cells=t=>P==="both"?hcell(t.achv)+hcell(pc(t.siswa,t.sPlan))+hcell(pc(t.mcu,t.sel))+hcell(pc(t.fU,t.fP))+num(t.cust):P==="plan"?num(rp(t.plan))+num(nf(t.sPlan))+dash+num(t.fP)+dash:num(rp(t.actual))+num(nf(t.siswa))+num(t.mcu+" / "+t.sel)+num(t.fU)+num(t.cust);
  $("heat").innerHTML=`<thead><tr><th>${by==="region"?"Wilayah":"Koordinator"}</th><th>Jumlah LP</th>${H.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`+
- lastGroups.map(([k,g,col],i)=>{const t=agg(g.map(l=>metrics(l)));return`<tr class="cl" onclick="pickGroup(${i})"><td style="border-left:5px solid ${col};text-align:left"><b>${esc(k)}</b></td><td><div class="hc"><i style="width:${g.length*70/mx}%;background:${col}"></i><b>${g.length}</b></div></td>${cells(t)}</tr>`}).join("")+"</tbody>";
+ lastGroups.map(([k,g,col],i)=>{const t=agg(g.map(l=>metrics(l)));return`<tr><td style="border-left:5px solid ${col};text-align:left"><b>${esc(k)}</b></td><td><div class="hc"><i style="width:${g.length*70/mx}%;background:${col}"></i><b>${g.length}</b></div></td>${cells(t)}</tr>`}).join("")+"</tbody>";
 }
-function pickGroup(i){const g=lastGroups[i];if(!g)return;if(S.heat==="region")S.region=S.region===g[0]?"all":g[0];else{const v=g[0]==="Langsung HO"?"direct":g[0];S.coord=S.coord===v?"all":v}renderAll()}
+function pickGroup(){}   // filter wilayah/koordinator dihapus dari dashboard
 function sortMs(ms){const f={achv_desc:(a,b)=>(pk(b)??-1)-(pk(a)??-1),achv_asc:(a,b)=>(pk(a)??1e18)-(pk(b)??1e18),name:(a,b)=>a.lp.name.localeCompare(b.lp.name)};return ms.sort(f[S.sort]||f.achv_desc)}
 function renderLPTable(){
  const q=S.q.toLowerCase(),all=lpList(),ms=sortMs(all.filter(l=>!q||(l.name+" "+l.region+" "+l.coord).toLowerCase().includes(q)).map(l=>metrics(l))),P=S.pa;
@@ -1918,9 +2031,9 @@ function achvCard(x){
 }
 function achvSel(){const m=actMonth();return achvMetrics(m).filter(x=>areaOk(x.lp,AQ.a))}
 function renderAchvGrid(){
- const el=$("achGrid");if(!el)return;const q=(AQ.q||"").trim().toLowerCase(),ord=[...AREAS,""];
+ const el=$("achGrid");if(!el)return;const q=(AQ.q||"").trim().toLowerCase(),ord=AREA_ORD;
  const rows=achvSel().filter(x=>!q||(x.lp.name+" "+x.lp.region).toLowerCase().includes(q))
-  .sort((a,b)=>ord.indexOf(a.lp.area||"")-ord.indexOf(b.lp.area||"")||a.lp.name.localeCompare(b.lp.name));
+  .sort((a,b)=>(isHOlp(b.lp)-isHOlp(a.lp))||ord.indexOf(a.lp.area||"")-ord.indexOf(b.lp.area||"")||a.lp.name.localeCompare(b.lp.name));
  const tb=$("achTbl");if(tb)tb.innerHTML=isMonthMode()?monthTable("achv",LPS.filter(l=>(!q||(l.name+" "+l.region).toLowerCase().includes(q))&&areaOk(l,AQ.a))):"";
  el.innerHTML=rows.length?rows.map(achvCard).join(""):`<div class="ast-empty"><b>Tidak ada LP yang cocok</b>Ubah kata kunci atau area.</div>`;
 }
@@ -1951,9 +2064,9 @@ function viewAchv(){
    Sel: teks/angka biasa, {m:Rupiah penuh}, {s:Rupiah ringkas di PDF}, {p:persen|null}, {n:angka}. */
 const xM=v=>({m:v||0}),xS=v=>({s:v||0}),xP=v=>({p:v==null?null:v}),xN=v=>({n:v||0});
 function achvReport(){
- const m=actMonth(),mm=isMonthMode(),q=(AQ.q||"").trim().toLowerCase(),ord=[...AREAS,""];
+ const m=actMonth(),mm=isMonthMode(),q=(AQ.q||"").trim().toLowerCase(),ord=AREA_ORD;
  const ms=achvMetrics(m).filter(x=>areaOk(x.lp,AQ.a)&&(!q||(x.lp.name+" "+x.lp.region).toLowerCase().includes(q)))
-  .sort((a,b)=>ord.indexOf(a.lp.area||"")-ord.indexOf(b.lp.area||"")||a.lp.name.localeCompare(b.lp.name));
+  .sort((a,b)=>(isHOlp(b.lp)-isHOlp(a.lp))||ord.indexOf(a.lp.area||"")-ord.indexOf(b.lp.area||"")||a.lp.name.localeCompare(b.lp.name));
  const T=agg(ms),sP=sum(ms,x=>x.secPlan||0),ar=l=>l.area?areaLbl(l.area):"—",dm=r=>r?MONTHS[r.month-1]:"—";
  const periode=mm?MONTHS[m-1]+" "+S.year+" (per bulan)":"YTD s.d. "+MONTHS[m-1]+" "+S.year;
  const areaTxt=AQ.a==="all"?"Semua area":AQ.a==="none"?"Belum diatur":areaLbl(AQ.a);
@@ -2949,7 +3062,7 @@ const hoScope=()=>lpList().length===LPS.length&&S.batch==="all";   // Plan HO ha
 /** Agregat dashboard utama: agg() + Plan HO. T.totPlanAll = total plan YTD seluruh LP (+HO) tanpa memandang sudah lapor atau belum. */
 function aggTop(ms){
  const T=agg(ms),h=hoOf(S.year);T.ho=null;T.totPlanAll=T.planAll;
- if(h&&hoScope()){const iy=h.remain.income;T.ho={...h.remain,incYTD:iy};T.totPlanAll=T.planAll+iy;
+ if(h&&hoScope()){const iy=h.remain.income*hoFrac();T.ho={...h.remain,incYTD:iy};T.totPlanAll=T.planAll+iy;
   if(S.pa!=="actual"){T.plan+=iy;T.sPlan+=h.remain.siswa;T.fP+=h.remain.fasus;T.cP+=h.remain.cust;T.achv=pc(T.actual,T.plan)}}
  return T;
 }
